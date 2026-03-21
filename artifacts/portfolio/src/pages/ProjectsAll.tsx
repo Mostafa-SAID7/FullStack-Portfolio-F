@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Eye, Flame, Star, Zap, ChevronRight } from 'lucide-react';
+import { ArrowRight, Eye, Flame, Star, Zap, ChevronRight, Search } from 'lucide-react';
 import { PROJECTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
-import SearchBar from '@/components/ui/SearchBar';
+import FilterToolbar, { FilterOption } from '@/components/ui/FilterToolbar';
 import Pagination from '@/components/ui/Pagination';
 
 const PER_PAGE = 9;
@@ -23,31 +23,61 @@ const PHASE_CONFIG: Record<string, string> = {
 };
 
 const STATUS_CONFIG: Record<string, string> = {
-  Completed:   "text-blue-400",
+  Completed:    "text-blue-400",
   "In Progress": "text-yellow-400",
 };
 
-const ALL_CATEGORIES = Array.from(new Set(PROJECTS.flatMap(p => p.categories))).sort();
+const ALL_CATEGORIES = ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.categories))).sort()];
+
+const FILTER_OPTIONS: FilterOption[] = ALL_CATEGORIES.map(c => ({ value: c, label: c }));
+
+const SORT_OPTIONS: FilterOption[] = [
+  { value: 'latest',  label: 'Latest First' },
+  { value: 'oldest',  label: 'Oldest First' },
+  { value: 'views',   label: 'Most Viewed'  },
+  { value: 'likes',   label: 'Most Liked'   },
+];
 
 export default function ProjectsAll() {
   const [, navigate] = useLocation();
   const { isDark } = useTheme();
-  const [search, setSearch] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [activeStatus, setActiveStatus] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
+
+  const [search,      setSearch]      = useState('');
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [sort,        setSort]        = useState('latest');
+  const [page,        setPage]        = useState(1);
+  const [viewMode,    setViewMode]    = useState<'grid' | 'list'>('grid');
 
   const resetPage = () => setPage(1);
 
-  const filtered = PROJECTS.filter(p => {
-    const matchSearch = !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase());
-    const matchCategory = !activeCategory || p.categories.includes(activeCategory);
-    const matchStatus = !activeStatus || p.status === activeStatus;
-    return matchSearch && matchCategory && matchStatus;
-  });
+  const filtered = useMemo(() => {
+    let list = [...PROJECTS];
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      list = list.filter(p =>
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.tech.some(t => t.toLowerCase().includes(q))
+      );
+    }
+    if (activeFilter !== 'All') {
+      list = list.filter(p => p.categories.includes(activeFilter));
+    }
+    switch (sort) {
+      case 'oldest': list.sort((a, b) => a.year.localeCompare(b.year)); break;
+      case 'views':  list.sort((a, b) => b.views - a.views); break;
+      case 'likes':  list.sort((a, b) => b.likes - a.likes); break;
+      default:       list.sort((a, b) => b.year.localeCompare(a.year)); break;
+    }
+    return list;
+  }, [search, activeFilter, sort]);
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
-  const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const paginated  = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+
+  const resultText = (search || activeFilter !== 'All')
+    ? `${filtered.length} project${filtered.length !== 1 ? 's' : ''} found${search ? ` for "${search}"` : ''}${activeFilter !== 'All' ? ` in ${activeFilter}` : ''}`
+    : undefined;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pt-24">
@@ -78,170 +108,180 @@ export default function ProjectsAll() {
         </p>
       </motion.div>
 
-      {/* Filters row */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="flex flex-col md:flex-row gap-4 mb-10"
-      >
-        {/* Search */}
-        <SearchBar
-          value={search}
-          onChange={v => { setSearch(v); resetPage(); }}
-          placeholder="Search projects…"
-          className="flex-1 max-w-sm"
-        />
+      {/* Toolbar */}
+      <FilterToolbar
+        search={search}
+        onSearch={v => { setSearch(v); resetPage(); }}
+        searchPlaceholder="Search projects…"
+        filterOptions={FILTER_OPTIONS}
+        activeFilter={activeFilter}
+        onFilter={v => { setActiveFilter(v); resetPage(); }}
+        sortOptions={SORT_OPTIONS}
+        activeSort={sort}
+        onSort={v => { setSort(v); resetPage(); }}
+        viewMode={viewMode}
+        onViewMode={setViewMode}
+        resultText={resultText}
+      />
 
-        {/* Category pills */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => { setActiveCategory(null); resetPage(); }}
-            className={cn(
-              "px-3 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all",
-              !activeCategory
-                ? "bg-primary text-primary-foreground border-primary"
-                : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
-            )}
-          >
-            All
-          </button>
-          {ALL_CATEGORIES.map(cat => (
-            <button
-              key={cat}
-              onClick={() => { setActiveCategory(activeCategory === cat ? null : cat); resetPage(); }}
-              className={cn(
-                "px-3 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all",
-                activeCategory === cat
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground"
-              )}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+      {/* Grid view */}
+      {viewMode === 'grid' && (
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <AnimatePresence mode="popLayout">
+            {paginated.map((project, i) => {
+              const badge    = project.badge ? BADGE_CONFIG[project.badge] : null;
+              const phaseCls = PHASE_CONFIG[project.phase] ?? PHASE_CONFIG.Initial;
+              const statusCls = STATUS_CONFIG[project.status] ?? 'text-muted-foreground';
 
-        {/* Status filter */}
-        <div className="flex items-center gap-2 ml-auto">
-          {["Completed", "In Progress"].map(s => (
-            <button
-              key={s}
-              onClick={() => { setActiveStatus(activeStatus === s ? null : s); resetPage(); }}
-              className={cn(
-                "px-3 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all",
-                activeStatus === s
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "border-border text-muted-foreground hover:border-primary/50"
-              )}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        <AnimatePresence mode="popLayout">
-          {paginated.map((project, i) => {
-            const badge = project.badge ? BADGE_CONFIG[project.badge] : null;
-            const phaseCls = PHASE_CONFIG[project.phase] ?? PHASE_CONFIG.Initial;
-            const statusCls = STATUS_CONFIG[project.status] ?? "text-muted-foreground";
-
-            return (
-              <motion.div
-                key={project.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ delay: i * 0.04 }}
-                className="group glass-panel overflow-hidden text-left card-hover cursor-pointer"
-                style={{
-                  backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
-                  backgroundSize: '16px 16px',
-                }}
-                onClick={() => navigate(`/projects/${project.slug}`)}
-              >
-                {/* Top meta */}
-                <div className="flex items-start justify-between px-4 pt-4 pb-2">
-                  <span className="text-xs font-black text-muted-foreground tracking-widest">{project.year}</span>
-                  <div className="flex flex-col items-end gap-1">
-                    {badge && (
-                      <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
-                        {badge.icon} {badge.label.toUpperCase()}
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ delay: i * 0.04 }}
+                  className="group glass-panel overflow-hidden text-left card-hover cursor-pointer"
+                  style={{
+                    backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                    backgroundSize: '16px 16px',
+                  }}
+                  onClick={() => navigate(`/projects/${project.slug}`)}
+                >
+                  <div className="flex items-start justify-between px-4 pt-4 pb-2">
+                    <span className="text-xs font-black text-muted-foreground tracking-widest">{project.year}</span>
+                    <div className="flex flex-col items-end gap-1">
+                      {badge && (
+                        <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
+                          {badge.icon} {badge.label.toUpperCase()}
+                        </span>
+                      )}
+                      <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
+                        {project.phase}
                       </span>
-                    )}
-                    <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
+                    </div>
+                  </div>
+
+                  <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-5xl font-black text-primary/20">{project.id.toString().padStart(2,'0')}</span>
+                    </div>
+                    <div className="absolute top-2 right-2">
+                      <span className="flex items-center gap-1 text-xs text-muted-foreground bg-background/60 backdrop-blur px-2 py-1 rounded-lg">
+                        <Eye className="w-3.5 h-3.5" /> {project.views}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="px-4 pt-4 pb-5 space-y-3">
+                    <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight">
+                      {project.title}
+                    </h3>
+                    <div className="flex items-center gap-2">
+                      <span className={cn("text-xs font-black", statusCls)}>● {project.status}</span>
+                      <span className="text-border">·</span>
+                      <div className="flex flex-wrap gap-1">
+                        {project.categories.slice(0, 2).map(cat => (
+                          <span key={cat} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">
+                            {cat}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{project.description}</p>
+                    <div className="pt-1 flex items-center gap-3">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-black text-primary uppercase tracking-widest group-hover:gap-2.5 transition-all">
+                        Project Insights <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                      <div className="ml-auto flex flex-wrap gap-1">
+                        {project.tech.slice(0, 2).map(t => (
+                          <span key={t} className="px-2 py-0.5 text-[10px] font-semibold bg-secondary text-muted-foreground rounded-xl border border-border">{t}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
+      )}
+
+      {/* List view */}
+      {viewMode === 'list' && (
+        <div className="flex flex-col gap-3">
+          <AnimatePresence mode="popLayout">
+            {paginated.map((project, i) => {
+              const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
+              const phaseCls  = PHASE_CONFIG[project.phase] ?? PHASE_CONFIG.Initial;
+              const statusCls = STATUS_CONFIG[project.status] ?? 'text-muted-foreground';
+
+              return (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 12 }}
+                  transition={{ delay: i * 0.04 }}
+                  className="glass-panel px-5 py-4 flex items-center gap-5 card-hover group cursor-pointer"
+                  style={{
+                    backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                    backgroundSize: '16px 16px',
+                  }}
+                  onClick={() => navigate(`/projects/${project.slug}`)}
+                >
+                  <div className="hidden sm:flex flex-col items-center justify-center w-10 shrink-0">
+                    <span className="text-2xl font-black text-primary/20 leading-none">{project.id.toString().padStart(2,'0')}</span>
+                  </div>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight line-clamp-1">
+                        {project.title}
+                      </h3>
+                      {badge && (
+                        <span className={cn("hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black shrink-0", badge.cls)}>
+                          {badge.icon} {badge.label}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-muted-foreground text-xs line-clamp-1 leading-relaxed">{project.description}</p>
+                  </div>
+
+                  <div className="hidden md:flex flex-wrap gap-1 shrink-0">
+                    {project.categories.slice(0, 2).map(cat => (
+                      <span key={cat} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">
+                        {cat}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0 text-xs text-muted-foreground">
+                    <span className={cn("hidden sm:block font-black text-xs", statusCls)}>● {project.status}</span>
+                    <span className={cn("hidden sm:block px-2 py-0.5 text-[10px] font-black rounded-lg border tracking-widest uppercase", phaseCls)}>
                       {project.phase}
                     </span>
-                  </div>
-                </div>
-
-                {/* Image placeholder */}
-                <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-5xl font-black text-primary/20">{project.id.toString().padStart(2,'0')}</span>
-                  </div>
-                  <div className="absolute top-2 right-2">
-                    <span className="flex items-center gap-1 text-xs text-muted-foreground bg-background/60 backdrop-blur px-2 py-1 rounded-lg">
-                      <Eye className="w-3.5 h-3.5" /> {project.views}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="px-4 pt-4 pb-5 space-y-3">
-                  <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight">
-                    {project.title}
-                  </h3>
-
-                  <div className="flex items-center gap-2">
-                    <span className={cn("text-xs font-black", statusCls)}>● {project.status}</span>
-                    <span className="text-border">·</span>
-                    <div className="flex flex-wrap gap-1">
-                      {project.categories.slice(0, 2).map(cat => (
-                        <span key={cat} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">
-                          {cat}
-                        </span>
-                      ))}
-                    </div>
+                    <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {project.views}</span>
+                    <span className="text-xs font-semibold text-muted-foreground">{project.year}</span>
                   </div>
 
-                  <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  <div className="pt-1 flex items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-black text-primary uppercase tracking-widest group-hover:gap-2.5 transition-all">
-                      Project Insights <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                    <div className="ml-auto flex flex-wrap gap-1">
-                      {project.tech.slice(0, 2).map(t => (
-                        <span key={t} className="px-2 py-0.5 text-[10px] font-semibold bg-secondary text-muted-foreground rounded-xl border border-border">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
-      </motion.div>
+                  <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+      )}
 
       {/* Empty state */}
       {filtered.length === 0 && (
         <div className="text-center py-24">
-          <p className="text-muted-foreground text-lg mb-4">No projects match your filters.</p>
+          <Search className="w-10 h-10 mx-auto mb-3 text-muted-foreground opacity-30" />
+          <p className="text-muted-foreground text-sm font-semibold mb-3">No projects match your filters.</p>
           <button
-            onClick={() => { setSearch(''); setActiveCategory(null); setActiveStatus(null); resetPage(); }}
+            onClick={() => { setSearch(''); setActiveFilter('All'); resetPage(); }}
             className="text-primary font-black text-sm uppercase tracking-widest hover:underline"
           >
             Clear all filters
@@ -249,9 +289,7 @@ export default function ProjectsAll() {
         </div>
       )}
 
-      {/* Pagination */}
       <Pagination page={page} totalPages={totalPages} onChange={setPage} className="mt-10" />
-
     </div>
   );
 }

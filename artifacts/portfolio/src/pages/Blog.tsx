@@ -3,11 +3,10 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar, Clock, ArrowRight, Search, X,
-  ExternalLink, SlidersHorizontal,
+  ExternalLink,
   Heart, Send, ChevronDown, ChevronUp, MessageCircle,
-  LayoutGrid, LayoutList, Filter,
 } from 'lucide-react';
-import SearchBar from '@/components/ui/SearchBar';
+import FilterToolbar from '@/components/ui/FilterToolbar';
 import Pagination from '@/components/ui/Pagination';
 import { toast } from 'sonner';
 import { BLOG_POSTS, BLOG_COMMENTS } from '@/lib/mock-data';
@@ -327,8 +326,6 @@ export default function Blog() {
   const [sort, setSort]           = useState('newest');
   const [page, setPage]           = useState(1);
   const [modal, setModal]         = useState<Post | null>(null);
-  const [showSort, setShowSort]   = useState(false);
-  const [showFilter, setShowFilter] = useState(false);
   const [viewMode, setViewMode]   = useState<'grid' | 'list'>('grid');
 
   const allTags = useMemo(() => {
@@ -425,132 +422,24 @@ export default function Blog() {
         </motion.div>
       )}
 
-      {/* ── Search + Filter + Sort + View Toggle — single row ── */}
-      <div className="mb-8">
-        <div className="flex items-center gap-2">
-
-          {/* Search */}
-          <SearchBar
-            value={search}
-            onChange={v => { setSearch(v); resetPage(); }}
-            placeholder="Search articles…"
-            className="flex-1"
-          />
-
-          {/* Filter dropdown */}
-          <div className="relative shrink-0">
-            <button
-              onClick={() => { setShowFilter(p => !p); setShowSort(false); }}
-              className={cn(
-                'flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200 whitespace-nowrap',
-                showFilter || activeTag !== 'All'
-                  ? 'border-primary text-primary bg-primary/10'
-                  : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
-              )}
-            >
-              <Filter className="w-3.5 h-3.5" />
-              {activeTag === 'All' ? 'Filter' : activeTag}
-              <ChevronDown className={cn('w-3 h-3 transition-transform', showFilter && 'rotate-180')} />
-            </button>
-            <AnimatePresence>
-              {showFilter && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute left-0 top-full mt-2 w-48 rounded-xl border border-border shadow-xl z-20 overflow-hidden"
-                  style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 97%)' }}
-                >
-                  {allTags.map(tag => (
-                    <button
-                      key={tag}
-                      onClick={() => { setActiveTag(tag); setShowFilter(false); resetPage(); }}
-                      className={cn(
-                        'w-full text-left px-4 py-2.5 text-xs font-bold transition-colors flex items-center justify-between',
-                        activeTag === tag
-                          ? 'text-primary bg-primary/10'
-                          : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
-                      )}
-                    >
-                      {tag}
-                      {activeTag === tag && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Sort dropdown */}
-          <div className="relative shrink-0">
-            <button
-              onClick={() => { setShowSort(p => !p); setShowFilter(false); }}
-              className={cn(
-                'flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200 whitespace-nowrap',
-                showSort ? 'border-primary text-primary bg-primary/10' : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
-              )}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              {SORT_OPTIONS.find(o => o.value === sort)?.label}
-              <ChevronDown className={cn('w-3 h-3 transition-transform', showSort && 'rotate-180')} />
-            </button>
-            <AnimatePresence>
-              {showSort && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-full mt-2 w-44 rounded-xl border border-border shadow-xl z-20 overflow-hidden"
-                  style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 97%)' }}
-                >
-                  {SORT_OPTIONS.map(opt => (
-                    <button
-                      key={opt.value}
-                      onClick={() => { setSort(opt.value); setShowSort(false); resetPage(); }}
-                      className={cn(
-                        'w-full text-left px-4 py-2.5 text-xs font-bold transition-colors flex items-center justify-between',
-                        sort === opt.value ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
-                      )}
-                    >
-                      {opt.label}
-                      {sort === opt.value && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* View toggle */}
-          <div className="flex items-center rounded-xl border border-border overflow-hidden shrink-0"
-            style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}>
-            <button
-              onClick={() => setViewMode('grid')}
-              className={cn('p-2.5 transition-colors', viewMode === 'grid' ? 'bg-primary text-white' : 'text-muted-foreground hover:text-foreground')}
-              title="Grid view"
-            >
-              <LayoutGrid className="w-4 h-4" />
-            </button>
-            <button
-              onClick={() => setViewMode('list')}
-              className={cn('p-2.5 transition-colors', viewMode === 'list' ? 'bg-primary text-white' : 'text-muted-foreground hover:text-foreground')}
-              title="List view"
-            >
-              <LayoutList className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-
-        {(search || activeTag !== 'All') && (
-          <p className="text-xs text-muted-foreground mt-3">
-            {filtered.length} article{filtered.length !== 1 ? 's' : ''} found
-            {search && <> for "<span className="text-foreground font-semibold">{search}</span>"</>}
-            {activeTag !== 'All' && <> in <span className="text-foreground font-semibold">#{activeTag}</span></>}
-          </p>
-        )}
-      </div>
+      <FilterToolbar
+        search={search}
+        onSearch={v => { setSearch(v); resetPage(); }}
+        searchPlaceholder="Search articles…"
+        filterOptions={allTags.map(t => ({ value: t, label: t }))}
+        activeFilter={activeTag}
+        onFilter={v => { setActiveTag(v); resetPage(); }}
+        sortOptions={SORT_OPTIONS}
+        activeSort={sort}
+        onSort={v => { setSort(v); resetPage(); }}
+        viewMode={viewMode}
+        onViewMode={setViewMode}
+        resultText={
+          (search || activeTag !== 'All')
+            ? `${filtered.length} article${filtered.length !== 1 ? 's' : ''} found${search ? ` for "${search}"` : ''}${activeTag !== 'All' ? ` in #${activeTag}` : ''}`
+            : undefined
+        }
+      />
 
       {/* ── Posts Grid / List ── */}
       {gridPosts.length > 0 ? (
