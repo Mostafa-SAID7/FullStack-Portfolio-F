@@ -253,6 +253,86 @@ export const ALL_TECH_TAGS = Array.from(
   new Set(PROJECTS.flatMap(p => p.tech))
 ).sort();
 
+export const PROJECT_COMMENTS: Record<number, Array<{
+  id: number;
+  author: string;
+  avatar: string;
+  time: string;
+  text: string;
+  likes: number;
+  replies: Array<{ id: number; author: string; avatar: string; time: string; text: string; likes: number }>;
+}>> = {
+  1: [
+    {
+      id: 1,
+      author: "Alex Johnson",
+      avatar: "AJ",
+      time: "2 days ago",
+      text: "This is an impressive project! The real-time data feeds are incredibly smooth. How did you handle the WebSocket reconnection logic?",
+      likes: 12,
+      replies: [
+        { id: 11, author: "M.Said", avatar: "MS", time: "1 day ago", text: "Thanks! I used exponential backoff with a max retry of 5 attempts. If all fail, it falls back to polling every 30 seconds.", likes: 5 },
+        { id: 12, author: "Sara Kim", avatar: "SK", time: "1 day ago", text: "That's a solid approach. Did you consider using a library like socket.io for that?", likes: 2 },
+      ],
+    },
+    {
+      id: 2,
+      author: "David Chen",
+      avatar: "DC",
+      time: "5 days ago",
+      text: "Love the UI! The customizable widget layouts remind me of Grafana but way cleaner. Is the drag-and-drop built from scratch?",
+      likes: 8,
+      replies: [
+        { id: 21, author: "M.Said", avatar: "MS", time: "4 days ago", text: "I used react-grid-layout under the hood. It handles the drag/resize logic perfectly.", likes: 3 },
+      ],
+    },
+    {
+      id: 3,
+      author: "Priya Sharma",
+      avatar: "PS",
+      time: "1 week ago",
+      text: "Just starred the repo. The query builder is especially impressive — very intuitive for non-technical users.",
+      likes: 15,
+      replies: [],
+    },
+  ],
+  2: [
+    {
+      id: 1,
+      author: "Tom Baker",
+      avatar: "TB",
+      time: "3 days ago",
+      text: "The multi-provider switching mid-conversation is a killer feature. Have you thought about adding Mistral or Llama support?",
+      likes: 20,
+      replies: [
+        { id: 11, author: "M.Said", avatar: "MS", time: "2 days ago", text: "Yes! Mistral is on the roadmap. The abstraction layer makes it easy to add new providers.", likes: 7 },
+      ],
+    },
+    {
+      id: 2,
+      author: "Emma Wilson",
+      avatar: "EW",
+      time: "1 week ago",
+      text: "The streaming responses feel so natural. I'm curious about your approach to handling partial JSON from the stream.",
+      likes: 9,
+      replies: [],
+    },
+  ],
+  3: [
+    {
+      id: 1,
+      author: "James Lee",
+      avatar: "JL",
+      time: "1 day ago",
+      text: "60+ components and all accessible? That's incredible work. Are you planning to publish this to npm?",
+      likes: 18,
+      replies: [
+        { id: 11, author: "M.Said", avatar: "MS", time: "12 hours ago", text: "Working on it! The npm package is in progress, should be ready next month.", likes: 6 },
+      ],
+    },
+  ],
+};
+
 export const BLOG_POSTS = [
   {
     id: 1,

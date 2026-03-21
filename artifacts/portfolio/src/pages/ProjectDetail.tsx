@@ -1,21 +1,193 @@
 import { useState } from 'react';
 import { Link, useParams } from 'wouter';
 import { toast } from 'sonner';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
-  Github, ChevronRight, ArrowLeft
+  Github, ChevronRight, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight
 } from 'lucide-react';
-import { PROJECTS } from '@/lib/mock-data';
+import { PROJECTS, PROJECT_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/App';
+
+type Reply = { id: number; author: string; avatar: string; time: string; text: string; likes: number };
+type Comment = {
+  id: number; author: string; avatar: string; time: string; text: string;
+  likes: number; replies: Reply[];
+};
+
+function AvatarBubble({ initials, size = 'md' }: { initials: string; size?: 'sm' | 'md' }) {
+  const colors: Record<string, string> = {
+    AJ: 'bg-blue-600', DC: 'bg-purple-600', PS: 'bg-green-600',
+    TB: 'bg-orange-600', EW: 'bg-pink-600', JL: 'bg-cyan-600',
+    SK: 'bg-yellow-600', MS: 'bg-primary',
+  };
+  const bg = colors[initials] ?? 'bg-primary';
+  return (
+    <div className={cn(
+      'flex items-center justify-center rounded-full font-black text-white shrink-0 uppercase tracking-wider',
+      size === 'sm' ? 'w-7 h-7 text-[10px]' : 'w-9 h-9 text-xs',
+      bg
+    )}>
+      {initials}
+    </div>
+  );
+}
+
+function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean }) {
+  const [liked, setLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(comment.likes);
+  const [showReplies, setShowReplies] = useState(false);
+  const [replyOpen, setReplyOpen] = useState(false);
+  const [replyText, setReplyText] = useState('');
+
+  const handleLike = () => {
+    setLiked(p => !p);
+    setLikeCount(p => liked ? p - 1 : p + 1);
+  };
+
+  const handleReply = () => {
+    if (!replyText.trim()) return;
+    toast.success('Reply posted!', { description: 'Your reply has been added.' });
+    setReplyText('');
+    setReplyOpen(false);
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="flex gap-3"
+    >
+      <AvatarBubble initials={comment.avatar} />
+      <div className="flex-1 min-w-0">
+        <div
+          className="p-4 rounded-2xl rounded-tl-none border border-border"
+          style={{ backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 94%)' }}
+        >
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-sm font-black text-foreground">{comment.author}</span>
+            <span className="text-[11px] text-muted-foreground">{comment.time}</span>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">{comment.text}</p>
+        </div>
+
+        <div className="flex items-center gap-4 mt-2 px-1">
+          <button
+            onClick={handleLike}
+            className={cn(
+              'flex items-center gap-1 text-xs font-bold transition-colors',
+              liked ? 'text-primary' : 'text-muted-foreground hover:text-primary'
+            )}
+          >
+            <Heart className={cn('w-3.5 h-3.5', liked && 'fill-primary')} />
+            {likeCount}
+          </button>
+          <button
+            onClick={() => setReplyOpen(p => !p)}
+            className="text-xs font-bold text-muted-foreground hover:text-primary transition-colors"
+          >
+            Reply
+          </button>
+          {comment.replies.length > 0 && (
+            <button
+              onClick={() => setShowReplies(p => !p)}
+              className="flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-primary transition-colors"
+            >
+              {showReplies ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              {showReplies ? 'Hide' : `${comment.replies.length}`} {comment.replies.length === 1 ? 'reply' : 'replies'}
+            </button>
+          )}
+        </div>
+
+        <AnimatePresence>
+          {replyOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden mt-3"
+            >
+              <div className="flex gap-2">
+                <AvatarBubble initials="MS" size="sm" />
+                <div className="flex-1 flex items-center gap-2">
+                  <input
+                    value={replyText}
+                    onChange={e => setReplyText(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && handleReply()}
+                    placeholder="Write a reply..."
+                    className="flex-1 bg-transparent border border-border rounded-xl px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
+                  />
+                  <button
+                    onClick={handleReply}
+                    className="w-8 h-8 flex items-center justify-center rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors shrink-0"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
+          {showReplies && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="overflow-hidden mt-3 space-y-3 pl-3 border-l-2 border-primary/20"
+            >
+              {comment.replies.map(reply => (
+                <ReplyCard key={reply.id} reply={reply} isDark={isDark} />
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+}
+
+function ReplyCard({ reply, isDark }: { reply: Reply; isDark: boolean }) {
+  const [liked, setLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(reply.likes);
+
+  return (
+    <div className="flex gap-2">
+      <AvatarBubble initials={reply.avatar} size="sm" />
+      <div className="flex-1">
+        <div
+          className="p-3 rounded-xl rounded-tl-none border border-border"
+          style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 91%)' }}
+        >
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-xs font-black text-foreground">{reply.author}</span>
+            <span className="text-[10px] text-muted-foreground">{reply.time}</span>
+          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed">{reply.text}</p>
+        </div>
+        <button
+          onClick={() => { setLiked(p => !p); setLikeCount(p => liked ? p - 1 : p + 1); }}
+          className={cn(
+            'flex items-center gap-1 mt-1.5 px-1 text-[11px] font-bold transition-colors',
+            liked ? 'text-primary' : 'text-muted-foreground hover:text-primary'
+          )}
+        >
+          <Heart className={cn('w-3 h-3', liked && 'fill-primary')} /> {likeCount}
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
+  const { isDark } = useTheme();
   const project = PROJECTS.find(p => p.slug === slug);
 
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(project?.likes ?? 0);
   const [activeCategory, setActiveCategory] = useState(0);
+  const [commentText, setCommentText] = useState('');
 
   if (!project) {
     return (
@@ -29,18 +201,25 @@ export default function ProjectDetail() {
     );
   }
 
+  const comments = PROJECT_COMMENTS[project.id] ?? [];
+  const related = PROJECTS.filter(p => p.id !== project.id && p.categories.some(c => project.categories.includes(c))).slice(0, 2);
+
   const handleLike = () => {
     const next = !liked;
     setLiked(next);
     setLikeCount(prev => next ? prev + 1 : prev - 1);
-    if (next) {
-      toast.success(`Liked "${project.title}"`, { description: 'Thanks for the love!' });
-    }
+    if (next) toast.success(`Liked "${project.title}"`, { description: 'Thanks for the love!' });
   };
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href).catch(() => {});
     toast.success('Link copied to clipboard!', { description: 'Share this project with others.' });
+  };
+
+  const handleComment = () => {
+    if (!commentText.trim()) return;
+    toast.success('Comment posted!', { description: 'Your comment has been added.' });
+    setCommentText('');
   };
 
   return (
@@ -57,14 +236,13 @@ export default function ProjectDetail() {
         <span className="text-foreground">{project.title}</span>
       </motion.nav>
 
-      {/* Header row: categories + status */}
+      {/* Header row */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
       >
-        {/* Category tabs */}
         <div className="flex flex-wrap items-center gap-2">
           {project.categories.map((cat, i) => (
             <button
@@ -81,8 +259,6 @@ export default function ProjectDetail() {
             </button>
           ))}
         </div>
-
-        {/* Status badges */}
         <div className="flex items-center gap-2">
           <span className={cn(
             "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold tracking-wider rounded-xl border",
@@ -112,9 +288,13 @@ export default function ProjectDetail() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.12 }}
         className="relative w-full aspect-video rounded-2xl overflow-hidden glass-panel mb-8 bg-gradient-to-br from-primary/20 to-primary/5"
+        style={{
+          backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
+          backgroundSize: '20px 20px',
+        }}
       >
         <div className="w-full h-full flex items-center justify-center">
-          <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2,'0')}</span>
+          <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
       </motion.div>
@@ -124,15 +304,13 @@ export default function ProjectDetail() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="flex items-center gap-4 mb-10"
+        className="flex flex-wrap items-center gap-3 mb-10"
       >
         <button
           onClick={handleLike}
           className={cn(
             "flex items-center gap-2 px-4 py-2 rounded-xl border text-sm font-bold transition-all duration-200",
-            liked
-              ? "bg-primary/10 border-primary/40 text-primary"
-              : "border-border text-muted-foreground hover:border-primary/40 hover:text-primary"
+            liked ? "bg-primary/10 border-primary/40 text-primary" : "border-border text-muted-foreground hover:border-primary/40 hover:text-primary"
           )}
         >
           <Heart className={cn("w-4 h-4", liked && "fill-primary")} />
@@ -148,7 +326,7 @@ export default function ProjectDetail() {
           <Eye className="w-4 h-4" /> {project.views} views
         </span>
         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <MessageCircle className="w-4 h-4" /> {project.comments} comments
+          <MessageCircle className="w-4 h-4" /> {comments.length} comments
         </span>
         <div className="ml-auto flex items-center gap-2">
           <a href={project.githubUrl} className="flex items-center gap-1.5 text-xs font-black text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-xl border border-border hover:border-foreground/30">
@@ -165,24 +343,19 @@ export default function ProjectDetail() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.18 }}
-        className="grid md:grid-cols-3 gap-8"
+        className="grid md:grid-cols-3 gap-8 mb-16"
       >
-        {/* Long description */}
         <div className="md:col-span-2 glass-panel p-6 md:p-8">
           <h2 className="text-lg font-black uppercase tracking-widest text-muted-foreground mb-4">Project Overview</h2>
           <p className="text-foreground leading-relaxed text-base">{project.longDescription}</p>
         </div>
-
-        {/* Meta sidebar */}
         <div className="flex flex-col gap-4">
           <div className="glass-panel p-5">
             <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Project Details</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between items-center py-2 border-b border-border">
                 <span className="text-muted-foreground font-semibold">Status</span>
-                <span className={cn("font-black", project.status === "Completed" ? "text-blue-400" : "text-yellow-400")}>
-                  {project.status}
-                </span>
+                <span className={cn("font-black", project.status === "Completed" ? "text-blue-400" : "text-yellow-400")}>{project.status}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-border">
                 <span className="text-muted-foreground font-semibold">Year</span>
@@ -198,26 +371,140 @@ export default function ProjectDetail() {
               </div>
             </div>
           </div>
-
           <div className="glass-panel p-5">
             <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Tech Stack</h3>
             <div className="flex flex-wrap gap-2">
               {project.tech.map(t => (
-                <span key={t} className="px-3 py-1 text-xs font-bold bg-primary/10 text-primary rounded-xl border border-primary/20">
-                  {t}
-                </span>
+                <span key={t} className="px-3 py-1 text-xs font-bold bg-primary/10 text-primary rounded-xl border border-primary/20">{t}</span>
               ))}
             </div>
           </div>
         </div>
       </motion.div>
 
+      {/* Related Projects */}
+      {related.length > 0 && (
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="mb-16"
+        >
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-1 h-7 rounded-full bg-primary" />
+            <h2 className="text-2xl font-black uppercase tracking-widest">Related Projects</h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {related.map((rel, i) => (
+              <motion.div
+                key={rel.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.12, type: 'spring', stiffness: 110, damping: 16 }}
+                whileHover={{ y: -5, transition: { type: 'spring', stiffness: 280, damping: 18 } }}
+                className="group relative rounded-2xl border border-border overflow-hidden cursor-default"
+                style={{
+                  backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 96%)',
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
+                  backgroundSize: '18px 18px',
+                }}
+              >
+                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                  style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.5)' }} />
+
+                <div className="p-6">
+                  <span className="text-[10px] font-black tracking-widest uppercase text-primary mb-3 block">
+                    {rel.categories[0]}
+                  </span>
+
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                      <Code2 className="w-4 h-4" />
+                    </div>
+                    <h3 className="font-black text-lg group-hover:text-primary transition-colors duration-200 leading-tight">
+                      {rel.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-5 line-clamp-2">{rel.description}</p>
+
+                  <Link
+                    href={`/projects/${rel.slug}`}
+                    className="flex items-center gap-1.5 text-[11px] font-black text-primary uppercase tracking-widest hover:gap-3 transition-all duration-200"
+                  >
+                    View Project <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.section>
+      )}
+
+      {/* Comments & Replies */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="mb-16"
+      >
+        <div className="flex items-center gap-3 mb-8">
+          <div className="w-1 h-7 rounded-full bg-primary" />
+          <h2 className="text-2xl font-black uppercase tracking-widest">
+            Comments <span className="text-primary">({comments.length})</span>
+          </h2>
+        </div>
+
+        {/* Write a comment */}
+        <div
+          className="flex gap-3 mb-8 p-5 rounded-2xl border border-border"
+          style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
+        >
+          <AvatarBubble initials="MS" />
+          <div className="flex-1 flex flex-col gap-3">
+            <textarea
+              value={commentText}
+              onChange={e => setCommentText(e.target.value)}
+              placeholder="Share your thoughts about this project..."
+              rows={3}
+              className="w-full bg-transparent border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors resize-none"
+            />
+            <div className="flex justify-end">
+              <button
+                onClick={handleComment}
+                className="flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-white text-sm font-black hover:bg-primary/90 transition-colors"
+              >
+                <Send className="w-3.5 h-3.5" /> Post Comment
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Comment list */}
+        {comments.length > 0 ? (
+          <div className="space-y-6">
+            {comments.map(comment => (
+              <CommentCard key={comment.id} comment={comment} isDark={isDark} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12 text-muted-foreground">
+            <MessageCircle className="w-10 h-10 mx-auto mb-3 opacity-30" />
+            <p className="text-sm font-semibold">No comments yet. Be the first!</p>
+          </div>
+        )}
+      </motion.section>
+
       {/* Back link */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.4 }}
-        className="mt-16 pt-8 border-t border-border"
+        className="pt-8 border-t border-border"
       >
         <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-sm uppercase tracking-widest">
           <ArrowLeft className="w-4 h-4" /> Back to All Projects
