@@ -3,18 +3,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar, Clock, ArrowRight, Search, X,
   ExternalLink, ChevronLeft, ChevronRight, SlidersHorizontal,
+  Heart, Send, ChevronDown, ChevronUp, MessageCircle,
 } from 'lucide-react';
-import { BLOG_POSTS } from '@/lib/mock-data';
+import { toast } from 'sonner';
+import { BLOG_POSTS, BLOG_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
 
 type Post = typeof BLOG_POSTS[0];
+type Reply = { id: number; author: string; avatar: string; time: string; text: string; likes: number };
+type Comment = { id: number; author: string; avatar: string; time: string; text: string; likes: number; replies: Reply[] };
 
 const PER_PAGE = 6;
 
 const SOURCE_COLORS: Record<string, string> = {
   'Dev.to':  'bg-zinc-800 text-white border-zinc-700',
   'Medium':  'bg-green-600/20 text-green-400 border-green-600/30',
+};
+
+const AVATAR_COLORS: Record<string, string> = {
+  AJ: 'bg-blue-600', DC: 'bg-purple-600', PS: 'bg-green-600',
+  TB: 'bg-orange-600', EW: 'bg-pink-600', JL: 'bg-cyan-600',
+  SK: 'bg-yellow-600', MS: 'bg-primary',
 };
 
 const SORT_OPTIONS = [
@@ -24,11 +34,140 @@ const SORT_OPTIONS = [
   { value: 'longest',  label: 'Longest Read' },
 ];
 
-function parseMinutes(readTime: string) {
-  return parseInt(readTime) || 0;
+function parseMinutes(readTime: string) { return parseInt(readTime) || 0; }
+
+/* ── Avatar ── */
+function AvatarBubble({ initials, size = 'md' }: { initials: string; size?: 'sm' | 'md' }) {
+  const bg = AVATAR_COLORS[initials] ?? 'bg-primary';
+  return (
+    <div className={cn(
+      'flex items-center justify-center rounded-full font-black text-white shrink-0 uppercase tracking-wider',
+      size === 'sm' ? 'w-7 h-7 text-[10px]' : 'w-9 h-9 text-xs', bg
+    )}>
+      {initials}
+    </div>
+  );
 }
 
+/* ── Reply card ── */
+function ReplyCard({ reply, isDark }: { reply: Reply; isDark: boolean }) {
+  const [liked, setLiked] = useState(false);
+  const [count, setCount] = useState(reply.likes);
+  return (
+    <div className="flex gap-2">
+      <AvatarBubble initials={reply.avatar} size="sm" />
+      <div className="flex-1 min-w-0">
+        <div className="p-3 rounded-xl rounded-tl-none border border-border"
+          style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 92%)' }}>
+          <div className="flex items-center justify-between mb-1">
+            <span className="text-xs font-black text-foreground">{reply.author}</span>
+            <span className="text-[10px] text-muted-foreground">{reply.time}</span>
+          </div>
+          <p className="text-xs text-muted-foreground leading-relaxed">{reply.text}</p>
+        </div>
+        <button
+          onClick={() => { setLiked(p => !p); setCount(p => liked ? p - 1 : p + 1); }}
+          className={cn('flex items-center gap-1 mt-1.5 px-1 text-[11px] font-bold transition-colors',
+            liked ? 'text-primary' : 'text-muted-foreground hover:text-primary')}
+        >
+          <Heart className={cn('w-3 h-3', liked && 'fill-primary')} /> {count}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ── Comment card ── */
+function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean }) {
+  const [liked, setLiked] = useState(false);
+  const [count, setCount] = useState(comment.likes);
+  const [showReplies, setShowReplies] = useState(false);
+  const [replyOpen, setReplyOpen] = useState(false);
+  const [replyText, setReplyText] = useState('');
+
+  const handleReply = () => {
+    if (!replyText.trim()) return;
+    toast.success('Reply posted!');
+    setReplyText(''); setReplyOpen(false);
+  };
+
+  return (
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex gap-3">
+      <AvatarBubble initials={comment.avatar} />
+      <div className="flex-1 min-w-0">
+        <div className="p-4 rounded-2xl rounded-tl-none border border-border"
+          style={{ backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 94%)' }}>
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-sm font-black text-foreground">{comment.author}</span>
+            <span className="text-[11px] text-muted-foreground">{comment.time}</span>
+          </div>
+          <p className="text-sm text-muted-foreground leading-relaxed">{comment.text}</p>
+        </div>
+
+        <div className="flex items-center gap-4 mt-2 px-1">
+          <button
+            onClick={() => { setLiked(p => !p); setCount(p => liked ? p - 1 : p + 1); }}
+            className={cn('flex items-center gap-1 text-xs font-bold transition-colors',
+              liked ? 'text-primary' : 'text-muted-foreground hover:text-primary')}
+          >
+            <Heart className={cn('w-3.5 h-3.5', liked && 'fill-primary')} /> {count}
+          </button>
+          <button onClick={() => setReplyOpen(p => !p)}
+            className="text-xs font-bold text-muted-foreground hover:text-primary transition-colors">
+            Reply
+          </button>
+          {comment.replies.length > 0 && (
+            <button onClick={() => setShowReplies(p => !p)}
+              className="flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-primary transition-colors">
+              {showReplies ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+              {showReplies ? 'Hide' : comment.replies.length} {comment.replies.length === 1 ? 'reply' : 'replies'}
+            </button>
+          )}
+        </div>
+
+        <AnimatePresence>
+          {replyOpen && (
+            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }} className="overflow-hidden mt-3">
+              <div className="flex gap-2">
+                <AvatarBubble initials="MS" size="sm" />
+                <div className="flex-1 flex items-center gap-2">
+                  <input value={replyText} onChange={e => setReplyText(e.target.value)}
+                    onKeyDown={e => e.key === 'Enter' && handleReply()}
+                    placeholder="Write a reply…"
+                    className="flex-1 bg-transparent border border-border rounded-xl px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors" />
+                  <button onClick={handleReply}
+                    className="w-8 h-8 flex items-center justify-center rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors shrink-0">
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+          {showReplies && (
+            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }} className="overflow-hidden mt-3 space-y-3 pl-3 border-l-2 border-primary/20">
+              {comment.replies.map(r => <ReplyCard key={r.id} reply={r} isDark={isDark} />)}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  );
+}
+
+/* ── Article Modal ── */
 function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => void; isDark: boolean }) {
+  const [newComment, setNewComment] = useState('');
+  const comments: Comment[] = BLOG_COMMENTS[post.id] ?? [];
+  const postIndex = BLOG_POSTS.findIndex(p => p.id === post.id) + 1;
+
+  const handleComment = () => {
+    if (!newComment.trim()) return;
+    toast.success('Comment posted!');
+    setNewComment('');
+  };
+
   return (
     <AnimatePresence>
       <motion.div
@@ -41,61 +180,130 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
         <div className="absolute inset-0 bg-background/85 backdrop-blur-sm" />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          initial={{ opacity: 0, scale: 0.96, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 20 }}
-          transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-          className="relative w-full max-w-2xl max-h-[85vh] rounded-2xl border border-border overflow-hidden shadow-2xl flex flex-col"
-          style={{ backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 97%)' }}
+          exit={{ opacity: 0, scale: 0.96, y: 24 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+          className="relative w-full max-w-4xl max-h-[90vh] rounded-2xl border border-border overflow-hidden shadow-2xl flex flex-col"
+          style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
           onClick={e => e.stopPropagation()}
         >
-          {/* Header */}
-          <div className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-border shrink-0">
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                {post.tags.map(tag => (
-                  <span key={tag} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">
-                    #{tag}
-                  </span>
-                ))}
-                <span className={cn('px-2.5 py-0.5 text-[10px] font-black rounded-lg border', SOURCE_COLORS[post.source] ?? 'bg-secondary text-foreground border-border')}>
+          {/* ── Top two-column panel ── */}
+          <div className="grid md:grid-cols-[40%_60%] border-b border-border" style={{ minHeight: 320 }}>
+
+            {/* Left — image panel */}
+            <div className="relative hidden md:flex flex-col items-center justify-center border-r border-border overflow-hidden"
+              style={{
+                backgroundColor: isDark ? 'hsl(0 0% 3%)' : 'hsl(0 0% 94%)',
+                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.22)' : 'hsl(0 84% 47% / 0.12)'} 1.5px, transparent 1.5px)`,
+                backgroundSize: '20px 20px',
+              }}
+            >
+              {/* Glow */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="w-48 h-48 rounded-full bg-primary/10 blur-3xl" />
+              </div>
+              {/* Big number */}
+              <span className="relative text-[120px] font-black text-primary/10 leading-none select-none">
+                {String(postIndex).padStart(2, '0')}
+              </span>
+              {/* Source badge */}
+              <div className="absolute bottom-4 left-4 right-4 flex flex-col gap-2">
+                <span className={cn('self-start px-3 py-1 text-[11px] font-black rounded-lg border', SOURCE_COLORS[post.source] ?? 'bg-secondary text-foreground border-border')}>
                   {post.source}
                 </span>
-              </div>
-              <h2 className="text-xl font-black leading-snug text-foreground">{post.title}</h2>
-              <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{post.date}</span>
-                <span className="text-border">•</span>
-                <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{post.readTime}</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {post.tags.map(tag => (
+                    <span key={tag} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-            <button
-              onClick={onClose}
-              className="w-8 h-8 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors shrink-0 mt-1"
-            >
-              <X className="w-4 h-4" />
-            </button>
+
+            {/* Right — article details */}
+            <div className="flex flex-col overflow-hidden">
+              {/* Header row */}
+              <div className="flex items-start justify-between gap-3 px-6 pt-5 pb-4 shrink-0">
+                <div className="flex-1 min-w-0">
+                  {/* Mobile: tags (visible when left col hidden) */}
+                  <div className="flex md:hidden flex-wrap gap-1.5 mb-2">
+                    {post.tags.map(tag => (
+                      <span key={tag} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">#{tag}</span>
+                    ))}
+                  </div>
+                  <h2 className="text-lg font-black leading-snug text-foreground">{post.title}</h2>
+                  <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{post.date}</span>
+                    <span className="text-border">•</span>
+                    <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" />{post.readTime}</span>
+                    <span className="flex items-center gap-1"><MessageCircle className="w-3.5 h-3.5" />{comments.length} comments</span>
+                  </div>
+                </div>
+                <button onClick={onClose}
+                  className="w-8 h-8 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors shrink-0 mt-0.5">
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Scrollable content */}
+              <div className="overflow-y-auto flex-1 px-6 pb-5 space-y-3">
+                {post.content.split('\n\n').map((para, i) => (
+                  <p key={i} className="text-sm text-muted-foreground leading-relaxed">{para}</p>
+                ))}
+              </div>
+
+              {/* Read original link */}
+              <div className="px-6 py-3 border-t border-border shrink-0 flex items-center justify-between">
+                <p className="text-xs text-muted-foreground">By <span className="font-semibold text-foreground">{post.author}</span></p>
+                <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-primary text-white text-xs font-black hover:bg-primary/90 transition-colors">
+                  <ExternalLink className="w-3.5 h-3.5" /> Read on {post.source}
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Scrollable content */}
-          <div className="overflow-y-auto flex-1 px-6 py-5 space-y-4">
-            {post.content.split('\n\n').map((para, i) => (
-              <p key={i} className="text-sm text-muted-foreground leading-relaxed">{para}</p>
-            ))}
-          </div>
+          {/* ── Comments section ── */}
+          <div className="overflow-y-auto flex-1 px-6 py-6 space-y-6">
+            {/* Section title */}
+            <div className="flex items-center gap-3">
+              <div className="w-1 h-5 rounded-full bg-primary shrink-0" />
+              <h3 className="text-sm font-black uppercase tracking-widest">
+                Comments
+                {comments.length > 0 && (
+                  <span className="ml-2 px-2 py-0.5 text-[10px] rounded-lg bg-primary/10 text-primary border border-primary/20 font-black">{comments.length}</span>
+                )}
+              </h3>
+            </div>
 
-          {/* Footer */}
-          <div className="px-6 py-4 border-t border-border flex items-center justify-between shrink-0">
-            <p className="text-xs text-muted-foreground font-semibold">By {post.author}</p>
-            <a
-              href={post.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-xs font-black hover:bg-primary/90 transition-colors"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              Read on {post.source}
-            </a>
+            {/* New comment input */}
+            <div className="flex gap-3">
+              <AvatarBubble initials="MS" />
+              <div className="flex-1 flex items-center gap-2">
+                <input
+                  value={newComment}
+                  onChange={e => setNewComment(e.target.value)}
+                  onKeyDown={e => e.key === 'Enter' && handleComment()}
+                  placeholder="Share your thoughts…"
+                  className="flex-1 bg-transparent border border-border rounded-xl px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
+                />
+                <button onClick={handleComment}
+                  className="w-9 h-9 flex items-center justify-center rounded-xl bg-primary text-white hover:bg-primary/90 transition-colors shrink-0">
+                  <Send className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Comments list */}
+            {comments.length > 0 ? (
+              <div className="space-y-6">
+                {comments.map(c => <CommentCard key={c.id} comment={c} isDark={isDark} />)}
+              </div>
+            ) : (
+              <p className="text-center text-sm text-muted-foreground py-4">Be the first to comment!</p>
+            )}
           </div>
         </motion.div>
       </motion.div>
@@ -103,6 +311,9 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
   );
 }
 
+/* ═══════════════════════════════════════════════════════ */
+/*  Main page                                             */
+/* ═══════════════════════════════════════════════════════ */
 export default function Blog() {
   const { isDark } = useTheme();
   const [search, setSearch]       = useState('');
@@ -141,8 +352,7 @@ export default function Blog() {
   const totalPages = Math.ceil(Math.max(filtered.length - 1, 0) / PER_PAGE);
   const featured   = filtered[0] ?? null;
   const gridPosts  = filtered.slice(1 + (page - 1) * PER_PAGE, 1 + page * PER_PAGE);
-
-  const resetPage = () => setPage(1);
+  const resetPage  = () => setPage(1);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
@@ -184,9 +394,7 @@ export default function Blog() {
               <div className="mt-auto flex items-center justify-between">
                 <div className="flex gap-2 flex-wrap">
                   {featured.tags.map(tag => (
-                    <span key={tag} className="px-3 py-1 bg-primary/10 text-primary rounded-xl text-xs font-semibold border border-primary/20">
-                      {tag}
-                    </span>
+                    <span key={tag} className="px-3 py-1 bg-primary/10 text-primary rounded-xl text-xs font-semibold border border-primary/20">{tag}</span>
                   ))}
                 </div>
                 <button className="flex items-center gap-2 text-foreground font-bold hover:text-primary transition-colors shrink-0">
@@ -195,7 +403,8 @@ export default function Blog() {
               </div>
             </div>
             <div className="hidden md:block relative bg-primary/5 border-l border-border overflow-hidden">
-              <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, hsl(var(--primary)) 1px, transparent 0)', backgroundSize: '24px 24px' }} />
+              <div className="absolute inset-0 opacity-20"
+                style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, hsl(var(--primary)) 1px, transparent 0)', backgroundSize: '24px 24px' }} />
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="text-8xl font-black text-primary/10 select-none">01</span>
               </div>
@@ -206,12 +415,10 @@ export default function Blog() {
 
       {/* ── Search + Filter + Sort ── */}
       <div className="mb-8 space-y-4">
-        {/* Search */}
         <div className="relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
-            type="text"
-            value={search}
+            type="text" value={search}
             onChange={e => { setSearch(e.target.value); resetPage(); }}
             placeholder="Search articles by title, topic or tag…"
             className="w-full pl-11 pr-10 py-3 rounded-xl border border-border bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
@@ -224,57 +431,37 @@ export default function Blog() {
           )}
         </div>
 
-        {/* Tags + Sort row */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* Tag pills */}
           <div className="flex flex-wrap gap-2 flex-1">
             {allTags.map(tag => (
-              <button
-                key={tag}
-                onClick={() => { setActiveTag(tag); resetPage(); }}
-                className={cn(
-                  'px-4 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200',
+              <button key={tag} onClick={() => { setActiveTag(tag); resetPage(); }}
+                className={cn('px-4 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200',
                   activeTag === tag
                     ? 'bg-primary text-white border-primary'
                     : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
-                )}
-              >
+                )}>
                 {tag}
               </button>
             ))}
           </div>
 
-          {/* Sort dropdown */}
           <div className="relative">
-            <button
-              onClick={() => setShowSort(p => !p)}
-              className={cn(
-                'flex items-center gap-2 px-4 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200',
-                showSort ? 'border-primary text-primary bg-primary/10' : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
-              )}
-            >
+            <button onClick={() => setShowSort(p => !p)}
+              className={cn('flex items-center gap-2 px-4 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200',
+                showSort ? 'border-primary text-primary bg-primary/10' : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground')}>
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {SORT_OPTIONS.find(o => o.value === sort)?.label}
             </button>
             <AnimatePresence>
               {showSort && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
-                  transition={{ duration: 0.15 }}
+                <motion.div initial={{ opacity: 0, y: 6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }} transition={{ duration: 0.15 }}
                   className="absolute right-0 top-full mt-2 w-44 rounded-xl border border-border shadow-xl z-20 overflow-hidden"
-                  style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 97%)' }}
-                >
+                  style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 97%)' }}>
                   {SORT_OPTIONS.map(opt => (
-                    <button
-                      key={opt.value}
-                      onClick={() => { setSort(opt.value); setShowSort(false); resetPage(); }}
-                      className={cn(
-                        'w-full text-left px-4 py-2.5 text-xs font-bold transition-colors',
-                        sort === opt.value ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
-                      )}
-                    >
+                    <button key={opt.value} onClick={() => { setSort(opt.value); setShowSort(false); resetPage(); }}
+                      className={cn('w-full text-left px-4 py-2.5 text-xs font-bold transition-colors',
+                        sort === opt.value ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50')}>
                       {opt.label}
                     </button>
                   ))}
@@ -284,7 +471,6 @@ export default function Blog() {
           </div>
         </div>
 
-        {/* Result count */}
         {(search || activeTag !== 'All') && (
           <p className="text-xs text-muted-foreground">
             {filtered.length} article{filtered.length !== 1 ? 's' : ''} found
@@ -298,10 +484,7 @@ export default function Blog() {
       {gridPosts.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-10">
           {gridPosts.map((post, i) => (
-            <motion.article
-              key={post.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+            <motion.article key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.07 }}
               className="glass-panel p-7 flex flex-col card-hover group cursor-pointer"
               onClick={() => setModal(post)}
@@ -332,14 +515,10 @@ export default function Blog() {
                   ))}
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
-                  <a
-                    href={post.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer"
                     onClick={e => e.stopPropagation()}
                     className="w-8 h-8 rounded-xl flex items-center justify-center bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
-                    title={`Read on ${post.source}`}
-                  >
+                    title={`Read on ${post.source}`}>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                   <button className="w-8 h-8 rounded-xl flex items-center justify-center bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all">
@@ -363,34 +542,19 @@ export default function Blog() {
       {/* ── Pagination ── */}
       {totalPages > 1 && (
         <div className="flex items-center justify-center gap-2">
-          <button
-            onClick={() => setPage(p => Math.max(1, p - 1))}
-            disabled={page === 1}
-            className="w-9 h-9 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-          >
+          <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
+            className="w-9 h-9 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
             <ChevronLeft className="w-4 h-4" />
           </button>
-
           {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
-            <button
-              key={n}
-              onClick={() => setPage(n)}
-              className={cn(
-                'w-9 h-9 flex items-center justify-center rounded-xl border text-xs font-black transition-all',
-                n === page
-                  ? 'bg-primary text-white border-primary'
-                  : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
-              )}
-            >
+            <button key={n} onClick={() => setPage(n)}
+              className={cn('w-9 h-9 flex items-center justify-center rounded-xl border text-xs font-black transition-all',
+                n === page ? 'bg-primary text-white border-primary' : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground')}>
               {n}
             </button>
           ))}
-
-          <button
-            onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-            disabled={page === totalPages}
-            className="w-9 h-9 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-          >
+          <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page === totalPages}
+            className="w-9 h-9 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
