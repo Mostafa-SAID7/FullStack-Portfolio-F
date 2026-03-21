@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { MessageCircle, Terminal, ChevronRight, Github, Linkedin, Eye, Code2, ArrowRight, ArrowUpRight, Flame } from 'lucide-react';
+import { MessageCircle, Terminal, ChevronRight, Github, Linkedin, Eye, Code2, ArrowRight, ArrowUpRight, Flame, ExternalLink } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { PERSONAL_INFO, SKILLS, SERVICES, PROJECTS, EXPERIENCE } from '@/lib/mock-data';
 import { ChatWidget } from '@/components/ChatWidget';
@@ -326,6 +326,38 @@ export default function Home() {
                       className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                       style={{ background: 'linear-gradient(105deg, transparent 40%, hsl(0 84% 47% / 0.07) 50%, transparent 60%)' }}
                     />
+
+                    {/* Hover action icons */}
+                    <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                      <motion.a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.12, y: -2 }}
+                        whileTap={{ scale: 0.95 }}
+                        initial={{ y: 8, opacity: 0 }}
+                        whileInView={{ y: 0, opacity: 1 }}
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-10 h-10 rounded-xl flex items-center justify-center bg-background/90 backdrop-blur-sm border border-border text-foreground hover:text-primary hover:border-primary/50 shadow-lg transition-colors"
+                        title="View on GitHub"
+                      >
+                        <Github className="w-4 h-4" />
+                      </motion.a>
+                      <motion.a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.12, y: -2 }}
+                        whileTap={{ scale: 0.95 }}
+                        initial={{ y: 8, opacity: 0 }}
+                        whileInView={{ y: 0, opacity: 1 }}
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-10 h-10 rounded-xl flex items-center justify-center bg-primary text-white border border-primary/80 shadow-lg hover:opacity-90 transition-opacity"
+                        title="Live Preview"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </motion.a>
+                    </div>
 
                     {/* Year badge */}
                     <motion.span
