@@ -23,6 +23,13 @@ export const ThemeContext = createContext<{
 
 export const useTheme = () => useContext(ThemeContext);
 
+export const LangContext = createContext<{
+  lang: 'en' | 'ar';
+  toggleLang: () => void;
+}>({ lang: 'en', toggleLang: () => {} });
+
+export const useLang = () => useContext(LangContext);
+
 function NotFound() {
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center text-center">
@@ -55,19 +62,24 @@ function Router() {
 
 function App() {
   const [isDark, setIsDark] = useState(true);
+  const [lang, setLang] = useState<'en' | 'ar'>('en');
 
   useEffect(() => {
     const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    if (isDark) root.classList.add('dark');
+    else root.classList.remove('dark');
   }, [isDark]);
 
+  useEffect(() => {
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const toggleTheme = () => setIsDark(prev => !prev);
+  const toggleLang = () => setLang(prev => prev === 'en' ? 'ar' : 'en');
 
   return (
+    <LangContext.Provider value={{ lang, toggleLang }}>
     <ThemeContext.Provider value={{ isDark, toggleTheme }}>
       <QueryClientProvider client={queryClient}>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
@@ -89,6 +101,7 @@ function App() {
         />
       </QueryClientProvider>
     </ThemeContext.Provider>
+    </LangContext.Provider>
   );
 }
 

@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PERSONAL_INFO, NOTIFICATIONS } from '@/lib/mock-data';
-import { useTheme } from '@/App';
+import { useTheme, useLang } from '@/App';
 import { toast } from 'sonner';
 
 const NAV_LINKS = [
@@ -15,7 +15,6 @@ const NAV_LINKS = [
   { href: "/education", label: "Education" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
-  { href: "/contact", label: "Contact" },
 ];
 
 const NOTIF_ICONS: Record<string, React.ReactNode> = {
@@ -33,6 +32,7 @@ export function Navbar() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState(NOTIFICATIONS);
   const { isDark, toggleTheme } = useTheme();
+  const { lang, toggleLang } = useLang();
   const notifRef = useRef<HTMLDivElement>(null);
 
   const unreadCount = notifications.filter(n => !n.read).length;
@@ -115,6 +115,15 @@ export function Navbar() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
+            {/* Language Toggle */}
+            <button
+              onClick={toggleLang}
+              className="h-9 px-3 rounded-xl flex items-center justify-center border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors text-xs font-black tracking-widest"
+              aria-label="Toggle language"
+            >
+              {lang === 'en' ? 'AR' : 'EN'}
+            </button>
+
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
