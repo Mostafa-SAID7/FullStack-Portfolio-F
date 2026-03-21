@@ -5,7 +5,7 @@ import { MessageCircle, Terminal, ChevronRight, Github, Linkedin, Eye, Code2, Ar
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { PERSONAL_INFO, SKILLS, SERVICES, PROJECTS } from '@/lib/mock-data';
 import { ChatWidget } from '@/components/ChatWidget';
-import { CVLightbox } from '@/components/CVLightbox';
+import { Lightbox } from '@/components/ui/lightbox';
 import { useTheme } from '@/App';
 
 import imgAsp from '@assets/14779d4968d4999239dc8264fdd026cc-removebg-preview_1774115975335.png';
@@ -507,7 +507,7 @@ export default function Home() {
       </div>
 
       <ChatWidget open={chatOpen} onClose={() => setChatOpen(false)} />
-      <CVLightbox open={cvOpen} onClose={() => setCvOpen(false)} />
+      <Lightbox open={cvOpen} onClose={() => setCvOpen(false)} />
     </div>
   );
 }

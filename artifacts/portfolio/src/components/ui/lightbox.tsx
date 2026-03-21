@@ -3,12 +3,12 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, Mail, Phone, MapPin, Linkedin, Globe } from 'lucide-react';
 
-interface CVLightboxProps {
+interface LightboxProps {
   open: boolean;
   onClose: () => void;
 }
 
-export function CVLightbox({ open, onClose }: CVLightboxProps) {
+export function Lightbox({ open, onClose }: LightboxProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => { setMounted(true); }, []);
