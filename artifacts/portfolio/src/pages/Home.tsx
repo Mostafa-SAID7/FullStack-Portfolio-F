@@ -118,8 +118,8 @@ export default function Home() {
           </section>
 
           {/* Stats */}
-          <section className="py-12 border-y border-border">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-border">
+          <section className="py-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {PERSONAL_INFO.stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
