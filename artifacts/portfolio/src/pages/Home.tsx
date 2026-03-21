@@ -497,13 +497,60 @@ export default function Home() {
           <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl rotate-3 blur-2xl -z-10" />
 
           {/* Profile Image */}
-          <div className="relative w-full aspect-[16/10] rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel">
-            <img
+          <motion.div
+            className="relative w-full aspect-[16/10] rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel cursor-pointer"
+            initial="idle"
+            whileHover="hovered"
+          >
+            {/* Image — zooms in on hover */}
+            <motion.img
               src={imgProfile}
               alt="M.Said"
               className="w-full h-full object-cover object-top"
+              variants={{
+                idle: { scale: 1 },
+                hovered: { scale: 1.09 },
+              }}
+              transition={{ type: 'spring', stiffness: 180, damping: 22 }}
             />
-          </div>
+
+            {/* Dark gradient overlay */}
+            <motion.div
+              className="absolute inset-0"
+              variants={{
+                idle: { opacity: 0 },
+                hovered: { opacity: 1 },
+              }}
+              transition={{ duration: 0.3 }}
+              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.2) 55%, transparent 100%)' }}
+            />
+
+            {/* Text content — slides up */}
+            <div className="absolute inset-0 flex flex-col items-center justify-end pb-5 px-4 gap-1.5 pointer-events-none">
+              <motion.p
+                className="text-white font-black text-base tracking-widest uppercase text-center"
+                variants={{
+                  idle: { y: 18, opacity: 0 },
+                  hovered: { y: 0, opacity: 1 },
+                }}
+                transition={{ delay: 0.04, type: 'spring', stiffness: 260, damping: 22 }}
+              >
+                Let's Build Together
+              </motion.p>
+              <motion.div
+                className="flex items-center gap-2 text-primary text-[11px] font-bold tracking-[0.18em] uppercase"
+                variants={{
+                  idle: { y: 12, opacity: 0 },
+                  hovered: { y: 0, opacity: 1 },
+                }}
+                transition={{ delay: 0.1, type: 'spring', stiffness: 260, damping: 22 }}
+              >
+                <span className="w-5 h-px bg-primary rounded-full" />
+                Available for new work
+                <span className="w-5 h-px bg-primary rounded-full" />
+              </motion.div>
+            </div>
+          </motion.div>
 
           {/* Terminal Card */}
           <motion.div
