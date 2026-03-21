@@ -225,16 +225,21 @@ export default function ProjectDetail() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pt-24">
 
-      {/* Breadcrumb */}
-      <motion.nav
+      {/* Breadcrumb + Back */}
+      <motion.div
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground mb-6"
+        className="flex items-center justify-between mb-6"
       >
-        <Link href="/projects" className="hover:text-primary transition-colors">Projects</Link>
-        <ChevronRight className="w-3 h-3" />
-        <span className="text-foreground">{project.title}</span>
-      </motion.nav>
+        <nav className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground">
+          <Link href="/projects" className="hover:text-primary transition-colors">Projects</Link>
+          <ChevronRight className="w-3 h-3" />
+          <span className="text-foreground">{project.title}</span>
+        </nav>
+        <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest">
+          <ArrowLeft className="w-4 h-4" /> Back to All Projects
+        </Link>
+      </motion.div>
 
       {/* Header row */}
       <motion.div
@@ -499,17 +504,6 @@ export default function ProjectDetail() {
         )}
       </motion.section>
 
-      {/* Back link */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        className="pt-8 border-t border-border"
-      >
-        <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-sm uppercase tracking-widest">
-          <ArrowLeft className="w-4 h-4" /> Back to All Projects
-        </Link>
-      </motion.div>
     </div>
   );
 }
