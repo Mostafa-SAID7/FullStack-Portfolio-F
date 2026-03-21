@@ -398,7 +398,10 @@ export default function Home() {
                   >
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-black text-base group-hover:text-primary transition-colors duration-200">{project.title}</h3>
-                      <span className="text-[11px] text-muted-foreground font-medium border-l border-primary/40 pl-2.5 ml-1">{project.views} Views</span>
+                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider border border-border text-muted-foreground"
+                        style={{ backgroundColor: isDark ? 'hsl(0 0% 12%)' : 'hsl(0 0% 82%)' }}>
+                        {project.views} Views
+                      </span>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-2 flex-1">{project.description}</p>
                     <Link
