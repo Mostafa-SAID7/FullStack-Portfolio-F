@@ -30,6 +30,25 @@ export const SKILLS = [
   { name: "CSS3", iconKey: "css" },
 ];
 
+export const SERVICES = [
+  {
+    title: "Full Stack Development",
+    description: "End-to-end application development using modern technologies and best practices.",
+  },
+  {
+    title: "Cloud Architecture",
+    description: "Designing scalable cloud solutions for enterprise applications.",
+  },
+  {
+    title: "API Development",
+    description: "Building robust and secure REST and GraphQL APIs.",
+  },
+  {
+    title: "Database Design",
+    description: "Optimized database schemas and query optimization for performance.",
+  },
+];
+
 export const EDUCATION = [
   {
     id: 1,

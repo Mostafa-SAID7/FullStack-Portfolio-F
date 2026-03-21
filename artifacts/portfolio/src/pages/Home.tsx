@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { MessageCircle, Terminal, ChevronRight, Github, Linkedin, Eye } from 'lucide-react';
+import { MessageCircle, Terminal, ChevronRight, Github, Linkedin, Eye, Code2 } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
-import { PERSONAL_INFO, SKILLS } from '@/lib/mock-data';
+import { PERSONAL_INFO, SKILLS, SERVICES } from '@/lib/mock-data';
 import { ChatWidget } from '@/components/ChatWidget';
 import { CVLightbox } from '@/components/CVLightbox';
 import { useTheme } from '@/App';
@@ -193,6 +193,67 @@ export default function Home() {
               <Link href="/education" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-semibold text-sm">
                 See my educational background <ChevronRight className="w-4 h-4" />
               </Link>
+            </div>
+          </section>
+
+          {/* What I Do */}
+          <section className="py-16">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="flex items-center gap-3 mb-10"
+            >
+              <div className="w-1 h-7 rounded-full bg-primary" />
+              <h2 className="text-2xl md:text-3xl font-black">What I Do</h2>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {SERVICES.map((service, i) => {
+                const directions = [
+                  { x: -40, y: 0 },
+                  { x: 40, y: 0 },
+                  { x: -40, y: 0 },
+                  { x: 40, y: 0 },
+                ];
+                return (
+                  <motion.div
+                    key={service.title}
+                    initial={{ opacity: 0, x: directions[i].x, y: directions[i].y }}
+                    whileInView={{ opacity: 1, x: 0, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.13, duration: 0.55, type: "spring", stiffness: 120, damping: 16 }}
+                    whileHover={{ y: -5, transition: { type: "spring", stiffness: 300, damping: 18 } }}
+                    className="group relative flex flex-col gap-4 p-6 rounded-2xl border border-border overflow-hidden cursor-default"
+                    style={{
+                      backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 96%)',
+                      backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.30)' : 'hsl(0 84% 47% / 0.18)'} 1px, transparent 1px)`,
+                      backgroundSize: '18px 18px',
+                    }}
+                  >
+                    {/* Hover glow border */}
+                    <motion.div
+                      className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                      style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.5)' }}
+                    />
+
+                    {/* Icon */}
+                    <motion.div
+                      whileHover={{ rotate: [0, -8, 8, 0], transition: { duration: 0.4 } }}
+                      className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary shrink-0"
+                    >
+                      <Code2 className="w-5 h-5" />
+                    </motion.div>
+
+                    {/* Text */}
+                    <div>
+                      <h3 className="font-bold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors duration-200">{service.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
           </section>
         </div>
