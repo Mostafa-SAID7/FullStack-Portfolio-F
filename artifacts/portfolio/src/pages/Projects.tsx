@@ -337,12 +337,12 @@ export default function Projects() {
             )}
           </motion.section>
 
-          <SignatureSection
-            quote="Every project is a new dimension to explore. I architect solutions with precision, turning complex problems into elegant, scalable systems that stand the test of time."
-          />
-
         </div>
       </div>
+
+      <SignatureSection
+        quote="Every project is a new dimension to explore. I architect solutions with precision, turning complex problems into elegant, scalable systems that stand the test of time."
+      />
 
       {/* ── Work History Modal ── */}
       <Modal open={workModal} onClose={() => setWorkModal(false)} title="Work History" icon={<Briefcase className="w-4 h-4" />}>

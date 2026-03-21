@@ -45,6 +45,7 @@ export default function Contact() {
   };
 
   return (
+    <>
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 pt-28">
 
       <PageHeader
@@ -206,10 +207,12 @@ export default function Contact() {
 
       </div>
 
-      <SignatureSection
-        quote="Connection is the foundation of collaboration. Every great system begins with clear communication and a shared vision for what is possible — reach out and let us build together."
-        roleLabel="CONNECT.LEAD"
-      />
     </div>
+
+    <SignatureSection
+      quote="Connection is the foundation of collaboration. Every great system begins with clear communication and a shared vision for what is possible — reach out and let us build together."
+      roleLabel="CONNECT.LEAD"
+    />
+    </>
   );
 }

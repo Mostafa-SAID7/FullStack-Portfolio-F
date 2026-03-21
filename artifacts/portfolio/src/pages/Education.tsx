@@ -14,6 +14,7 @@ const iconMap: Record<string, React.ReactNode> = {
 export default function Education() {
   const { isDark } = useTheme();
   return (
+    <>
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <PageHeader
         title="My Journey"
@@ -74,9 +75,11 @@ export default function Education() {
         ))}
       </div>
 
-      <SignatureSection
-        quote="Education is the synthesis of inquiry and architecture. My academic foundation provides the rigorous framework through which I approach complex engineering challenges and innovative system design."
-      />
     </div>
+
+    <SignatureSection
+      quote="Education is the synthesis of inquiry and architecture. My academic foundation provides the rigorous framework through which I approach complex engineering challenges and innovative system design."
+    />
+    </>
   );
 }

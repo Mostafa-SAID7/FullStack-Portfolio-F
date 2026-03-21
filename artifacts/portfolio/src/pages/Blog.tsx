@@ -361,6 +361,7 @@ export default function Blog() {
   const resetPage  = () => setPage(1);
 
   return (
+    <>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 
       <PageHeader
@@ -541,12 +542,13 @@ export default function Blog() {
       {/* ── Pagination ── */}
       <Pagination page={page} totalPages={totalPages} onChange={setPage} />
 
-      <SignatureSection
-        quote="Ideas are the blueprints of tomorrow. I write to share the architecture of thought — bridging theory with the practice of modern engineering and creative design."
-      />
-
       {/* ── Article Modal ── */}
       {modal && <ArticleModal post={modal} onClose={() => setModal(null)} isDark={isDark} />}
     </div>
+
+    <SignatureSection
+      quote="Ideas are the blueprints of tomorrow. I write to share the architecture of thought — bridging theory with the practice of modern engineering and creative design."
+    />
+    </>
   );
 }
