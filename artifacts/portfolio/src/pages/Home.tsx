@@ -398,7 +398,7 @@ export default function Home() {
                   >
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-black text-base group-hover:text-primary transition-colors duration-200">{project.title}</h3>
-                      <span className="text-[11px] text-muted-foreground font-medium">{project.views} Views</span>
+                      <span className="text-[11px] text-muted-foreground font-medium border-l border-primary/40 pl-2.5 ml-1">{project.views} Views</span>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-2 flex-1">{project.description}</p>
                     <Link
