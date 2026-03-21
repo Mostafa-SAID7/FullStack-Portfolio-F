@@ -377,7 +377,11 @@ export default function Blog() {
           onClick={() => setModal(featured)}
         >
           <div className="grid md:grid-cols-2">
-            <div className="p-8 md:p-12 flex flex-col justify-center">
+            <div className="p-8 md:p-12 flex flex-col justify-center" style={{
+              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+              backgroundSize: '16px 16px',
+            }}>
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <span className="flex items-center gap-1.5 text-sm text-primary font-semibold">
                   <Calendar className="w-4 h-4" />{featured.date}
