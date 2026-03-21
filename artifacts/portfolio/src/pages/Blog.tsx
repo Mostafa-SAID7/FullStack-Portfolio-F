@@ -4,6 +4,7 @@ import {
   Calendar, Clock, ArrowRight, Search, X,
   ExternalLink, ChevronLeft, ChevronRight, SlidersHorizontal,
   Heart, Send, ChevronDown, ChevronUp, MessageCircle,
+  LayoutGrid, LayoutList, Filter,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { BLOG_POSTS, BLOG_COMMENTS } from '@/lib/mock-data';
@@ -322,6 +323,8 @@ export default function Blog() {
   const [page, setPage]           = useState(1);
   const [modal, setModal]         = useState<Post | null>(null);
   const [showSort, setShowSort]   = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
+  const [viewMode, setViewMode]   = useState<'grid' | 'list'>('grid');
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -413,66 +416,135 @@ export default function Blog() {
         </motion.div>
       )}
 
-      {/* ── Search + Filter + Sort ── */}
-      <div className="mb-8 space-y-4">
-        <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input
-            type="text" value={search}
-            onChange={e => { setSearch(e.target.value); resetPage(); }}
-            placeholder="Search articles by title, topic or tag…"
-            className="w-full pl-11 pr-10 py-3 rounded-xl border border-border bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
-            style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
-          />
-          {search && (
-            <button onClick={() => { setSearch(''); resetPage(); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors">
-              <X className="w-4 h-4" />
-            </button>
-          )}
-        </div>
+      {/* ── Search + Filter + Sort + View Toggle — single row ── */}
+      <div className="mb-8">
+        <div className="flex items-center gap-2">
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-2 flex-1">
-            {allTags.map(tag => (
-              <button key={tag} onClick={() => { setActiveTag(tag); resetPage(); }}
-                className={cn('px-4 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200',
-                  activeTag === tag
-                    ? 'bg-primary text-white border-primary'
-                    : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
-                )}>
-                {tag}
+          {/* Search */}
+          <div className="relative flex-1 min-w-0">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+            <input
+              type="text" value={search}
+              onChange={e => { setSearch(e.target.value); resetPage(); }}
+              placeholder="Search articles…"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-border bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
+              style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
+            />
+            {search && (
+              <button onClick={() => { setSearch(''); resetPage(); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors">
+                <X className="w-3.5 h-3.5" />
               </button>
-            ))}
+            )}
           </div>
 
-          <div className="relative">
-            <button onClick={() => setShowSort(p => !p)}
-              className={cn('flex items-center gap-2 px-4 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200',
-                showSort ? 'border-primary text-primary bg-primary/10' : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground')}>
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              {SORT_OPTIONS.find(o => o.value === sort)?.label}
+          {/* Filter dropdown */}
+          <div className="relative shrink-0">
+            <button
+              onClick={() => { setShowFilter(p => !p); setShowSort(false); }}
+              className={cn(
+                'flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200 whitespace-nowrap',
+                showFilter || activeTag !== 'All'
+                  ? 'border-primary text-primary bg-primary/10'
+                  : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
+              )}
+            >
+              <Filter className="w-3.5 h-3.5" />
+              {activeTag === 'All' ? 'Filter' : activeTag}
+              <ChevronDown className={cn('w-3 h-3 transition-transform', showFilter && 'rotate-180')} />
             </button>
             <AnimatePresence>
-              {showSort && (
-                <motion.div initial={{ opacity: 0, y: 6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6, scale: 0.97 }} transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-full mt-2 w-44 rounded-xl border border-border shadow-xl z-20 overflow-hidden"
-                  style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 97%)' }}>
-                  {SORT_OPTIONS.map(opt => (
-                    <button key={opt.value} onClick={() => { setSort(opt.value); setShowSort(false); resetPage(); }}
-                      className={cn('w-full text-left px-4 py-2.5 text-xs font-bold transition-colors',
-                        sort === opt.value ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50')}>
-                      {opt.label}
+              {showFilter && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute left-0 top-full mt-2 w-48 rounded-xl border border-border shadow-xl z-20 overflow-hidden"
+                  style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 97%)' }}
+                >
+                  {allTags.map(tag => (
+                    <button
+                      key={tag}
+                      onClick={() => { setActiveTag(tag); setShowFilter(false); resetPage(); }}
+                      className={cn(
+                        'w-full text-left px-4 py-2.5 text-xs font-bold transition-colors flex items-center justify-between',
+                        activeTag === tag
+                          ? 'text-primary bg-primary/10'
+                          : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                      )}
+                    >
+                      {tag}
+                      {activeTag === tag && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
                     </button>
                   ))}
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
+
+          {/* Sort dropdown */}
+          <div className="relative shrink-0">
+            <button
+              onClick={() => { setShowSort(p => !p); setShowFilter(false); }}
+              className={cn(
+                'flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all duration-200 whitespace-nowrap',
+                showSort ? 'border-primary text-primary bg-primary/10' : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground'
+              )}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              {SORT_OPTIONS.find(o => o.value === sort)?.label}
+              <ChevronDown className={cn('w-3 h-3 transition-transform', showSort && 'rotate-180')} />
+            </button>
+            <AnimatePresence>
+              {showSort && (
+                <motion.div
+                  initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.97 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute right-0 top-full mt-2 w-44 rounded-xl border border-border shadow-xl z-20 overflow-hidden"
+                  style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 97%)' }}
+                >
+                  {SORT_OPTIONS.map(opt => (
+                    <button
+                      key={opt.value}
+                      onClick={() => { setSort(opt.value); setShowSort(false); resetPage(); }}
+                      className={cn(
+                        'w-full text-left px-4 py-2.5 text-xs font-bold transition-colors flex items-center justify-between',
+                        sort === opt.value ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
+                      )}
+                    >
+                      {opt.label}
+                      {sort === opt.value && <span className="w-1.5 h-1.5 rounded-full bg-primary" />}
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* View toggle */}
+          <div className="flex items-center rounded-xl border border-border overflow-hidden shrink-0"
+            style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}>
+            <button
+              onClick={() => setViewMode('grid')}
+              className={cn('p-2.5 transition-colors', viewMode === 'grid' ? 'bg-primary text-white' : 'text-muted-foreground hover:text-foreground')}
+              title="Grid view"
+            >
+              <LayoutGrid className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setViewMode('list')}
+              className={cn('p-2.5 transition-colors', viewMode === 'list' ? 'bg-primary text-white' : 'text-muted-foreground hover:text-foreground')}
+              title="List view"
+            >
+              <LayoutList className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {(search || activeTag !== 'All') && (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-muted-foreground mt-3">
             {filtered.length} article{filtered.length !== 1 ? 's' : ''} found
             {search && <> for "<span className="text-foreground font-semibold">{search}</span>"</>}
             {activeTag !== 'All' && <> in <span className="text-foreground font-semibold">#{activeTag}</span></>}
@@ -480,53 +552,82 @@ export default function Blog() {
         )}
       </div>
 
-      {/* ── Grid ── */}
+      {/* ── Posts Grid / List ── */}
       {gridPosts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-10">
+        <div className={cn('mb-10', viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7' : 'flex flex-col gap-4')}>
           {gridPosts.map((post, i) => (
-            <motion.article key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.07 }}
-              className="glass-panel p-7 flex flex-col card-hover group cursor-pointer"
-              onClick={() => setModal(post)}
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-3 text-xs text-muted-foreground font-medium">
-                  <span>{post.date}</span>
-                  <span className="text-border">•</span>
-                  <span>{post.readTime}</span>
+            viewMode === 'grid' ? (
+              <motion.article key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.07 }}
+                className="glass-panel p-7 flex flex-col card-hover group cursor-pointer"
+                onClick={() => setModal(post)}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground font-medium">
+                    <span>{post.date}</span>
+                    <span className="text-border">•</span>
+                    <span>{post.readTime}</span>
+                  </div>
+                  <span className={cn('px-2 py-0.5 text-[10px] font-black rounded-lg border shrink-0', SOURCE_COLORS[post.source] ?? 'bg-secondary text-foreground border-border')}>
+                    {post.source}
+                  </span>
                 </div>
-                <span className={cn('px-2 py-0.5 text-[10px] font-black rounded-lg border shrink-0', SOURCE_COLORS[post.source] ?? 'bg-secondary text-foreground border-border')}>
-                  {post.source}
-                </span>
-              </div>
-
-              <h3 className="text-xl font-black text-foreground mb-3 group-hover:text-primary transition-colors leading-snug">
-                {post.title}
-              </h3>
-
-              <p className="text-muted-foreground text-sm mb-6 flex-1 line-clamp-3 leading-relaxed">
-                {post.excerpt}
-              </p>
-
-              <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
-                <div className="flex gap-2 flex-wrap">
-                  {post.tags.map(tag => (
-                    <span key={tag} className="text-xs font-bold text-primary">#{tag}</span>
+                <h3 className="text-xl font-black text-foreground mb-3 group-hover:text-primary transition-colors leading-snug">
+                  {post.title}
+                </h3>
+                <p className="text-muted-foreground text-sm mb-6 flex-1 line-clamp-3 leading-relaxed">
+                  {post.excerpt}
+                </p>
+                <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
+                  <div className="flex gap-2 flex-wrap">
+                    {post.tags.map(tag => (
+                      <span key={tag} className="text-xs font-bold text-primary">#{tag}</span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer"
+                      onClick={e => e.stopPropagation()}
+                      className="w-8 h-8 rounded-xl flex items-center justify-center bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
+                      title={`Read on ${post.source}`}>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <button className="w-8 h-8 rounded-xl flex items-center justify-center bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all">
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
+            ) : (
+              <motion.article key={post.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05 }}
+                className="glass-panel px-6 py-4 flex items-center gap-5 card-hover group cursor-pointer"
+                onClick={() => setModal(post)}
+              >
+                <div className="hidden sm:flex flex-col items-center justify-center w-12 shrink-0 text-center">
+                  <span className="text-2xl font-black text-primary/20 leading-none">{String(i + 1 + (page - 1) * PER_PAGE + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-1 mb-1">
+                    {post.title}
+                  </h3>
+                  <p className="text-muted-foreground text-xs line-clamp-1 leading-relaxed">{post.excerpt}</p>
+                </div>
+                <div className="hidden md:flex items-center gap-2 shrink-0">
+                  {post.tags.slice(0, 2).map(tag => (
+                    <span key={tag} className="text-[10px] font-black text-primary bg-primary/10 border border-primary/20 rounded-lg px-2 py-0.5 uppercase tracking-widest">#{tag}</span>
                   ))}
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <a href={post.sourceUrl} target="_blank" rel="noopener noreferrer"
-                    onClick={e => e.stopPropagation()}
-                    className="w-8 h-8 rounded-xl flex items-center justify-center bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all"
-                    title={`Read on ${post.source}`}>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                  <button className="w-8 h-8 rounded-xl flex items-center justify-center bg-secondary border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all">
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                <div className="flex items-center gap-3 shrink-0 text-xs text-muted-foreground">
+                  <span className="hidden sm:block">{post.date}</span>
+                  <span className="text-border hidden sm:block">•</span>
+                  <span>{post.readTime}</span>
+                  <span className={cn('px-2 py-0.5 text-[10px] font-black rounded-lg border', SOURCE_COLORS[post.source] ?? 'bg-secondary text-foreground border-border')}>
+                    {post.source}
+                  </span>
                 </div>
-              </div>
-            </motion.article>
+                <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+              </motion.article>
+            )
           ))}
         </div>
       ) : (
