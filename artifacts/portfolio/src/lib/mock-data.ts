@@ -247,6 +247,22 @@ export const EXPERIENCE = [
     period: "7/2024",
     isNew: false,
   },
+  {
+    id: 3,
+    title: "Frontend Developer",
+    company: "Freelance Projects",
+    tags: ["REMOTE"],
+    period: "1/2024",
+    isNew: false,
+  },
+  {
+    id: 4,
+    title: "Junior .NET Developer",
+    company: "Startup Hub | Cairo",
+    tags: ["CAIRO"],
+    period: "6/2023",
+    isNew: false,
+  },
 ];
 
 export const REFERENCES = [
@@ -270,6 +286,13 @@ export const REFERENCES = [
     title: "Lead Designer at WE3ds",
     text: "Said has a rare talent for bridging the gap between design and engineering. He translated our Figma designs to pixel-perfect, animated components with zero back-and-forth.",
     avatar: "NM",
+  },
+  {
+    id: 4,
+    name: "Youssef Ibrahim",
+    title: "Senior Engineer at Erra Soft",
+    text: "Said's code reviews are thorough and constructive. He pushed the whole team to write better, more maintainable code and always led by example.",
+    avatar: "YI",
   },
 ];
 
