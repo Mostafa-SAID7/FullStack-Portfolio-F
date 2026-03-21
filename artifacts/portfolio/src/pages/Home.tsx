@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { MessageCircle, Download, Terminal, ChevronRight, Github, Linkedin } from 'lucide-react';
+import { MessageCircle, Download, Terminal, ChevronRight, Github, Linkedin, Eye } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { PERSONAL_INFO, SKILLS } from '@/lib/mock-data';
 import { ChatWidget } from '@/components/ChatWidget';
+import { CVLightbox } from '@/components/CVLightbox';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -58,6 +59,7 @@ const SOCIAL_ICONS = [
 export default function Home() {
   const typedText = useTypewriter(PERSONAL_INFO.titles);
   const [chatOpen, setChatOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -98,9 +100,14 @@ export default function Home() {
                 <button onClick={() => setChatOpen(true)} className="btn-primary flex items-center gap-2 text-sm px-6 py-3">
                   <MessageCircle className="w-4 h-4" /> Let's Chat
                 </button>
-                <button className="btn-outline flex items-center gap-2 text-sm px-6 py-3">
-                  <Download className="w-4 h-4" /> Download CV
-                </button>
+                <div className="flex items-center gap-2">
+                  <button onClick={() => setCvOpen(true)} className="btn-outline flex items-center gap-2 text-sm px-4 py-3">
+                    <Eye className="w-4 h-4" /> View CV
+                  </button>
+                  <a href="/cv.pdf" download="Mostafa-Samir-CV.pdf" className="btn-outline flex items-center gap-2 text-sm px-4 py-3">
+                    Download CV <Download className="w-4 h-4" />
+                  </a>
+                </div>
               </motion.div>
 
               <motion.div variants={itemVariants} className="flex items-center gap-3 lg:hidden">
@@ -238,7 +245,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.78, duration: 0.5 }}
-            className="flex gap-3"
+            className="flex gap-2"
           >
             <button
               onClick={() => setChatOpen(true)}
@@ -246,15 +253,28 @@ export default function Home() {
             >
               <MessageCircle className="w-4 h-4" /> Let's Chat
             </button>
-            <button className="btn-outline flex-1 flex items-center justify-center gap-2 text-sm py-2.5">
-              <Download className="w-4 h-4" /> Download CV
+            <button
+              onClick={() => setCvOpen(true)}
+              className="btn-outline flex items-center justify-center gap-1.5 text-sm py-2.5 px-3"
+              title="View CV"
+            >
+              <Eye className="w-4 h-4" />
             </button>
+            <a
+              href="/cv.pdf"
+              download="Mostafa-Samir-CV.pdf"
+              className="btn-outline flex items-center justify-center gap-1.5 text-sm py-2.5 px-3"
+              title="Download CV"
+            >
+              <Download className="w-4 h-4" />
+            </a>
           </motion.div>
         </motion.div>
 
       </div>
 
       <ChatWidget open={chatOpen} onClose={() => setChatOpen(false)} />
+      <CVLightbox open={cvOpen} onClose={() => setCvOpen(false)} />
     </div>
   );
 }
