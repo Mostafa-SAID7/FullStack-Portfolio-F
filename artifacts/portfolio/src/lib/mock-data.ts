@@ -249,6 +249,41 @@ export const EXPERIENCE = [
   },
 ];
 
+export const REFERENCES = [
+  {
+    id: 1,
+    name: "Ahmed Kamal",
+    title: "CTO at Erra Soft",
+    text: "M.Said is one of the most dedicated developers I've had the pleasure of working with. His ability to architect scalable solutions while maintaining clean, readable code is exceptional.",
+    avatar: "AK",
+  },
+  {
+    id: 2,
+    name: "Omar Hassan",
+    title: "Project Manager at WE3ds",
+    text: "Working with Said was a fantastic experience. He delivered every milestone on time and consistently brought creative solutions to challenging problems.",
+    avatar: "OH",
+  },
+  {
+    id: 3,
+    name: "Nada Mostafa",
+    title: "Lead Designer at WE3ds",
+    text: "Said has a rare talent for bridging the gap between design and engineering. He translated our Figma designs to pixel-perfect, animated components with zero back-and-forth.",
+    avatar: "NM",
+  },
+];
+
+export const BRANDS = [
+  { name: "Erra Soft", abbr: "ES" },
+  { name: "WE3ds", abbr: "W3" },
+  { name: "Community Cars", abbr: "CC" },
+  { name: "Vengo Roll", abbr: "VR" },
+  { name: "Angular", abbr: "NG" },
+  { name: "Microsoft", abbr: "MS" },
+  { name: "ASP.NET", abbr: "AN" },
+  { name: "SQL Server", abbr: "SQ" },
+];
+
 export const ALL_TECH_TAGS = Array.from(
   new Set(PROJECTS.flatMap(p => p.tech))
 ).sort();

@@ -81,6 +81,11 @@
   --ring: 0 84% 50%;
 }
 
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
 @layer base {
   * {
     @apply border-border;
