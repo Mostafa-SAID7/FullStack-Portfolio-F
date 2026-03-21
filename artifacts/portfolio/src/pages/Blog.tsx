@@ -13,6 +13,7 @@ import { BLOG_POSTS, BLOG_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
 import SignatureSection from '@/components/ui/SignatureSection';
+import PageHeader from '@/components/layout/PageHeader';
 
 type Post = typeof BLOG_POSTS[0];
 type Reply = { id: number; author: string; avatar: string; time: string; text: string; likes: number };
@@ -362,13 +363,11 @@ export default function Blog() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 
-      {/* Heading */}
-      <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-black mb-4">Thoughts &amp; <span className="text-gradient">Ideas</span></h1>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Writing about web development, architecture, and my journey in tech.
-        </p>
-      </div>
+      <PageHeader
+        title="Thoughts & Ideas"
+        highlight="Ideas"
+        subtitle="Writing about web development, architecture, and my journey in tech."
+      />
 
       {/* Featured Post */}
       {featured && (

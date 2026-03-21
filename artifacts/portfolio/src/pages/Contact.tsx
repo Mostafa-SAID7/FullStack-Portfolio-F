@@ -7,6 +7,7 @@ import SignatureSection from '@/components/ui/SignatureSection';
 import { Send, Loader2, CheckCircle2, MapPin, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTheme } from '@/App';
+import PageHeader from '@/components/layout/PageHeader';
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name required"),
@@ -46,28 +47,12 @@ export default function Contact() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 pt-28">
 
-      {/* Badge */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex justify-center mb-8"
-      >
-        <span className="border border-primary/60 text-primary text-xs font-black tracking-[0.2em] px-5 py-2 rounded-xl uppercase">
-          ◆ Available For Strategic Build ◆
-        </span>
-      </motion.div>
-
-      {/* Heading */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="text-center mb-8"
-      >
-        <h1 className="text-6xl md:text-7xl lg:text-8xl font-black text-foreground tracking-tight uppercase leading-none">
-          LET'S<br />COLLABORATE.
-        </h1>
-      </motion.div>
+      <PageHeader
+        badge="◆ Available For Strategic Build ◆"
+        title="LET'S COLLABORATE."
+        size="xl"
+        className="mb-8"
+      />
 
       {/* Quote */}
       <motion.div

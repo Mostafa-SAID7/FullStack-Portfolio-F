@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
 import FilterToolbar, { FilterOption } from '@/components/ui/FilterToolbar';
 import Pagination from '@/components/ui/Pagination';
+import PageHeader from '@/components/layout/PageHeader';
 
 const PER_PAGE = 9;
 
@@ -93,20 +94,13 @@ export default function ProjectsAll() {
         <span className="text-foreground">All Projects</span>
       </motion.nav>
 
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.05 }}
-        className="mb-10"
-      >
-        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-3">
-          All <span className="text-primary">Projects</span>
-        </h1>
-        <p className="text-muted-foreground text-base">
-          {PROJECTS.length} projects — browse, filter, and explore
-        </p>
-      </motion.div>
+      <PageHeader
+        title="All Projects"
+        highlight="Projects"
+        subtitle={`${PROJECTS.length} projects — browse, filter, and explore`}
+        align="left"
+        size="lg"
+      />
 
       {/* Toolbar */}
       <FilterToolbar

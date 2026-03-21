@@ -6,6 +6,7 @@ import { PROJECTS, EXPERIENCE, REFERENCES, BRANDS } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/App";
 import SignatureSection from "@/components/ui/SignatureSection";
+import PageHeader from "@/components/layout/PageHeader";
 
 const BADGE_CONFIG: Record<string, { label: string; icon: React.ReactNode; cls: string }> = {
   Trending: { label: "Trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
@@ -153,31 +154,13 @@ export default function Projects() {
 
       {/* ── Hero ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/40 text-primary text-xs font-black tracking-widest uppercase mb-8"
-        >
-          ◆ Portfolio Showcase ◆
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.05 }}
-          className="text-5xl md:text-7xl font-black uppercase tracking-tight mb-8"
-        >
-          Selected <span className="text-primary">Works</span>
-        </motion.h1>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="inline-block border border-border rounded-xl px-8 py-4 mb-16"
-        >
-          <p className="text-muted-foreground text-base italic">"Professional Portfolio &amp; Case Studies"</p>
-        </motion.div>
+        <PageHeader
+          badge="◆ Portfolio Showcase ◆"
+          title="Selected Works"
+          highlight="Works"
+          subtitle='"Professional Portfolio & Case Studies"'
+          size="lg"
+        />
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">

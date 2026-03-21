@@ -3,6 +3,7 @@ import { GraduationCap, Book, Code, Calendar } from 'lucide-react';
 import { EDUCATION } from '@/lib/mock-data';
 import { useTheme } from '@/App';
 import SignatureSection from '@/components/ui/SignatureSection';
+import PageHeader from '@/components/layout/PageHeader';
 
 const iconMap: Record<string, React.ReactNode> = {
   'graduation-cap': <GraduationCap className="w-6 h-6" />,
@@ -14,12 +15,11 @@ export default function Education() {
   const { isDark } = useTheme();
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-black mb-4">My <span className="text-gradient">Journey</span></h1>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          A timeline of my academic and professional learning path.
-        </p>
-      </div>
+      <PageHeader
+        title="My Journey"
+        highlight="Journey"
+        subtitle="A timeline of my academic and professional learning path."
+      />
 
       <div className="relative border-l-2 border-primary/30 ml-4 md:ml-8 pl-8 md:pl-12 space-y-16">
         {EDUCATION.map((item, index) => (
