@@ -191,7 +191,7 @@ export default function Home() {
             </div>
 
             <div className="mt-8 text-center">
-              <Link href="/education" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-semibold text-sm">
+              <Link href="/education" className="btn-outline inline-flex items-center gap-2 text-sm">
                 See my educational background <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
@@ -417,7 +417,7 @@ export default function Home() {
                 <motion.span
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-primary text-white font-bold text-sm uppercase tracking-widest shadow-lg hover:shadow-primary/30 transition-shadow duration-300"
+                  className="btn-primary inline-flex items-center gap-2 text-sm uppercase tracking-widest"
                 >
                   View All Projects <ArrowRight className="w-4 h-4" />
                 </motion.span>
