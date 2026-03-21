@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { BLOG_POSTS, BLOG_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
+import SignatureSection from '@/components/ui/SignatureSection';
 
 type Post = typeof BLOG_POSTS[0];
 type Reply = { id: number; author: string; avatar: string; time: string; text: string; likes: number };
@@ -676,6 +677,10 @@ export default function Blog() {
           </button>
         </div>
       )}
+
+      <SignatureSection
+        quote="Ideas are the blueprints of tomorrow. I write to share the architecture of thought — bridging theory with the practice of modern engineering and creative design."
+      />
 
       {/* ── Article Modal ── */}
       {modal && <ArticleModal post={modal} onClose={() => setModal(null)} isDark={isDark} />}

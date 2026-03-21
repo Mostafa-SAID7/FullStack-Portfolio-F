@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
+import SignatureSection from '@/components/ui/SignatureSection';
 import { Send, Loader2, CheckCircle2, MapPin, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTheme } from '@/App';
@@ -219,6 +220,11 @@ export default function Contact() {
         </motion.div>
 
       </div>
+
+      <SignatureSection
+        quote="Connection is the foundation of collaboration. Every great system begins with clear communication and a shared vision for what is possible — reach out and let us build together."
+        roleLabel="CONNECT.LEAD"
+      />
     </div>
   );
 }

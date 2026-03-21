@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { GraduationCap, Book, Code, Calendar } from 'lucide-react';
 import { EDUCATION } from '@/lib/mock-data';
 import { useTheme } from '@/App';
+import SignatureSection from '@/components/ui/SignatureSection';
 
 const iconMap: Record<string, React.ReactNode> = {
   'graduation-cap': <GraduationCap className="w-6 h-6" />,
@@ -72,6 +73,10 @@ export default function Education() {
           </motion.div>
         ))}
       </div>
+
+      <SignatureSection
+        quote="Education is the synthesis of inquiry and architecture. My academic foundation provides the rigorous framework through which I approach complex engineering challenges and innovative system design."
+      />
     </div>
   );
 }

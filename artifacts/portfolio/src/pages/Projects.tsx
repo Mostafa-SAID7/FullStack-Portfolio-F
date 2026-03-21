@@ -5,6 +5,7 @@ import { ArrowRight, Eye, Flame, Star, Zap, Quote, MapPin, Calendar, X, Briefcas
 import { PROJECTS, EXPERIENCE, REFERENCES, BRANDS } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/App";
+import SignatureSection from "@/components/ui/SignatureSection";
 
 const BADGE_CONFIG: Record<string, { label: string; icon: React.ReactNode; cls: string }> = {
   Trending: { label: "Trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
@@ -352,6 +353,10 @@ export default function Projects() {
               </button>
             )}
           </motion.section>
+
+          <SignatureSection
+            quote="Every project is a new dimension to explore. I architect solutions with precision, turning complex problems into elegant, scalable systems that stand the test of time."
+          />
 
         </div>
       </div>
