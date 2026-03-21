@@ -8,6 +8,22 @@ import { ChatWidget } from '@/components/ChatWidget';
 import { CVLightbox } from '@/components/CVLightbox';
 import { useTheme } from '@/App';
 
+import imgAsp from '@assets/14779d4968d4999239dc8264fdd026cc-removebg-preview_1774115975335.png';
+import imgAngular from '@assets/e6f3204bd34862cd764314637857e193-removebg-preview_1774115975339.png';
+import imgSql from '@assets/1cfc4a8ce39794c8e21e0c6d439f1f97-removebg-preview_1774115975328.png';
+import imgJs from '@assets/6d60ecf9ab52a54117a67e91b555482a-removebg-preview_1774115975333.png';
+import imgHtml from '@assets/78ba4f00554f48fdf46b813f832fd45a-removebg-preview_1774115975331.png';
+import imgCss from '@assets/050d237bb2c8c6b4bf58e67a6f7842b1-removebg-preview_1774115975320.png';
+
+const SKILL_ICONS: Record<string, string> = {
+  asp: imgAsp,
+  angular: imgAngular,
+  sql: imgSql,
+  js: imgJs,
+  html: imgHtml,
+  css: imgCss,
+};
+
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.12 } }
@@ -131,7 +147,7 @@ export default function Home() {
                   transition={{ delay: i * 0.12 }}
                   className="relative flex flex-col items-start p-4 rounded-xl border border-border overflow-hidden"
                   style={{
-                    background: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                    backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
                     backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
                     backgroundSize: '16px 16px',
                   }}
@@ -150,29 +166,25 @@ export default function Home() {
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Tools and technologies I use to bring ideas to life.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8 max-w-4xl mx-auto">
+            <div className="grid grid-cols-3 md:grid-cols-6 gap-4 max-w-3xl mx-auto">
               {SKILLS.map((skill, i) => (
                 <motion.div
                   key={skill.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, scale: 0.6, y: 20 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="space-y-2.5"
+                  transition={{ delay: i * 0.1, type: "spring", stiffness: 200, damping: 14 }}
+                  whileHover={{ scale: 1.12, y: -4, transition: { type: "spring", stiffness: 300, damping: 12 } }}
+                  className="flex flex-col items-center gap-2 cursor-default"
                 >
-                  <div className="flex justify-between items-center text-sm font-semibold">
-                    <span className="text-foreground">{skill.name}</span>
-                    <span className="text-primary font-bold">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.1, delay: 0.2 + i * 0.1, ease: "easeOut" }}
-                      className="h-full bg-primary rounded-full"
+                  <div className="w-16 h-16 flex items-center justify-center rounded-2xl bg-secondary/60 border border-border p-2 shadow-sm">
+                    <img
+                      src={SKILL_ICONS[skill.iconKey]}
+                      alt={skill.name}
+                      className="w-full h-full object-contain drop-shadow-sm"
                     />
                   </div>
+                  <span className="text-[11px] font-semibold text-muted-foreground text-center leading-tight">{skill.name}</span>
                 </motion.div>
               ))}
             </div>

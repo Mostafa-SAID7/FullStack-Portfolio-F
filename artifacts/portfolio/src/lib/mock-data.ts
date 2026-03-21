@@ -22,12 +22,12 @@ export const PERSONAL_INFO = {
 };
 
 export const SKILLS = [
-  { name: "React / Next.js", level: 95 },
-  { name: "TypeScript", level: 90 },
-  { name: "Node.js / Express", level: 85 },
-  { name: "Tailwind CSS", level: 95 },
-  { name: "PostgreSQL", level: 80 },
-  { name: "Framer Motion", level: 75 },
+  { name: "ASP.NET", iconKey: "asp" },
+  { name: "Angular", iconKey: "angular" },
+  { name: "SQL", iconKey: "sql" },
+  { name: "JavaScript", iconKey: "js" },
+  { name: "HTML5", iconKey: "html" },
+  { name: "CSS3", iconKey: "css" },
 ];
 
 export const EDUCATION = [
