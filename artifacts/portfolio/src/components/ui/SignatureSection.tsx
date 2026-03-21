@@ -20,7 +20,7 @@ export default function SignatureSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="mt-24 rounded-2xl overflow-hidden border border-primary/20 shadow-xl shadow-primary/5"
+      className="mt-24 -mx-4 sm:-mx-6 lg:-mx-8 overflow-hidden border-y border-primary/20 shadow-xl shadow-primary/5"
       style={{
         backgroundColor: isDark ? 'hsl(0 0% 4%)' : 'hsl(0 0% 96%)',
         backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.12)' : 'hsl(0 84% 47% / 0.08)'} 1.5px, transparent 1.5px)`,

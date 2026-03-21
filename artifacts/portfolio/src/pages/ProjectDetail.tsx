@@ -457,26 +457,24 @@ export default function ProjectDetail() {
                 </div>
 
                 {/* Details side */}
-                <div className="flex-1 p-5 flex flex-col justify-between min-w-0">
-                  <div>
-                    <span className="text-[10px] font-black tracking-widest uppercase text-primary mb-2 block">
-                      {rel.categories[0]}
-                    </span>
-                    <h3 className="font-black text-lg group-hover:text-primary transition-colors duration-200 leading-tight mb-2">
-                      {rel.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-4">{rel.description}</p>
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {rel.tech.slice(0, 3).map(t => (
-                        <span key={t} className="px-2 py-0.5 text-[10px] font-bold bg-primary/10 text-primary rounded-lg border border-primary/20">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                <div className="flex-1 p-4 flex flex-col gap-1.5 min-w-0">
+                  <span className="text-[10px] font-black tracking-widest uppercase text-primary block">
+                    {rel.categories[0]}
+                  </span>
+                  <h3 className="font-black text-lg group-hover:text-primary transition-colors duration-200 leading-tight">
+                    {rel.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{rel.description}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {rel.tech.slice(0, 3).map(t => (
+                      <span key={t} className="px-2 py-0.5 text-[10px] font-bold bg-primary/10 text-primary rounded-lg border border-primary/20">
+                        {t}
+                      </span>
+                    ))}
                   </div>
                   <Link
                     href={`/projects/${rel.slug}`}
-                    className="flex items-center gap-1.5 text-[11px] font-black text-primary uppercase tracking-widest hover:gap-3 transition-all duration-200 w-fit"
+                    className="flex items-center gap-1.5 text-[11px] font-black text-primary uppercase tracking-widest hover:gap-3 transition-all duration-200 w-fit mt-1"
                   >
                     View Project <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
