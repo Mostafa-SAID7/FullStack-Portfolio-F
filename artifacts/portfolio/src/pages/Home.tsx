@@ -96,7 +96,7 @@ export default function Home() {
               {/* Buttons + Social — visible only on mobile (hidden on lg+, shown in right panel on desktop) */}
               <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 lg:hidden">
                 <button onClick={() => setChatOpen(true)} className="btn-primary flex items-center gap-2 text-sm px-6 py-3">
-                  <MessageCircle className="w-4 h-4" /> View My Work
+                  <MessageCircle className="w-4 h-4" /> Let's Chat
                 </button>
                 <button className="btn-outline flex items-center gap-2 text-sm px-6 py-3">
                   <Download className="w-4 h-4" /> Download CV
@@ -244,7 +244,7 @@ export default function Home() {
               onClick={() => setChatOpen(true)}
               className="btn-primary flex-1 flex items-center justify-center gap-2 text-sm py-2.5"
             >
-              <MessageCircle className="w-4 h-4" /> View My Work
+              <MessageCircle className="w-4 h-4" /> Let's Chat
             </button>
             <button className="btn-outline flex-1 flex items-center justify-center gap-2 text-sm py-2.5">
               <Download className="w-4 h-4" /> Download CV
