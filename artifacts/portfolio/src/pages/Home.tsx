@@ -88,7 +88,7 @@ export default function Home() {
         <div className="flex-1 min-w-0">
 
           {/* Hero Text */}
-          <section className="flex flex-col justify-center pt-16 pb-6">
+          <section className="flex flex-col justify-center pt-8 pb-3">
             <motion.div
               className="space-y-5"
               variants={containerVariants}
@@ -137,7 +137,7 @@ export default function Home() {
           </section>
 
           {/* Stats */}
-          <section className="pb-10 pt-2">
+          <section className="pb-5 pt-1">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {PERSONAL_INFO.stats.map((stat, i) => (
                 <motion.div
@@ -161,8 +161,8 @@ export default function Home() {
           </section>
 
           {/* Skills */}
-          <section className="py-24">
-            <div className="text-center mb-16">
+          <section className="py-10">
+            <div className="text-center mb-8">
               <h2 className="text-3xl md:text-4xl font-black mb-4">Technical <span className="text-gradient">Arsenal</span></h2>
               <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Tools and technologies I use to bring ideas to life.</p>
             </div>
@@ -190,7 +190,7 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="mt-16 text-center">
+            <div className="mt-8 text-center">
               <Link href="/education" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-semibold text-sm">
                 See my educational background <ChevronRight className="w-4 h-4" />
               </Link>
@@ -198,7 +198,7 @@ export default function Home() {
           </section>
 
           {/* What I Do */}
-          <section className="py-16">
+          <section className="py-8">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -259,7 +259,7 @@ export default function Home() {
           </section>
 
           {/* Featured Projects */}
-          <section className="py-16">
+          <section className="py-8">
             {/* Header */}
             <div className="flex items-start justify-between mb-2">
               <motion.div
@@ -426,7 +426,7 @@ export default function Home() {
           </section>
 
           {/* Latest Experience */}
-          <section className="py-16">
+          <section className="py-8">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
