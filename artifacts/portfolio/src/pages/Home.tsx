@@ -388,7 +388,14 @@ export default function Home() {
                   </div>
 
                   {/* Card body */}
-                  <div className="p-5 flex flex-col flex-1">
+                  <div
+                    className="p-5 flex flex-col flex-1"
+                    style={{
+                      backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                      backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                      backgroundSize: '16px 16px',
+                    }}
+                  >
                     <div className="flex items-center justify-between mb-2">
                       <h3 className="font-black text-base group-hover:text-primary transition-colors duration-200">{project.title}</h3>
                       <span className="text-[11px] text-muted-foreground font-medium">{project.views} Views</span>
