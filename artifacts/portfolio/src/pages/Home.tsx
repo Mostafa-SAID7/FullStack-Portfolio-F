@@ -60,27 +60,39 @@ export default function Home() {
           initial={{ opacity: 0, scale: 0.92, rotate: -4 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.8, type: "spring" }}
-          className="flex-1 relative max-w-md w-full aspect-square"
+          className="flex-1 relative max-w-md w-full flex flex-col gap-4"
         >
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl rotate-6 blur-2xl" />
-          <div className="relative h-full w-full rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel group">
+          <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl rotate-3 blur-2xl -z-10" />
+
+          {/* Profile Image */}
+          <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel">
             <img
               src="/profile.jpg"
               alt="M.Said"
               className="w-full h-full object-cover object-top"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent flex items-end p-7">
-              <div className="w-full bg-background/70 backdrop-blur-md rounded-xl p-4 border border-border font-mono text-sm text-primary shadow-xl">
-                <div className="flex items-center gap-2 mb-2 text-muted-foreground">
-                  <Terminal className="w-4 h-4" />
-                  <span>terminal</span>
-                </div>
-                <p className="opacity-70">~ % npm run dev</p>
-                <p className="opacity-70">{'>'} starting server...</p>
-                <p className="text-green-500">{'>'} ready on port 3000</p>
+          </div>
+
+          {/* Terminal Card below image */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            className="w-full bg-background/80 backdrop-blur-md rounded-2xl p-4 border border-border font-mono text-sm text-primary shadow-xl glass-panel"
+          >
+            <div className="flex items-center gap-2 mb-3 text-muted-foreground">
+              <Terminal className="w-4 h-4" />
+              <span className="text-xs font-semibold tracking-wide">terminal</span>
+              <div className="ml-auto flex gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
               </div>
             </div>
-          </div>
+            <p className="opacity-60 mb-1">~ % npm run dev</p>
+            <p className="opacity-60 mb-1">{'>'} starting server...</p>
+            <p className="text-green-400">{'>'} ready on port 3000</p>
+          </motion.div>
         </motion.div>
       </section>
 
