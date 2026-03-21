@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, Mail, Phone, MapPin, Linkedin, Globe } from 'lucide-react';
 
@@ -8,6 +9,10 @@ interface CVLightboxProps {
 }
 
 export function CVLightbox({ open, onClose }: CVLightboxProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => { setMounted(true); }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     if (open) document.addEventListener('keydown', onKey);
@@ -19,7 +24,9 @@ export function CVLightbox({ open, onClose }: CVLightboxProps) {
     return () => { document.body.style.overflow = ''; };
   }, [open]);
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <>
@@ -184,7 +191,8 @@ export function CVLightbox({ open, onClose }: CVLightboxProps) {
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
