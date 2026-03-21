@@ -230,6 +230,25 @@ export const NOTIFICATIONS = [
   },
 ];
 
+export const EXPERIENCE = [
+  {
+    id: 1,
+    title: "Full Stack Developer",
+    company: "Community Cars | Erra Soft",
+    tags: ["ERRA SOFT", "CAIRO"],
+    period: "11/2025",
+    isNew: true,
+  },
+  {
+    id: 2,
+    title: "Full Stack Developer",
+    company: "Vengo Roll | WE3ds Company",
+    tags: ["WE3DS", "TANTA"],
+    period: "7/2024",
+    isNew: false,
+  },
+];
+
 export const ALL_TECH_TAGS = Array.from(
   new Set(PROJECTS.flatMap(p => p.tech))
 ).sort();
