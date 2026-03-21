@@ -15,11 +15,11 @@ paths = [ "/portfolio-backup/" ]
 localPort = 5173
 
 [services.development]
-run = "pnpm --filter @workspace/portfolio run dev"
+run = "pnpm --filter @workspace/portfolio-backup run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/portfolio", "run", "build" ]
-publicDir = "artifacts/portfolio/dist/public"
+build = [ "pnpm", "--filter", "@workspace/portfolio-backup", "run", "build" ]
+publicDir = "artifacts/portfolio-backup/dist/public"
 serve = "static"
 
 [[services.production.rewrites]]
@@ -28,4 +28,4 @@ to = "/index.html"
 
 [services.env]
 PORT = "5173"
-BASE_PATH = "/"
+BASE_PATH = "/portfolio-backup/"
