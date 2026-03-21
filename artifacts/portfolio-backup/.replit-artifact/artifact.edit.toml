@@ -1,6 +1,6 @@
 kind = "web"
 previewPath = "/portfolio-backup/"
-title = "Portfolio Backup"
+title = "Portfolio (Backup)"
 version = "1.0.0"
 id = "artifacts/portfolio-backup"
 router = "path"
@@ -12,14 +12,14 @@ version = "1.0.0"
 [[services]]
 name = "web"
 paths = [ "/portfolio-backup/" ]
-localPort = 5000
+localPort = 5001
 
 [services.development]
-run = "pnpm --filter @workspace/portfolio run dev"
+run = "pnpm --filter \"./artifacts/portfolio-backup\" run dev"
 
 [services.production]
-build = [ "pnpm", "--filter", "@workspace/portfolio", "run", "build" ]
-publicDir = "artifacts/portfolio/dist/public"
+build = [ "pnpm", "--filter", "\"./artifacts/portfolio-backup\"", "run", "build" ]
+publicDir = "artifacts/portfolio-backup/dist/public"
 serve = "static"
 
 [[services.production.rewrites]]
@@ -27,5 +27,5 @@ from = "/*"
 to = "/index.html"
 
 [services.env]
-PORT = "5173"
-BASE_PATH = "/"
+PORT = "5001"
+BASE_PATH = "/portfolio-backup/"
