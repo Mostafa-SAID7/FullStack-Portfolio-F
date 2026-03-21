@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Send, Loader2, CheckCircle2, MapPin } from 'lucide-react';
+import { Send, Loader2, CheckCircle2, MapPin, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 
 const contactSchema = z.object({
@@ -91,17 +91,25 @@ export default function Contact() {
           transition={{ delay: 0.3 }}
           className="space-y-4"
         >
-          <div className="border border-border rounded-xl overflow-hidden">
-            <iframe
-              title="Location Map"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d221626.26428258737!2d30.6810836!3d30.7843718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f7c5430ec48ba1%3A0x8cac5ac028ae19a2!2sGharbia%20Governorate!5e0!3m2!1sen!2seg!4v1710000000000!5m2!1sen!2seg"
-              width="100%"
-              height="300"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="border border-border rounded-xl overflow-hidden bg-secondary/50 h-[300px] flex flex-col items-center justify-center gap-4 relative">
+            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, hsl(var(--primary)) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
+            <div className="relative z-10 flex flex-col items-center gap-3 text-center px-6">
+              <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center">
+                <MapPin className="w-7 h-7 text-primary" />
+              </div>
+              <div>
+                <p className="text-foreground font-black text-lg">Gharbia Governorate</p>
+                <p className="text-muted-foreground text-sm font-medium">Egypt 🇪🇬</p>
+              </div>
+              <a
+                href="https://maps.google.com/?q=Gharbia+Governorate,Egypt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-black text-primary uppercase tracking-widest hover:underline mt-1"
+              >
+                Open in Google Maps <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
 
           {/* Contact info */}

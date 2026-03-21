@@ -1,16 +1,16 @@
 import { Link } from 'wouter';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, Download, Terminal, ChevronRight, Github, Linkedin } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { PERSONAL_INFO, SKILLS } from '@/lib/mock-data';
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { staggerChildren: 0.12 } }
 };
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 90 } }
+  visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 90 } }
 };
 
 export default function Home() {
