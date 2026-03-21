@@ -22,7 +22,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <Navbar />
 
-      <main className="flex-1 pt-24 pb-12 w-full relative z-10">
+      <main className="flex-1 pt-16 pb-12 w-full relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

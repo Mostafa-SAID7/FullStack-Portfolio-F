@@ -20,9 +20,9 @@ export default function Home() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       {/* Hero */}
-      <section className="py-20 md:py-32 flex flex-col lg:flex-row items-center justify-between gap-14">
+      <section className="min-h-[calc(100vh-6rem)] flex flex-col lg:flex-row items-center justify-between gap-10 py-8">
         <motion.div
-          className="flex-1 space-y-8"
+          className="flex-1 space-y-5"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -35,28 +35,28 @@ export default function Home() {
             Available for new opportunities
           </motion.div>
 
-          <motion.h1 variants={itemVariants} className="text-5xl md:text-7xl font-black leading-tight">
+          <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-black leading-tight">
             Hi, I'm <span className="text-foreground">{PERSONAL_INFO.name}</span>
             <br />
             <span className="text-gradient h-[1.2em] inline-block">{typedText}</span>
             <span className="animate-pulse text-primary">_</span>
           </motion.h1>
 
-          <motion.p variants={itemVariants} className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+          <motion.p variants={itemVariants} className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
             {PERSONAL_INFO.bio}
           </motion.p>
 
-          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4 pt-2">
-            <Link href="/projects" className="btn-primary flex items-center gap-2 text-base px-7 py-3.5">
+          <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
+            <Link href="/projects" className="btn-primary flex items-center gap-2 text-sm px-6 py-3">
               View My Work <ArrowRight className="w-4 h-4" />
             </Link>
-            <button className="btn-outline flex items-center gap-2 text-base px-7 py-3.5">
+            <button className="btn-outline flex items-center gap-2 text-sm px-6 py-3">
               <Download className="w-4 h-4" /> Download CV
             </button>
           </motion.div>
 
           {/* Social Icons */}
-          <motion.div variants={itemVariants} className="flex items-center gap-3 pt-1">
+          <motion.div variants={itemVariants} className="flex items-center gap-3">
             <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mr-1">Follow me</span>
             <a href="https://github.com/Mostafa-SAID7" target="_blank" rel="noopener noreferrer"
               className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
@@ -92,7 +92,7 @@ export default function Home() {
           <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl rotate-3 blur-2xl -z-10" />
 
           {/* Profile Image */}
-          <div className="relative w-full aspect-[4/3] rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel">
+          <div className="relative w-full aspect-[16/10] rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel">
             <img
               src="/profile.jpg"
               alt="M.Said"

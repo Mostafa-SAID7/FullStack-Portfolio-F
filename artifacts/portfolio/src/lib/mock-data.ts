@@ -223,7 +223,7 @@ export const BLOG_POSTS = [
     date: "Oct 12, 2023",
     readTime: "5 min read",
     tags: ["React", "CSS"],
-    author: "Alex Dev",
+    author: "M.Said",
   },
   {
     id: 2,
@@ -232,7 +232,7 @@ export const BLOG_POSTS = [
     date: "Sep 28, 2023",
     readTime: "8 min read",
     tags: ["Animation", "UX"],
-    author: "Alex Dev",
+    author: "M.Said",
   },
   {
     id: 3,
@@ -241,7 +241,7 @@ export const BLOG_POSTS = [
     date: "Aug 15, 2023",
     readTime: "6 min read",
     tags: ["Architecture", "React"],
-    author: "Alex Dev",
+    author: "M.Said",
   },
   {
     id: 4,
@@ -250,6 +250,6 @@ export const BLOG_POSTS = [
     date: "Jul 02, 2023",
     readTime: "10 min read",
     tags: ["TypeScript", "API"],
-    author: "Alex Dev",
+    author: "M.Said",
   }
 ];
