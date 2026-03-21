@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
-import { MessageCircle, Download, Terminal, ChevronRight, Github, Linkedin, Eye } from 'lucide-react';
+import { MessageCircle, Terminal, ChevronRight, Github, Linkedin, Eye } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
 import { PERSONAL_INFO, SKILLS } from '@/lib/mock-data';
 import { ChatWidget } from '@/components/ChatWidget';
@@ -100,14 +100,9 @@ export default function Home() {
                 <button onClick={() => setChatOpen(true)} className="btn-primary flex items-center gap-2 text-sm px-6 py-3">
                   <MessageCircle className="w-4 h-4" /> Let's Chat
                 </button>
-                <div className="flex items-center gap-2">
-                  <button onClick={() => setCvOpen(true)} className="btn-outline flex items-center gap-2 text-sm px-4 py-3">
-                    <Eye className="w-4 h-4" /> View CV
-                  </button>
-                  <a href="/cv.pdf" download="Mostafa-Samir-CV.pdf" className="btn-outline flex items-center gap-2 text-sm px-4 py-3">
-                    Download CV <Download className="w-4 h-4" />
-                  </a>
-                </div>
+                <button onClick={() => setCvOpen(true)} className="btn-outline flex items-center gap-2 text-sm px-4 py-3">
+                  <Eye className="w-4 h-4" /> View My CV
+                </button>
               </motion.div>
 
               <motion.div variants={itemVariants} className="flex items-center gap-3 lg:hidden">
@@ -255,19 +250,10 @@ export default function Home() {
             </button>
             <button
               onClick={() => setCvOpen(true)}
-              className="btn-outline flex items-center justify-center gap-1.5 text-sm py-2.5 px-3"
-              title="View CV"
+              className="btn-outline flex items-center justify-center gap-2 text-sm py-2.5 px-4"
             >
-              <Eye className="w-4 h-4" />
+              <Eye className="w-4 h-4" /> View My CV
             </button>
-            <a
-              href="/cv.pdf"
-              download="Mostafa-Samir-CV.pdf"
-              className="btn-outline flex items-center justify-center gap-1.5 text-sm py-2.5 px-3"
-              title="Download CV"
-            >
-              <Download className="w-4 h-4" />
-            </a>
           </motion.div>
         </motion.div>
 
