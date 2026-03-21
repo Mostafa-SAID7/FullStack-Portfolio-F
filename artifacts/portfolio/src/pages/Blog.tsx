@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar, Clock, ArrowRight, Search, X,
@@ -169,7 +170,7 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
     setNewComment('');
   };
 
-  return (
+  return createPortal(
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }}
@@ -308,7 +309,8 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
           </div>
         </motion.div>
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
 
