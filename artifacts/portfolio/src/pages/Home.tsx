@@ -71,7 +71,7 @@ export default function Home() {
         <div className="flex-1 min-w-0">
 
           {/* Hero Text */}
-          <section className="min-h-[calc(100vh-6rem)] flex flex-col justify-center py-8">
+          <section className="flex flex-col justify-center pt-16 pb-6">
             <motion.div
               className="space-y-5"
               variants={containerVariants}
@@ -120,8 +120,8 @@ export default function Home() {
           </section>
 
           {/* Stats */}
-          <section className="py-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <section className="pb-10 pt-2">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {PERSONAL_INFO.stats.map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -129,15 +129,15 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.12 }}
-                  className="relative flex flex-col items-start p-7 rounded-2xl border border-border overflow-hidden"
+                  className="relative flex flex-col items-start p-4 rounded-xl border border-border overflow-hidden"
                   style={{
                     background: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-                    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.32)' : 'hsl(0 84% 47% / 0.18)'} 1px, transparent 1px)`,
-                    backgroundSize: '18px 18px',
+                    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                    backgroundSize: '16px 16px',
                   }}
                 >
-                  <span className="text-5xl md:text-6xl font-black text-primary mb-3 leading-none">{stat.value}+</span>
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</span>
+                  <span className="text-3xl md:text-4xl font-black text-primary mb-1 leading-none">{stat.value}+</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{stat.label}</span>
                 </motion.div>
               ))}
             </div>
