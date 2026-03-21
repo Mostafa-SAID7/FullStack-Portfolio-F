@@ -9,7 +9,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { isDark } = useTheme();
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground relative overflow-hidden transition-colors duration-300">
+    <div className="min-h-screen flex flex-col bg-background text-foreground relative overflow-x-hidden transition-colors duration-300">
       <MatrixBackground isDark={isDark} />
 
       <div className="fixed inset-0 pointer-events-none z-[1]"

@@ -147,12 +147,15 @@ export default function Home() {
           </section>
         </div>
 
-        {/* ── RIGHT: Sticky Sidebar ── */}
+        {/* ── RIGHT: Space Reservation (keeps left content from going full-width) ── */}
+        <div className="hidden lg:block shrink-0 w-80 xl:w-96" />
+
+        {/* ── RIGHT: Fixed Sidebar ── */}
         <motion.div
           initial={{ opacity: 0, scale: 0.92, rotate: -4 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.8, type: "spring" }}
-          className="hidden lg:flex flex-col gap-4 w-full max-w-sm xl:max-w-md sticky top-24 self-start h-fit"
+          className="hidden lg:flex flex-col gap-4 w-80 xl:w-96 fixed top-24 right-4 xl:right-8 z-40 h-fit"
         >
           <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl rotate-3 blur-2xl -z-10" />
 
