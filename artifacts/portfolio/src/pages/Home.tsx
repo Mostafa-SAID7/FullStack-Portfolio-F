@@ -481,7 +481,7 @@ export default function Home() {
             </motion.div>
 
             <div className="space-y-4">
-              {EXPERIENCE.map((exp, i) => (
+              {EXPERIENCE.slice(0, 2).map((exp, i) => (
                 <motion.div
                   key={exp.id}
                   initial={{ opacity: 0, y: 24 }}
