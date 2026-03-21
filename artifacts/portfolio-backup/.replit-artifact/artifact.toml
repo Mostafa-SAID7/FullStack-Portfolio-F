@@ -2,7 +2,7 @@ kind = "web"
 previewPath = "/portfolio-backup/"
 title = "Portfolio Backup"
 version = "1.0.0"
-id = "artifacts/portfolio"
+id = "artifacts/portfolio-backup"
 router = "path"
 
 [[integratedSkills]]
