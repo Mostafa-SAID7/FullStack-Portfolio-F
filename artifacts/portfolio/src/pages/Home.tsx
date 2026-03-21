@@ -467,17 +467,19 @@ export default function Home() {
                         </span>
                       ))}
                     </div>
+                  </div>
+
+                  {/* Period + New badge */}
+                  <div className="shrink-0 flex flex-col items-end gap-1">
+                    <span className="text-xs font-bold text-muted-foreground tabular-nums">
+                      {exp.period}
+                    </span>
                     {exp.isNew && (
-                      <span className="mt-1.5 inline-block text-[11px] font-bold text-primary tracking-widest">
+                      <span className="text-[11px] font-bold text-primary tracking-widest">
                         New
                       </span>
                     )}
                   </div>
-
-                  {/* Period */}
-                  <span className="shrink-0 text-xs font-bold text-muted-foreground tabular-nums">
-                    {exp.period}
-                  </span>
                 </motion.div>
               ))}
             </div>
