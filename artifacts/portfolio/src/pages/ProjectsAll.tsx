@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Eye, Flame, Star, Zap, Search, ChevronRight } from 'lucide-react';
+import { ArrowRight, Eye, Flame, Star, Zap, ChevronRight } from 'lucide-react';
 import { PROJECTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
+import SearchBar from '@/components/ui/SearchBar';
+import Pagination from '@/components/ui/Pagination';
+
+const PER_PAGE = 9;
 
 const BADGE_CONFIG: Record<string, { label: string; icon: React.ReactNode; cls: string }> = {
   Trending: { label: "Trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
@@ -31,6 +35,9 @@ export default function ProjectsAll() {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activeStatus, setActiveStatus] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
+
+  const resetPage = () => setPage(1);
 
   const filtered = PROJECTS.filter(p => {
     const matchSearch = !search || p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase());
@@ -38,6 +45,9 @@ export default function ProjectsAll() {
     const matchStatus = !activeStatus || p.status === activeStatus;
     return matchSearch && matchCategory && matchStatus;
   });
+
+  const totalPages = Math.ceil(filtered.length / PER_PAGE);
+  const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pt-24">
@@ -76,21 +86,17 @@ export default function ProjectsAll() {
         className="flex flex-col md:flex-row gap-4 mb-10"
       >
         {/* Search */}
-        <div className="relative flex-1 max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-          <input
-            type="text"
-            placeholder="Search projects..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 bg-secondary border border-border rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
-          />
-        </div>
+        <SearchBar
+          value={search}
+          onChange={v => { setSearch(v); resetPage(); }}
+          placeholder="Search projects…"
+          className="flex-1 max-w-sm"
+        />
 
         {/* Category pills */}
         <div className="flex flex-wrap items-center gap-2">
           <button
-            onClick={() => setActiveCategory(null)}
+            onClick={() => { setActiveCategory(null); resetPage(); }}
             className={cn(
               "px-3 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all",
               !activeCategory
@@ -103,7 +109,7 @@ export default function ProjectsAll() {
           {ALL_CATEGORIES.map(cat => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(activeCategory === cat ? null : cat)}
+              onClick={() => { setActiveCategory(activeCategory === cat ? null : cat); resetPage(); }}
               className={cn(
                 "px-3 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all",
                 activeCategory === cat
@@ -121,7 +127,7 @@ export default function ProjectsAll() {
           {["Completed", "In Progress"].map(s => (
             <button
               key={s}
-              onClick={() => setActiveStatus(activeStatus === s ? null : s)}
+              onClick={() => { setActiveStatus(activeStatus === s ? null : s); resetPage(); }}
               className={cn(
                 "px-3 py-1.5 text-xs font-black uppercase tracking-widest rounded-xl border transition-all",
                 activeStatus === s
@@ -141,7 +147,7 @@ export default function ProjectsAll() {
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
       >
         <AnimatePresence mode="popLayout">
-          {filtered.map((project, i) => {
+          {paginated.map((project, i) => {
             const badge = project.badge ? BADGE_CONFIG[project.badge] : null;
             const phaseCls = PHASE_CONFIG[project.phase] ?? PHASE_CONFIG.Initial;
             const statusCls = STATUS_CONFIG[project.status] ?? "text-muted-foreground";
@@ -235,13 +241,17 @@ export default function ProjectsAll() {
         <div className="text-center py-24">
           <p className="text-muted-foreground text-lg mb-4">No projects match your filters.</p>
           <button
-            onClick={() => { setSearch(''); setActiveCategory(null); setActiveStatus(null); }}
+            onClick={() => { setSearch(''); setActiveCategory(null); setActiveStatus(null); resetPage(); }}
             className="text-primary font-black text-sm uppercase tracking-widest hover:underline"
           >
             Clear all filters
           </button>
         </div>
       )}
+
+      {/* Pagination */}
+      <Pagination page={page} totalPages={totalPages} onChange={setPage} className="mt-10" />
+
     </div>
   );
 }

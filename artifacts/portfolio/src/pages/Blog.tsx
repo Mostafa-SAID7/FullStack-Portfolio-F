@@ -3,10 +3,12 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar, Clock, ArrowRight, Search, X,
-  ExternalLink, ChevronLeft, ChevronRight, SlidersHorizontal,
+  ExternalLink, SlidersHorizontal,
   Heart, Send, ChevronDown, ChevronUp, MessageCircle,
   LayoutGrid, LayoutList, Filter,
 } from 'lucide-react';
+import SearchBar from '@/components/ui/SearchBar';
+import Pagination from '@/components/ui/Pagination';
 import { toast } from 'sonner';
 import { BLOG_POSTS, BLOG_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
@@ -428,21 +430,12 @@ export default function Blog() {
         <div className="flex items-center gap-2">
 
           {/* Search */}
-          <div className="relative flex-1 min-w-0">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
-            <input
-              type="text" value={search}
-              onChange={e => { setSearch(e.target.value); resetPage(); }}
-              placeholder="Search articles…"
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-border bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
-              style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
-            />
-            {search && (
-              <button onClick={() => { setSearch(''); resetPage(); }} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors">
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
+          <SearchBar
+            value={search}
+            onChange={v => { setSearch(v); resetPage(); }}
+            placeholder="Search articles…"
+            className="flex-1"
+          />
 
           {/* Filter dropdown */}
           <div className="relative shrink-0">
@@ -658,25 +651,7 @@ export default function Blog() {
       )}
 
       {/* ── Pagination ── */}
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2">
-          <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
-            className="w-9 h-9 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => (
-            <button key={n} onClick={() => setPage(n)}
-              className={cn('w-9 h-9 flex items-center justify-center rounded-xl border text-xs font-black transition-all',
-                n === page ? 'bg-primary text-white border-primary' : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground')}>
-              {n}
-            </button>
-          ))}
-          <button onClick={() => setPage(p => Math.min(totalPages, p + 1))} disabled={page === totalPages}
-            className="w-9 h-9 flex items-center justify-center rounded-xl border border-border text-muted-foreground hover:text-primary hover:border-primary/40 transition-all disabled:opacity-30 disabled:cursor-not-allowed">
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-      )}
+      <Pagination page={page} totalPages={totalPages} onChange={setPage} />
 
       <SignatureSection
         quote="Ideas are the blueprints of tomorrow. I write to share the architecture of thought — bridging theory with the practice of modern engineering and creative design."
