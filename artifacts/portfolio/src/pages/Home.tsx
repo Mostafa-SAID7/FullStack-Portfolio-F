@@ -64,15 +64,11 @@ export default function Home() {
         >
           <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl rotate-6 blur-2xl" />
           <div className="relative h-full w-full rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel group">
-            <div className="w-full h-full bg-gradient-to-br from-primary/20 via-background to-primary/5 flex items-center justify-center">
-              <div className="text-center">
-                <div className="w-32 h-32 rounded-full bg-primary/20 border-2 border-primary/40 flex items-center justify-center mx-auto mb-4">
-                  <span className="text-4xl font-black text-primary">
-                    {PERSONAL_INFO.name.split(' ').map(n => n[0]).join('')}
-                  </span>
-                </div>
-              </div>
-            </div>
+            <img
+              src="/profile.jpg"
+              alt="M.Said"
+              className="w-full h-full object-cover object-top"
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent flex items-end p-7">
               <div className="w-full bg-background/70 backdrop-blur-md rounded-xl p-4 border border-border font-mono text-sm text-primary shadow-xl">
                 <div className="flex items-center gap-2 mb-2 text-muted-foreground">

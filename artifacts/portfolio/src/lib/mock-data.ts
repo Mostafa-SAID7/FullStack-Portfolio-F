@@ -1,5 +1,5 @@
 export const PERSONAL_INFO = {
-  name: "Alex Developer",
+  name: "M.Said",
   titles: [
     "Full Stack Developer",
     "UI/UX Enthusiast",
