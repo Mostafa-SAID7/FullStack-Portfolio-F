@@ -401,7 +401,7 @@ export default function ProjectDetail() {
             <h2 className="text-2xl font-black uppercase tracking-widest">Related Projects</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="flex flex-col gap-5">
             {related.map((rel, i) => (
               <motion.div
                 key={rel.id}
@@ -409,36 +409,58 @@ export default function ProjectDetail() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12, type: 'spring', stiffness: 110, damping: 16 }}
-                whileHover={{ y: -5, transition: { type: 'spring', stiffness: 280, damping: 18 } }}
-                className="group relative rounded-2xl border border-border overflow-hidden cursor-default"
-                style={{
-                  backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 96%)',
-                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
-                  backgroundSize: '18px 18px',
-                }}
+                whileHover={{ y: -4, transition: { type: 'spring', stiffness: 280, damping: 18 } }}
+                className="group relative rounded-2xl border border-border overflow-hidden cursor-default flex flex-row"
+                style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 96%)' }}
               >
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                   style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.5)' }} />
 
-                <div className="p-6">
-                  <span className="text-[10px] font-black tracking-widest uppercase text-primary mb-3 block">
-                    {rel.categories[0]}
-                  </span>
+                {/* Image side */}
+                <div
+                  className="w-48 shrink-0 flex items-center justify-center relative overflow-hidden"
+                  style={{
+                    backgroundColor: isDark ? 'hsl(0 0% 10%)' : 'hsl(0 0% 88%)',
+                    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.25)' : 'hsl(0 84% 47% / 0.15)'} 1px, transparent 1px)`,
+                    backgroundSize: '16px 16px',
+                  }}
+                >
+                  <motion.div
+                    animate={{ opacity: [0.2, 0.4, 0.2] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.5 }}
+                    className="text-primary"
+                  >
+                    <Code2 className="w-14 h-14" />
+                  </motion.div>
+                  <div className="absolute bottom-2 left-2">
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-lg uppercase tracking-wider"
+                      style={{ backgroundColor: isDark ? 'hsl(0 0% 18%)' : 'hsl(0 0% 75%)', color: isDark ? '#aaa' : '#555' }}>
+                      {rel.year}
+                    </span>
+                  </div>
+                </div>
 
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-                      <Code2 className="w-4 h-4" />
-                    </div>
-                    <h3 className="font-black text-lg group-hover:text-primary transition-colors duration-200 leading-tight">
+                {/* Details side */}
+                <div className="flex-1 p-5 flex flex-col justify-between min-w-0">
+                  <div>
+                    <span className="text-[10px] font-black tracking-widest uppercase text-primary mb-2 block">
+                      {rel.categories[0]}
+                    </span>
+                    <h3 className="font-black text-lg group-hover:text-primary transition-colors duration-200 leading-tight mb-2">
                       {rel.title}
                     </h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-4">{rel.description}</p>
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {rel.tech.slice(0, 3).map(t => (
+                        <span key={t} className="px-2 py-0.5 text-[10px] font-bold bg-primary/10 text-primary rounded-lg border border-primary/20">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-
-                  <p className="text-xs text-muted-foreground leading-relaxed mb-5 line-clamp-2">{rel.description}</p>
-
                   <Link
                     href={`/projects/${rel.slug}`}
-                    className="flex items-center gap-1.5 text-[11px] font-black text-primary uppercase tracking-widest hover:gap-3 transition-all duration-200"
+                    className="flex items-center gap-1.5 text-[11px] font-black text-primary uppercase tracking-widest hover:gap-3 transition-all duration-200 w-fit"
                   >
                     View Project <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
