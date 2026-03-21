@@ -6,6 +6,7 @@ import { useTypewriter } from '@/hooks/use-typewriter';
 import { PERSONAL_INFO, SKILLS } from '@/lib/mock-data';
 import { ChatWidget } from '@/components/ChatWidget';
 import { CVLightbox } from '@/components/CVLightbox';
+import { useTheme } from '@/App';
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -60,6 +61,7 @@ export default function Home() {
   const typedText = useTypewriter(PERSONAL_INFO.titles);
   const [chatOpen, setChatOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+  const { isDark } = useTheme();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -129,8 +131,8 @@ export default function Home() {
                   transition={{ delay: i * 0.12 }}
                   className="relative flex flex-col items-start p-7 rounded-2xl border border-border overflow-hidden"
                   style={{
-                    background: 'hsl(0 0% 6%)',
-                    backgroundImage: 'radial-gradient(circle, hsl(0 84% 47% / 0.35) 1px, transparent 1px)',
+                    background: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.32)' : 'hsl(0 84% 47% / 0.18)'} 1px, transparent 1px)`,
                     backgroundSize: '18px 18px',
                   }}
                 >

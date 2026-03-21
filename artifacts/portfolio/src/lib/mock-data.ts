@@ -17,7 +17,7 @@ export const PERSONAL_INFO = {
   stats: [
     { label: "Years Experience", value: 5 },
     { label: "Projects Completed", value: 42 },
-    { label: "Happy Clients", value: 18 },
+    { label: "Code Commits", value: "1.3k" },
   ]
 };
 
