@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Eye, Flame, Star, Zap, Search, ChevronRight } from 'lucide-react';
 import { PROJECTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
+import { useTheme } from '@/App';
 
 const BADGE_CONFIG: Record<string, { label: string; icon: React.ReactNode; cls: string }> = {
   Trending: { label: "Trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
@@ -26,6 +27,7 @@ const ALL_CATEGORIES = Array.from(new Set(PROJECTS.flatMap(p => p.categories))).
 
 export default function ProjectsAll() {
   const [, navigate] = useLocation();
+  const { isDark } = useTheme();
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [activeStatus, setActiveStatus] = useState<string | null>(null);
@@ -153,6 +155,11 @@ export default function ProjectsAll() {
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ delay: i * 0.04 }}
                 className="group glass-panel overflow-hidden text-left card-hover cursor-pointer"
+                style={{
+                  backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                  backgroundSize: '16px 16px',
+                }}
                 onClick={() => navigate(`/projects/${project.slug}`)}
               >
                 {/* Top meta */}

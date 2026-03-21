@@ -28,8 +28,8 @@ function ExperienceCard({ exp, isDark }: { exp: typeof EXPERIENCE[0]; isDark: bo
     <div
       className="group relative p-5 rounded-2xl border border-border transition-all duration-300 hover:border-primary/40"
       style={{
-        backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)',
-        backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
+        backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+        backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
         backgroundSize: '16px 16px',
       }}
     >
@@ -64,7 +64,11 @@ function ReferenceCard({ ref, isDark }: { ref: typeof REFERENCES[0]; isDark: boo
   return (
     <div
       className="group relative p-5 rounded-2xl border border-border transition-all duration-300 hover:border-primary/40"
-      style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
+      style={{
+        backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+        backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+        backgroundSize: '16px 16px',
+      }}
     >
       <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.4)' }} />
@@ -186,6 +190,11 @@ export default function Projects() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.12 + i * 0.08 }}
                 className="group glass-panel overflow-hidden text-left card-hover cursor-pointer"
+                style={{
+                  backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                  backgroundSize: '16px 16px',
+                }}
                 onClick={() => navigate(`/projects/${project.slug}`)}
               >
                 <div className="flex items-start justify-between px-4 pt-4 pb-2">

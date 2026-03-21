@@ -560,6 +560,11 @@ export default function Blog() {
               <motion.article key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07 }}
                 className="glass-panel p-7 flex flex-col card-hover group cursor-pointer"
+                style={{
+                  backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                  backgroundSize: '16px 16px',
+                }}
                 onClick={() => setModal(post)}
               >
                 <div className="flex items-center justify-between mb-4">
@@ -601,6 +606,11 @@ export default function Blog() {
               <motion.article key={post.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
                 className="glass-panel px-6 py-4 flex items-center gap-5 card-hover group cursor-pointer"
+                style={{
+                  backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                  backgroundSize: '16px 16px',
+                }}
                 onClick={() => setModal(post)}
               >
                 <div className="hidden sm:flex flex-col items-center justify-center w-12 shrink-0 text-center">

@@ -350,12 +350,20 @@ export default function ProjectDetail() {
         transition={{ delay: 0.18 }}
         className="grid md:grid-cols-3 gap-8 mb-16"
       >
-        <div className="md:col-span-2 glass-panel p-6 md:p-8">
+        <div className="md:col-span-2 glass-panel p-6 md:p-8" style={{
+            backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+            backgroundSize: '16px 16px',
+          }}>
           <h2 className="text-lg font-black uppercase tracking-widest text-muted-foreground mb-4">Project Overview</h2>
           <p className="text-foreground leading-relaxed text-base">{project.longDescription}</p>
         </div>
         <div className="flex flex-col gap-4">
-          <div className="glass-panel p-5">
+          <div className="glass-panel p-5" style={{
+              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+              backgroundSize: '16px 16px',
+            }}>
             <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Project Details</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between items-center py-2 border-b border-border">
@@ -376,7 +384,11 @@ export default function ProjectDetail() {
               </div>
             </div>
           </div>
-          <div className="glass-panel p-5">
+          <div className="glass-panel p-5" style={{
+              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+              backgroundSize: '16px 16px',
+            }}>
             <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Tech Stack</h3>
             <div className="flex flex-wrap gap-2">
               {project.tech.map(t => (
@@ -411,7 +423,11 @@ export default function ProjectDetail() {
                 transition={{ delay: i * 0.12, type: 'spring', stiffness: 110, damping: 16 }}
                 whileHover={{ y: -4, transition: { type: 'spring', stiffness: 280, damping: 18 } }}
                 className="group relative rounded-2xl border border-border overflow-hidden cursor-default flex flex-row"
-                style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 96%)' }}
+                style={{
+                  backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                  backgroundSize: '16px 16px',
+                }}
               >
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                   style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.5)' }} />
@@ -489,7 +505,11 @@ export default function ProjectDetail() {
         {/* Write a comment */}
         <div
           className="flex gap-3 mb-8 p-5 rounded-2xl border border-border"
-          style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
+          style={{
+            backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+            backgroundSize: '16px 16px',
+          }}
         >
           <AvatarBubble initials="MS" />
           <div className="flex-1 flex flex-col gap-3">

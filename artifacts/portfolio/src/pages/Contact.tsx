@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Send, Loader2, CheckCircle2, MapPin, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTheme } from '@/App';
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name required"),
@@ -20,6 +21,7 @@ const inputClass = "w-full bg-background border border-border rounded-xl px-4 py
 const labelClass = "block text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1.5";
 
 export default function Contact() {
+  const { isDark } = useTheme();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -73,7 +75,11 @@ export default function Contact() {
         transition={{ delay: 0.2 }}
         className="flex justify-center mb-14"
       >
-        <div className="border border-border max-w-xl px-8 py-5 text-center rounded-xl glass-panel">
+        <div className="border border-border max-w-xl px-8 py-5 text-center rounded-xl glass-panel" style={{
+            backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+            backgroundSize: '16px 16px',
+          }}>
           <p className="text-muted-foreground italic text-sm leading-relaxed">
             "Architecting the future through technical excellence and intentional design.
             Reach out to initiate the roadmap."
@@ -113,7 +119,11 @@ export default function Contact() {
           </div>
 
           {/* Contact info */}
-          <div className="glass-panel p-6 space-y-4">
+          <div className="glass-panel p-6 space-y-4" style={{
+              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+              backgroundSize: '16px 16px',
+            }}>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                 <MapPin className="w-5 h-5 text-primary" />
@@ -141,7 +151,11 @@ export default function Contact() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.3 }}
         >
-          <form onSubmit={handleSubmit(onSubmit)} className="glass-panel p-6 md:p-8 space-y-5">
+          <form onSubmit={handleSubmit(onSubmit)} className="glass-panel p-6 md:p-8 space-y-5" style={{
+              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+              backgroundSize: '16px 16px',
+            }}>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Name</label>

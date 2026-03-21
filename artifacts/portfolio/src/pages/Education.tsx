@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { GraduationCap, Book, Code, Calendar } from 'lucide-react';
 import { EDUCATION } from '@/lib/mock-data';
+import { useTheme } from '@/App';
 
 const iconMap: Record<string, React.ReactNode> = {
   'graduation-cap': <GraduationCap className="w-6 h-6" />,
@@ -9,6 +10,7 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export default function Education() {
+  const { isDark } = useTheme();
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div className="text-center mb-16">
@@ -33,7 +35,11 @@ export default function Education() {
               {iconMap[item.icon] || <GraduationCap className="w-6 h-6" />}
             </div>
 
-            <div className="glass-panel p-6 md:p-8 card-hover">
+            <div className="glass-panel p-6 md:p-8 card-hover" style={{
+                backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                backgroundSize: '16px 16px',
+              }}>
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                 <div>
                   <h3 className="text-2xl font-black text-foreground">{item.degree}</h3>
