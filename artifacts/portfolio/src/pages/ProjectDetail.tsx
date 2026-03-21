@@ -401,7 +401,7 @@ export default function ProjectDetail() {
             <h2 className="text-2xl font-black uppercase tracking-widest">Related Projects</h2>
           </div>
 
-          <div className="flex flex-col gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {related.map((rel, i) => (
               <motion.div
                 key={rel.id}
