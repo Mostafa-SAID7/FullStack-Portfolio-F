@@ -31,7 +31,7 @@ export function CVLightbox({ open, onClose }: CVLightboxProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm"
           />
 
           {/* Panel */}
@@ -41,7 +41,7 @@ export function CVLightbox({ open, onClose }: CVLightboxProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.93, y: 28 }}
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-            className="fixed inset-4 md:inset-8 lg:inset-12 z-50 flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-border bg-background"
+            className="fixed inset-4 md:inset-8 lg:inset-12 z-[201] flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-border bg-background"
             style={{ boxShadow: '0 8px 64px rgba(220,38,38,0.18), 0 2px 24px rgba(0,0,0,0.4)' }}
             onClick={(e) => e.stopPropagation()}
           >
