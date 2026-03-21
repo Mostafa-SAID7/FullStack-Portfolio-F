@@ -127,10 +127,15 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.12 }}
-                  className="flex flex-col items-center text-center p-6"
+                  className="relative flex flex-col items-start p-7 rounded-2xl border border-border overflow-hidden"
+                  style={{
+                    background: 'hsl(0 0% 6%)',
+                    backgroundImage: 'radial-gradient(circle, hsl(0 84% 47% / 0.35) 1px, transparent 1px)',
+                    backgroundSize: '18px 18px',
+                  }}
                 >
-                  <span className="text-5xl md:text-6xl font-black text-primary mb-2">{stat.value}+</span>
-                  <span className="text-sm font-semibold text-muted-foreground uppercase tracking-widest">{stat.label}</span>
+                  <span className="text-5xl md:text-6xl font-black text-primary mb-3 leading-none">{stat.value}+</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">{stat.label}</span>
                 </motion.div>
               ))}
             </div>
