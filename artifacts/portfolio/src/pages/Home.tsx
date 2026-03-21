@@ -14,6 +14,7 @@ import imgSql from '@assets/1cfc4a8ce39794c8e21e0c6d439f1f97-removebg-preview_17
 import imgJs from '@assets/6d60ecf9ab52a54117a67e91b555482a-removebg-preview_1774115975333.png';
 import imgHtml from '@assets/78ba4f00554f48fdf46b813f832fd45a-removebg-preview_1774115975331.png';
 import imgCss from '@assets/050d237bb2c8c6b4bf58e67a6f7842b1-removebg-preview_1774115975320.png';
+import imgProfile from '@assets/pixverse_i2i_ori_8c0ae988-f11b-4642-881b-88ebf280502b_1774117165748.jpg';
 
 const SKILL_ICONS: Record<string, string> = {
   asp: imgAsp,
@@ -440,7 +441,7 @@ export default function Home() {
           {/* Profile Image */}
           <div className="relative w-full aspect-[16/10] rounded-3xl overflow-hidden border border-border shadow-2xl glass-panel">
             <img
-              src="/profile.jpg"
+              src={imgProfile}
               alt="M.Said"
               className="w-full h-full object-cover object-top"
             />
@@ -451,7 +452,12 @@ export default function Home() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="w-full bg-background/80 backdrop-blur-md rounded-2xl p-4 border border-border font-mono text-sm text-primary shadow-xl glass-panel"
+            className="w-full rounded-2xl p-4 border border-border font-mono text-sm text-primary shadow-xl glass-panel overflow-hidden"
+            style={{
+              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+              backgroundSize: '16px 16px',
+            }}
           >
             <div className="flex items-center gap-2 mb-3 text-muted-foreground">
               <Terminal className="w-4 h-4" />
