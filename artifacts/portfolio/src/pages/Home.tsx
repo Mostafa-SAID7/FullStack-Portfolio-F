@@ -13,6 +13,46 @@ const itemVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 90 } }
 };
 
+const SOCIAL_ICONS = [
+  {
+    href: "https://github.com/Mostafa-SAID7",
+    label: "GitHub",
+    icon: <Github className="w-4 h-4" />,
+  },
+  {
+    href: "https://linkedin.com",
+    label: "LinkedIn",
+    icon: <Linkedin className="w-4 h-4" />,
+  },
+  {
+    href: "https://stackoverflow.com",
+    label: "Stack Overflow",
+    icon: (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.36 20.2v-5.38h1.79V22H3v-7.18h1.8v5.38h12.56zM6.77 14.32l.37-1.76 8.79 1.85-.37 1.76-8.79-1.85zm1.16-4.21.76-1.61 8.14 3.86-.76 1.61-8.14-3.86zm2.26-3.99 1.15-1.38 6.9 5.76-1.15 1.37-6.9-5.75zm4.45-4.25L16 3.19l5.22 7.04-1.36.99-5.22-7.04zM6.59 18.12v-1.8h8.98v1.8H6.59z"/>
+      </svg>
+    ),
+  },
+  {
+    href: "https://dev.to",
+    label: "Dev.to",
+    icon: (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.29zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
+      </svg>
+    ),
+  },
+  {
+    href: "https://twitter.com",
+    label: "Twitter",
+    icon: (
+      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    ),
+  },
+];
+
 export default function Home() {
   const typedText = useTypewriter(PERSONAL_INFO.titles);
 
@@ -50,7 +90,8 @@ export default function Home() {
                 {PERSONAL_INFO.bio}
               </motion.p>
 
-              <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3">
+              {/* Buttons + Social — visible only on mobile (hidden on lg+, shown in right panel on desktop) */}
+              <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 lg:hidden">
                 <Link href="/projects" className="btn-primary flex items-center gap-2 text-sm px-6 py-3">
                   View My Work <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -59,29 +100,14 @@ export default function Home() {
                 </button>
               </motion.div>
 
-              {/* Social Icons */}
-              <motion.div variants={itemVariants} className="flex items-center gap-3">
+              <motion.div variants={itemVariants} className="flex items-center gap-3 lg:hidden">
                 <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mr-1">Follow me</span>
-                <a href="https://github.com/Mostafa-SAID7" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
-                  <Github className="w-4 h-4" />
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
-                  <Linkedin className="w-4 h-4" />
-                </a>
-                <a href="https://stackoverflow.com" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17.36 20.2v-5.38h1.79V22H3v-7.18h1.8v5.38h12.56zM6.77 14.32l.37-1.76 8.79 1.85-.37 1.76-8.79-1.85zm1.16-4.21.76-1.61 8.14 3.86-.76 1.61-8.14-3.86zm2.26-3.99 1.15-1.38 6.9 5.76-1.15 1.37-6.9-5.75zm4.45-4.25L16 3.19l5.22 7.04-1.36.99-5.22-7.04zM6.59 18.12v-1.8h8.98v1.8H6.59z"/>
-                  </svg>
-                </a>
-                <a href="https://dev.to" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
-                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.29zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"/>
-                  </svg>
-                </a>
+                {SOCIAL_ICONS.map((s) => (
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                    className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
+                    {s.icon}
+                  </a>
+                ))}
               </motion.div>
             </motion.div>
           </section>
@@ -147,7 +173,7 @@ export default function Home() {
           </section>
         </div>
 
-        {/* ── RIGHT: Space Reservation (keeps left content from going full-width) ── */}
+        {/* ── RIGHT: Space reservation to keep left from stretching ── */}
         <div className="hidden lg:block shrink-0 w-80 xl:w-96" />
 
         {/* ── RIGHT: Fixed Sidebar ── */}
@@ -187,6 +213,36 @@ export default function Home() {
             <p className="opacity-60 mb-1">~ % npm run dev</p>
             <p className="opacity-60 mb-1">{'>'} starting server...</p>
             <p className="text-green-400">{'>'} ready on port 3000</p>
+          </motion.div>
+
+          {/* Social Icons */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.65, duration: 0.5 }}
+            className="flex items-center justify-center gap-2.5"
+          >
+            {SOCIAL_ICONS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
+                {s.icon}
+              </a>
+            ))}
+          </motion.div>
+
+          {/* Action Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.78, duration: 0.5 }}
+            className="flex gap-3"
+          >
+            <Link href="/projects" className="btn-primary flex-1 flex items-center justify-center gap-2 text-sm py-2.5">
+              View My Work
+            </Link>
+            <button className="btn-outline flex-1 flex items-center justify-center gap-2 text-sm py-2.5">
+              <Download className="w-4 h-4" /> Download CV
+            </button>
           </motion.div>
         </motion.div>
 
