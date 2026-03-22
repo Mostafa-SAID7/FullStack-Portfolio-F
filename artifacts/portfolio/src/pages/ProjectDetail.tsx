@@ -906,7 +906,7 @@ export default function ProjectDetail() {
         </div>
 
         {/* Thumbnail strip */}
-        {project.gallery.length > 1 && (
+        {project.gallery.length > 1 && activeImageTab === 0 && (
           <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
             {project.gallery.map((_, i) => (
               <button
