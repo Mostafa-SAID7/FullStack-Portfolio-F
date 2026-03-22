@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/portfolio-backup2/"
+title = "Portfolio Backup 2"
+version = "1.0.0"
+id = "artifacts/portfolio-backup2"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/portfolio-backup2/" ]
+localPort = 5001
+
+[services.development]
+run = "pnpm --filter @workspace/portfolio-backup2 run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/portfolio-backup2", "run", "build" ]
+publicDir = "artifacts/portfolio-backup2/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "5001"
+BASE_PATH = "/portfolio-backup2/"
