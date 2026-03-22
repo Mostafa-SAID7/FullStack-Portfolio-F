@@ -74,16 +74,17 @@ export default function Contact() {
                 <p className="text-foreground font-black text-lg">Gharbia Governorate</p>
                 <p className="text-muted-foreground text-sm font-medium">Egypt 🇪🇬</p>
               </div>
-              <a
-                href="https://maps.google.com/?q=Gharbia+Governorate,Egypt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-black text-primary uppercase tracking-widest hover:underline mt-1"
-              >
-                Open in Google Maps <ArrowRight className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
+
+          <a
+            href="https://maps.google.com/?q=Gharbia+Governorate,Egypt"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-border text-sm font-black text-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all duration-200 uppercase tracking-widest"
+          >
+            <MapPin className="w-4 h-4" /> Open in Google Maps <ArrowRight className="w-4 h-4" />
+          </a>
 
           {/* Contact info */}
           <div className="glass-panel p-6 space-y-4" style={{
