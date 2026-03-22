@@ -1045,13 +1045,15 @@ export default function ProjectDetail() {
                     ))}
                   </div>
                   {changelog.length > TIMELINE_LIMIT && (
+                    <div className="flex justify-center mt-5">
                     <button
                       onClick={() => setChangelogModalOpen(true)}
-                      className="mt-5 flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-white bg-red-600 hover:bg-red-700 transition-colors px-4 py-2.5 rounded-xl"
+                      className="flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-white bg-red-600 hover:bg-red-700 transition-colors px-4 py-2.5 rounded-xl"
                     >
                       See all releases
                       <span className="bg-white/20 text-white px-1.5 py-0.5 rounded-md text-[10px]">{changelog.length}</span>
                     </button>
+                    </div>
                   )}
                 </motion.div>
               )}
