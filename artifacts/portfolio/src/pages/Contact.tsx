@@ -66,58 +66,91 @@ export default function Contact() {
         >
           {/* Styled Map Card */}
           <div className="border border-border rounded-xl overflow-hidden h-[300px] relative"
-            style={{ backgroundColor: isDark ? 'hsl(0 0% 4%)' : 'hsl(0 0% 88%)' }}>
+            style={{ backgroundColor: isDark ? 'hsl(210 12% 20%)' : 'hsl(210 14% 74%)' }}>
 
-            {/* SVG street grid */}
-            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" style={{ opacity: isDark ? 0.18 : 0.22 }}>
-              {/* Major roads */}
-              <line x1="0" y1="150" x2="640" y2="150" stroke="hsl(var(--primary))" strokeWidth="2.5" />
-              <line x1="320" y1="0" x2="320" y2="300" stroke="hsl(var(--primary))" strokeWidth="2.5" />
-              <line x1="0" y1="75" x2="640" y2="75" stroke="hsl(var(--primary))" strokeWidth="1" />
-              <line x1="0" y1="225" x2="640" y2="225" stroke="hsl(var(--primary))" strokeWidth="1" />
-              <line x1="160" y1="0" x2="160" y2="300" stroke="hsl(var(--primary))" strokeWidth="1" />
-              <line x1="480" y1="0" x2="480" y2="300" stroke="hsl(var(--primary))" strokeWidth="1" />
-              {/* Minor roads */}
-              <line x1="0" y1="37" x2="640" y2="37" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="0" y1="112" x2="640" y2="112" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="0" y1="187" x2="640" y2="187" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="0" y1="262" x2="640" y2="262" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="80" y1="0" x2="80" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="240" y1="0" x2="240" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="400" y1="0" x2="400" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="560" y1="0" x2="560" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              {/* Diagonal roads */}
-              <line x1="0" y1="0" x2="640" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.8" />
-              <line x1="640" y1="0" x2="0" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.8" />
-              <line x1="80" y1="0" x2="480" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
-              <line x1="160" y1="0" x2="640" y2="212" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+            {/* City road network SVG */}
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              {(() => {
+                const road = isDark ? 'hsl(210 10% 32%)' : 'hsl(210 8% 58%)';
+                const major = isDark ? 'hsl(210 10% 28%)' : 'hsl(210 8% 52%)';
+                const cx = 320; const cy = 148;
+                return (
+                  <>
+                    {/* Ring roads */}
+                    <circle cx={cx} cy={cy} r="38"  fill="none" stroke={road}  strokeWidth="2.5" />
+                    <circle cx={cx} cy={cy} r="75"  fill="none" stroke={road}  strokeWidth="1.5" />
+                    <circle cx={cx} cy={cy} r="118" fill="none" stroke={major} strokeWidth="1"   />
+                    <circle cx={cx} cy={cy} r="165" fill="none" stroke={major} strokeWidth="0.8" />
+                    <circle cx={cx} cy={cy} r="220" fill="none" stroke={major} strokeWidth="0.6" />
+
+                    {/* Radial arterials — 12 spokes */}
+                    {[0,30,60,90,120,150,180,210,240,270,300,330].map(deg => {
+                      const r = (deg * Math.PI) / 180;
+                      const x2 = cx + Math.cos(r) * 320;
+                      const y2 = cy + Math.sin(r) * 320;
+                      const sw = [0,60,120,180,240,300].includes(deg) ? 2 : 1;
+                      return <line key={deg} x1={cx} y1={cy} x2={x2} y2={y2} stroke={road} strokeWidth={sw} />;
+                    })}
+
+                    {/* Cross-ring connectors */}
+                    {[15,75,135,195,255,315].map(deg => {
+                      const r = (deg * Math.PI) / 180;
+                      const x1 = cx + Math.cos(r) * 38;  const y1 = cy + Math.sin(r) * 38;
+                      const x2 = cx + Math.cos(r) * 118; const y2 = cy + Math.sin(r) * 118;
+                      return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={road} strokeWidth="0.8" strokeDasharray="4 3" />;
+                    })}
+
+                    {/* Curved secondary roads */}
+                    <path d={`M ${cx-220} ${cy-40} Q ${cx-80} ${cy+60} ${cx+220} ${cy-20}`} fill="none" stroke={road} strokeWidth="0.8" />
+                    <path d={`M ${cx-200} ${cy+80} Q ${cx} ${cy-30} ${cx+200} ${cy+60}`}  fill="none" stroke={road} strokeWidth="0.8" />
+                    <path d={`M ${cx-160} ${cy-90} Q ${cx+40} ${cy+20} ${cx+180} ${cy-80}`} fill="none" stroke={road} strokeWidth="0.6" />
+                    <path d={`M ${cx-180} ${cy+30} Q ${cx-40} ${cy+110} ${cx+160} ${cy+50}`} fill="none" stroke={road} strokeWidth="0.6" />
+                  </>
+                );
+              })()}
             </svg>
 
-            {/* Radial vignette / glow */}
-            <div className="absolute inset-0" style={{
+            {/* Edge vignette to fade roads near borders */}
+            <div className="absolute inset-0 pointer-events-none" style={{
               background: isDark
-                ? 'radial-gradient(ellipse 55% 55% at 50% 50%, transparent 30%, hsl(0 0% 4% / 0.85) 100%)'
-                : 'radial-gradient(ellipse 55% 55% at 50% 50%, transparent 30%, hsl(0 0% 88% / 0.85) 100%)',
+                ? 'radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, hsl(210 12% 20% / 0.7) 100%)'
+                : 'radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, hsl(210 14% 74% / 0.7) 100%)',
             }} />
 
+            {/* Zoom controls — top right */}
+            <div className="absolute top-3 right-3 z-20 flex flex-col gap-0.5">
+              {['+', '−'].map(s => (
+                <div key={s} className="w-7 h-7 flex items-center justify-center rounded font-black text-base select-none cursor-default"
+                  style={{ backgroundColor: isDark ? 'hsl(210 12% 14%)' : 'hsl(210 14% 82%)', color: isDark ? 'hsl(0 0% 80%)' : 'hsl(0 0% 25%)', border: `1px solid ${isDark ? 'hsl(210 10% 28%)' : 'hsl(210 8% 60%)'}` }}>
+                  {s}
+                </div>
+              ))}
+            </div>
+
             {/* Pulsing location dot */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-              <span className="relative flex h-5 w-5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60" />
-                <span className="relative inline-flex rounded-full h-5 w-5 bg-primary shadow-lg shadow-primary/60 border-2 border-white/20" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10" style={{ marginTop: '-2px' }}>
+              <span className="relative flex h-4 w-4">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-primary shadow-lg shadow-primary/50 border-2 border-white/30" />
               </span>
             </div>
 
-            {/* Bottom info overlay */}
-            <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3 flex items-center justify-between"
-              style={{ backgroundColor: isDark ? 'hsl(0 0% 6% / 0.95)' : 'hsl(0 0% 92% / 0.95)', borderTop: '1px solid hsl(var(--border))' }}>
-              <div>
-                <p className="text-foreground font-black text-sm leading-tight">Gharbia Governorate</p>
-                <p className="text-muted-foreground text-xs mt-0.5">Egypt 🇪🇬</p>
+            {/* Bottom info panel — matches reference exactly */}
+            <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3"
+              style={{ backgroundColor: isDark ? 'hsl(210 15% 11%)' : 'hsl(210 15% 22%)', borderTop: `1px solid ${isDark ? 'hsl(210 10% 22%)' : 'hsl(210 10% 35%)'}` }}>
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-white font-black text-sm leading-tight">Gharbia Governorate</p>
+                    <span className="w-2 h-2 rounded-full bg-primary inline-block shrink-0" />
+                  </div>
+                  <p className="text-white/50 text-xs mt-0.5">Gharbia, Egypt 🇪🇬</p>
+                  <p className="text-white/40 text-[11px] mt-0.5">Delta Region, North Egypt</p>
+                </div>
+                <span className="text-[10px] font-black tracking-widest uppercase text-primary shrink-0 mt-0.5">
+                  LOCATED HERE
+                </span>
               </div>
-              <span className="text-[10px] font-black tracking-widest uppercase text-primary border border-primary/40 px-2.5 py-1 rounded-lg bg-primary/10">
-                Located Here
-              </span>
             </div>
           </div>
 
