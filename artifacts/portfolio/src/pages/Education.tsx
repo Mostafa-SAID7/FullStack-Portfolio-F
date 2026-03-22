@@ -44,8 +44,8 @@ export default function Education() {
               }}>
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                 <div>
-                  <h3 className="text-2xl font-black text-foreground">{item.degree}</h3>
-                  <h4 className="text-lg font-semibold text-primary mt-1">{item.institution}</h4>
+                  <h3 className="text-xl font-black text-foreground">{item.degree}</h3>
+                  <h4 className="text-base font-semibold text-primary mt-1">{item.institution}</h4>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground bg-secondary px-4 py-1.5 rounded-xl w-fit border border-border">
                   <Calendar className="w-4 h-4 text-primary" />
@@ -53,7 +53,7 @@ export default function Education() {
                 </div>
               </div>
 
-              <p className="text-muted-foreground leading-relaxed mb-6 text-base">
+              <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
                 {item.description}
               </p>
 

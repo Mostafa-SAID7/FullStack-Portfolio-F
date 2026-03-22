@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: "/education", label: "Education" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Connection" },
 ];
 
 const NOTIF_ICONS: Record<string, React.ReactNode> = {
@@ -196,7 +197,7 @@ export function Navbar() {
 
             {/* CTA */}
             <Link href="/contact" className="hidden md:flex btn-primary text-sm py-2 px-4">
-              Connection
+              Hire Me
             </Link>
 
             {/* Mobile Menu Toggle */}
@@ -238,7 +239,7 @@ export function Navbar() {
                 );
               })}
               <Link href="/contact" className="block mt-2 btn-primary text-center text-sm">
-                Connection
+                Hire Me
               </Link>
             </div>
           </motion.div>
