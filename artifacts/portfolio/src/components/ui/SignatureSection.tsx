@@ -20,7 +20,7 @@ export default function SignatureSection({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="mt-24 mx-4 sm:mx-6 lg:mx-8 overflow-hidden rounded-2xl border border-primary/20 shadow-xl shadow-primary/5"
+      className="mt-24 mx-auto w-full md:w-2/3 px-4 sm:px-6 lg:px-0 overflow-hidden rounded-2xl border border-primary/20 shadow-xl shadow-primary/5"
       style={{
         backgroundColor: isDark ? 'hsl(0 0% 4%)' : 'hsl(0 0% 96%)',
         backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.12)' : 'hsl(0 84% 47% / 0.08)'} 1.5px, transparent 1.5px)`,
@@ -48,14 +48,12 @@ export default function SignatureSection({
             <div className="w-40 h-40 rounded-full bg-primary/8 blur-3xl" />
           </div>
 
-          {/* Photo — rounded card */}
-          <div className="relative w-44 h-44 rounded-2xl overflow-hidden border border-primary/30 shadow-lg shadow-primary/20 my-10 md:my-8">
-            <img
-              src={profilePhoto}
-              alt="Mostafa Said"
-              className="w-full h-full object-cover object-top scale-110"
-            />
-          </div>
+          {/* Photo — full panel fill */}
+          <img
+            src={profilePhoto}
+            alt="Mostafa Said"
+            className="absolute inset-0 w-full h-full object-cover object-top"
+          />
 
           {/* M.S badge — bottom right of photo area */}
           <div className="absolute bottom-4 right-4 w-11 h-11 rounded-full bg-background border-2 border-primary/40 flex items-center justify-center shadow-lg shadow-primary/10">
@@ -72,7 +70,7 @@ export default function SignatureSection({
               MOSTAFA SAID
             </h2>
             <p className="text-primary font-semibold mt-2 text-lg tracking-wide">
-              Arch. Design
+              Full Stack Developer
             </p>
           </div>
 
