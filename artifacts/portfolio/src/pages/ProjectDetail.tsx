@@ -1394,94 +1394,97 @@ export default function ProjectDetail() {
       </motion.section>
 
       {/* ── Lightbox ── */}
-      <AnimatePresence>
-        {lightboxOpen && createPortal(
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center"
-            onClick={() => setLightboxOpen(false)}
-          >
-            <div className="absolute inset-0 bg-black/92 backdrop-blur-md" />
-
-            {/* Close button */}
-            <button
+      {createPortal(
+        <AnimatePresence>
+          {lightboxOpen && (
+            <motion.div
+              key="lightbox"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-[100] flex items-center justify-center"
               onClick={() => setLightboxOpen(false)}
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-colors"
             >
-              <X className="w-5 h-5 text-white" />
-            </button>
+              <div className="absolute inset-0 bg-black/92 backdrop-blur-md" />
 
-            {/* Counter */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-black text-white tracking-widest">
-              {lightboxIdx + 1} / {project.gallery.length}
-            </div>
-
-            {/* Left arrow */}
-            <button
-              onClick={e => { e.stopPropagation(); setLightboxIdx(p => (p - 1 + project.gallery.length) % project.gallery.length); }}
-              className="absolute left-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-colors"
-            >
-              <ChevronLeft className="w-6 h-6 text-white" />
-            </button>
-
-            {/* Right arrow */}
-            <button
-              onClick={e => { e.stopPropagation(); setLightboxIdx(p => (p + 1) % project.gallery.length); }}
-              className="absolute right-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-colors"
-            >
-              <ChevronRight className="w-6 h-6 text-white" />
-            </button>
-
-            {/* Image area */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={lightboxIdx}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.18 }}
-                onClick={e => e.stopPropagation()}
-                className="relative z-10 w-[85vw] max-w-5xl aspect-video rounded-2xl overflow-hidden border border-white/10"
-                style={{
-                  backgroundImage: `radial-gradient(circle, hsl(0 84% 47% / 0.22) 1px, transparent 1px)`,
-                  backgroundSize: '24px 24px',
-                  backgroundColor: 'hsl(0 0% 8%)',
-                }}
+              {/* Close button */}
+              <button
+                onClick={() => setLightboxOpen(false)}
+                className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-colors"
               >
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                  <span className="text-[10rem] font-black leading-none text-primary/10 select-none">
-                    {(lightboxIdx + 1).toString().padStart(2, '0')}
-                  </span>
-                  <span className="text-xs font-black tracking-widest uppercase text-white/30">
-                    {project.title} — Image {lightboxIdx + 1}
-                  </span>
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
-              </motion.div>
-            </AnimatePresence>
+                <X className="w-5 h-5 text-white" />
+              </button>
 
-            {/* Dot indicators */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
-              {project.gallery.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={e => { e.stopPropagation(); setLightboxIdx(i); }}
-                  className={cn(
-                    'rounded-full transition-all duration-200',
-                    i === lightboxIdx
-                      ? 'w-6 h-2 bg-primary'
-                      : 'w-2 h-2 bg-white/30 hover:bg-white/60'
-                  )}
-                />
-              ))}
-            </div>
-          </motion.div>,
-          document.body
-        )}
-      </AnimatePresence>
+              {/* Counter */}
+              <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-black text-white tracking-widest">
+                {lightboxIdx + 1} / {project.gallery.length}
+              </div>
+
+              {/* Left arrow */}
+              <button
+                onClick={e => { e.stopPropagation(); setLightboxIdx(p => (p - 1 + project.gallery.length) % project.gallery.length); }}
+                className="absolute left-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-colors"
+              >
+                <ChevronLeft className="w-6 h-6 text-white" />
+              </button>
+
+              {/* Right arrow */}
+              <button
+                onClick={e => { e.stopPropagation(); setLightboxIdx(p => (p + 1) % project.gallery.length); }}
+                className="absolute right-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-colors"
+              >
+                <ChevronRight className="w-6 h-6 text-white" />
+              </button>
+
+              {/* Image area */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={lightboxIdx}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.18 }}
+                  onClick={e => e.stopPropagation()}
+                  className="relative z-10 w-[85vw] max-w-5xl aspect-video rounded-2xl overflow-hidden border border-white/10"
+                  style={{
+                    backgroundImage: `radial-gradient(circle, hsl(0 84% 47% / 0.22) 1px, transparent 1px)`,
+                    backgroundSize: '24px 24px',
+                    backgroundColor: 'hsl(0 0% 8%)',
+                  }}
+                >
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                    <span className="text-[10rem] font-black leading-none text-primary/10 select-none">
+                      {(lightboxIdx + 1).toString().padStart(2, '0')}
+                    </span>
+                    <span className="text-xs font-black tracking-widest uppercase text-white/30">
+                      {project.title} — Image {lightboxIdx + 1}
+                    </span>
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Dot indicators */}
+              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
+                {project.gallery.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={e => { e.stopPropagation(); setLightboxIdx(i); }}
+                    className={cn(
+                      'rounded-full transition-all duration-200',
+                      i === lightboxIdx
+                        ? 'w-6 h-2 bg-primary'
+                        : 'w-2 h-2 bg-white/30 hover:bg-white/60'
+                    )}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* ── Features Modal ── */}
       <AnimatePresence>
