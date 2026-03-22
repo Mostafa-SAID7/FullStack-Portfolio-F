@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
   Github, ChevronRight, ChevronLeft, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight,
-  CheckCircle2, Tag, Megaphone, X, ZoomIn
+  CheckCircle2, Tag, Megaphone, X
 } from 'lucide-react';
 import { PROJECTS, PROJECT_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
@@ -744,12 +744,15 @@ export default function ProjectDetail() {
         <div className="flex gap-3">
         {/* Main image — 2/3 */}
         <div
-          className="relative flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 min-w-0 cursor-pointer group"
+          className={cn(
+            "relative flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 min-w-0",
+            activeImageTab === 0 && "cursor-pointer"
+          )}
           style={{
             backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
             backgroundSize: '20px 20px',
           }}
-          onClick={() => { setLightboxIdx(activeGalleryIdx); setLightboxOpen(true); }}
+          onClick={() => { if (activeImageTab === 0) { setLightboxIdx(activeGalleryIdx); setLightboxOpen(true); } }}
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -911,12 +914,6 @@ export default function ProjectDetail() {
           </AnimatePresence>
 
           <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
-          {/* Zoom-in hover overlay */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none bg-black/20">
-            <div className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-              <ZoomIn className="w-5 h-5 text-white" />
-            </div>
-          </div>
         </div>
 
         {/* Side thumbnails — 1/3 */}
