@@ -798,7 +798,7 @@ export default function ProjectDetail() {
                   <div className="flex-1 min-h-0 p-4 overflow-hidden">
                     <AnimatePresence mode="wait">
                       <motion.div
-                        key={`${activeSketchPage}-${activeSketchSection}`}
+                        key={activeSketchSection}
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -8 }}
