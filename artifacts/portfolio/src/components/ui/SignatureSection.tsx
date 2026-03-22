@@ -29,17 +29,17 @@ export default function SignatureSection({
         }}
       >
         {/* ── Top row: photo + name/title ── */}
-        <div className="flex items-center gap-0 border-b border-primary/20">
+        <div className="flex items-stretch gap-0 border-b border-primary/20">
 
           {/* Photo */}
           <div
-            className="relative shrink-0 border-r border-primary/20"
+            className="relative shrink-0 border-r border-primary/20 overflow-hidden w-28 sm:w-36 md:w-44"
             style={{ backgroundColor: isDark ? 'hsl(0 0% 3%)' : 'hsl(0 0% 92%)' }}
           >
             <img
               src={profilePhoto}
               alt="Mostafa Said"
-              className="block w-28 sm:w-36 md:w-44 h-auto"
+              className="absolute inset-0 w-full h-full object-cover object-top"
             />
             {/* M.S badge */}
             <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-background border-2 border-primary/40 flex items-center justify-center shadow-lg shadow-primary/10">
