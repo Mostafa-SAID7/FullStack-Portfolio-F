@@ -156,7 +156,7 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.96 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute right-0 top-12 w-80 glass-panel rounded-2xl border border-border shadow-2xl overflow-hidden z-50"
+                    className="absolute right-0 top-12 w-80 rounded-2xl border border-border shadow-2xl overflow-hidden z-50 bg-background"
                   >
                     <div className="flex items-center justify-between px-4 py-3 border-b border-border">
                       <span className="text-sm font-black text-foreground">Notifications</span>
