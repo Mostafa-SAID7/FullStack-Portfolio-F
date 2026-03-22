@@ -299,21 +299,23 @@ export default function ProjectDetail() {
         className="mb-8"
       >
         {/* Tab nav */}
-        <div className="flex items-center gap-1 mb-3">
+        <div className="flex items-center gap-2 mb-3">
+          <div className="flex items-center gap-1 p-1 rounded-xl border border-border">
           {IMAGE_TABS.map((tab, i) => (
             <button
               key={tab}
               onClick={() => setActiveImageTab(i)}
               className={cn(
-                "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
+                "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-lg transition-all duration-200",
                 i === activeImageTab
-                  ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/30"
-                  : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+                  ? "bg-primary text-primary-foreground shadow-sm shadow-primary/30"
+                  : "bg-transparent text-muted-foreground hover:text-foreground"
               )}
             >
               {tab}
             </button>
           ))}
+          </div>
           <span className="ml-auto text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50">
             {activeGalleryIdx + 1} / {project.gallery.length}
           </span>
