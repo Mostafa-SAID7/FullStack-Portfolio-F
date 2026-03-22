@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
   Github, ChevronRight, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight,
-  CheckCircle2, Tag, Megaphone
+  CheckCircle2, Tag, Megaphone, X
 } from 'lucide-react';
 import { PROJECTS, PROJECT_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
@@ -557,6 +557,9 @@ export default function ProjectDetail() {
   const [activeImageTab, setActiveImageTab] = useState(0);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
   const [activeOverviewTab, setActiveOverviewTab] = useState(0);
+  const [featuresModalOpen, setFeaturesModalOpen] = useState(false);
+  const [changelogModalOpen, setChangelogModalOpen] = useState(false);
+  const [updatesModalOpen, setUpdatesModalOpen] = useState(false);
 
   const IMAGE_TABS = ['Production', 'Wireframe', 'Base', 'Sketching'];
   const BASE_TABS = ['Logo', 'Palette', 'Typography', 'Spacing'];
@@ -580,6 +583,9 @@ export default function ProjectDetail() {
 
   const comments = PROJECT_COMMENTS[project.id] ?? [];
   const related = PROJECTS.filter(p => p.id !== project.id && p.categories.some(c => project.categories.includes(c))).slice(0, 2);
+  const { features, changelog, updates } = getOverviewData(project.slug);
+  const FEATURES_LIMIT = 7;
+  const TIMELINE_LIMIT = 2;
 
   const handleLike = () => {
     const next = !liked;
@@ -960,6 +966,7 @@ export default function ProjectDetail() {
                 </motion.div>
               )}
 
+              {/* ── Key Features (max 7, then Show all modal) ── */}
               {activeOverviewTab === 1 && (
                 <motion.div
                   key="features"
@@ -967,23 +974,34 @@ export default function ProjectDetail() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.18 }}
-                  className="space-y-3"
                 >
-                  {getOverviewData(project.slug).features.map((feature, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.06 }}
-                      className="flex items-start gap-3"
+                  <div className="space-y-3">
+                    {features.slice(0, FEATURES_LIMIT).map((feature, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: i * 0.06 }}
+                        className="flex items-start gap-3"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                        <span className="text-sm text-foreground leading-relaxed">{feature}</span>
+                      </motion.div>
+                    ))}
+                  </div>
+                  {features.length > FEATURES_LIMIT && (
+                    <button
+                      onClick={() => setFeaturesModalOpen(true)}
+                      className="mt-4 flex items-center gap-2 text-xs font-black tracking-widest uppercase text-primary hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-4 py-2 rounded-xl bg-primary/5 hover:bg-primary/10"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                      <span className="text-sm text-foreground leading-relaxed">{feature}</span>
-                    </motion.div>
-                  ))}
+                      Show all
+                      <span className="bg-primary/20 text-primary px-1.5 py-0.5 rounded-md text-[10px]">{features.length}</span>
+                    </button>
+                  )}
                 </motion.div>
               )}
 
+              {/* ── Changelog (show last 2, See all modal) ── */}
               {activeOverviewTab === 2 && (
                 <motion.div
                   key="changelog"
@@ -991,43 +1009,54 @@ export default function ProjectDetail() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.18 }}
-                  className="space-y-5"
                 >
-                  {getOverviewData(project.slug).changelog.map((entry, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.07 }}
-                      className="flex gap-4"
+                  <div className="space-y-5">
+                    {changelog.slice(0, TIMELINE_LIMIT).map((entry, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: i * 0.07 }}
+                        className="flex gap-4"
+                      >
+                        <div className="flex flex-col items-center gap-1 shrink-0">
+                          <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center">
+                            <Tag className="w-3.5 h-3.5 text-primary" />
+                          </div>
+                          {i < Math.min(changelog.length, TIMELINE_LIMIT) - 1 && (
+                            <div className="w-px flex-1 bg-border min-h-[16px]" />
+                          )}
+                        </div>
+                        <div className="pb-2 flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="text-xs font-black text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-lg">{entry.version}</span>
+                            <span className="text-xs text-muted-foreground font-semibold">{entry.date}</span>
+                          </div>
+                          <ul className="space-y-1">
+                            {entry.changes.map((change, j) => (
+                              <li key={j} className="text-sm text-muted-foreground flex items-start gap-2">
+                                <span className="text-primary/60 mt-1.5 shrink-0">·</span>
+                                {change}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                  {changelog.length > TIMELINE_LIMIT && (
+                    <button
+                      onClick={() => setChangelogModalOpen(true)}
+                      className="mt-5 w-full flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/40 px-4 py-2.5 rounded-xl hover:bg-primary/5"
                     >
-                      <div className="flex flex-col items-center gap-1 shrink-0">
-                        <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center">
-                          <Tag className="w-3.5 h-3.5 text-primary" />
-                        </div>
-                        {i < getOverviewData(project.slug).changelog.length - 1 && (
-                          <div className="w-px flex-1 bg-border min-h-[16px]" />
-                        )}
-                      </div>
-                      <div className="pb-2 flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="text-xs font-black text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-lg">{entry.version}</span>
-                          <span className="text-xs text-muted-foreground font-semibold">{entry.date}</span>
-                        </div>
-                        <ul className="space-y-1">
-                          {entry.changes.map((change, j) => (
-                            <li key={j} className="text-sm text-muted-foreground flex items-start gap-2">
-                              <span className="text-primary/60 mt-1.5 shrink-0">·</span>
-                              {change}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </motion.div>
-                  ))}
+                      See all releases
+                      <span className="bg-muted text-muted-foreground px-1.5 py-0.5 rounded-md text-[10px]">{changelog.length}</span>
+                    </button>
+                  )}
                 </motion.div>
               )}
 
+              {/* ── Updates (show last 2, See all modal) ── */}
               {activeOverviewTab === 3 && (
                 <motion.div
                   key="updates"
@@ -1035,31 +1064,39 @@ export default function ProjectDetail() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.18 }}
-                  className="space-y-4"
                 >
-                  {getOverviewData(project.slug).updates.map((update, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: i * 0.08 }}
-                      className="p-4 rounded-xl border border-border"
-                      style={{ backgroundColor: isDark ? 'hsl(0 0% 9%)' : 'hsl(0 0% 92%)' }}
-                    >
-                      <div className="flex items-start gap-3">
-                        <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5">
-                          <Megaphone className="w-3.5 h-3.5 text-primary" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="text-sm font-black text-foreground">{update.title}</span>
+                  <div className="space-y-4">
+                    {updates.slice(0, TIMELINE_LIMIT).map((update, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: i * 0.08 }}
+                        className="p-4 rounded-xl border border-border"
+                        style={{ backgroundColor: isDark ? 'hsl(0 0% 9%)' : 'hsl(0 0% 92%)' }}
+                      >
+                        <div className="flex items-start gap-3">
+                          <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5">
+                            <Megaphone className="w-3.5 h-3.5 text-primary" />
                           </div>
-                          <span className="text-[11px] font-bold tracking-widest text-muted-foreground uppercase block mb-2">{update.date}</span>
-                          <p className="text-sm text-muted-foreground leading-relaxed">{update.body}</p>
+                          <div className="flex-1 min-w-0">
+                            <span className="text-sm font-black text-foreground block mb-1">{update.title}</span>
+                            <span className="text-[11px] font-bold tracking-widest text-muted-foreground uppercase block mb-2">{update.date}</span>
+                            <p className="text-sm text-muted-foreground leading-relaxed">{update.body}</p>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  ))}
+                      </motion.div>
+                    ))}
+                  </div>
+                  {updates.length > TIMELINE_LIMIT && (
+                    <button
+                      onClick={() => setUpdatesModalOpen(true)}
+                      className="mt-4 w-full flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/40 px-4 py-2.5 rounded-xl hover:bg-primary/5"
+                    >
+                      See all updates
+                      <span className="bg-muted text-muted-foreground px-1.5 py-0.5 rounded-md text-[10px]">{updates.length}</span>
+                    </button>
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1250,6 +1287,189 @@ export default function ProjectDetail() {
           </div>
         )}
       </motion.section>
+
+      {/* ── Features Modal ── */}
+      <AnimatePresence>
+        {featuresModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            onClick={() => setFeaturesModalOpen(false)}
+          >
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              transition={{ duration: 0.2 }}
+              onClick={e => e.stopPropagation()}
+              className="relative w-full max-w-lg max-h-[80vh] flex flex-col rounded-2xl border border-border shadow-2xl overflow-hidden"
+              style={{ backgroundColor: isDark ? 'hsl(0 0% 7%)' : 'hsl(0 0% 97%)' }}
+            >
+              <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-black uppercase tracking-widest text-foreground">Key Features</span>
+                  <span className="bg-primary/15 text-primary text-[10px] font-black px-2 py-0.5 rounded-lg border border-primary/25">{features.length}</span>
+                </div>
+                <button
+                  onClick={() => setFeaturesModalOpen(false)}
+                  className="w-7 h-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="overflow-y-auto p-6 space-y-3">
+                {features.map((feature, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.04 }}
+                    className="flex items-start gap-3"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                    <span className="text-sm text-foreground leading-relaxed">{feature}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── Changelog Modal ── */}
+      <AnimatePresence>
+        {changelogModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            onClick={() => setChangelogModalOpen(false)}
+          >
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              transition={{ duration: 0.2 }}
+              onClick={e => e.stopPropagation()}
+              className="relative w-full max-w-lg max-h-[80vh] flex flex-col rounded-2xl border border-border shadow-2xl overflow-hidden"
+              style={{ backgroundColor: isDark ? 'hsl(0 0% 7%)' : 'hsl(0 0% 97%)' }}
+            >
+              <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-black uppercase tracking-widest text-foreground">Changelog</span>
+                  <span className="bg-primary/15 text-primary text-[10px] font-black px-2 py-0.5 rounded-lg border border-primary/25">{changelog.length} releases</span>
+                </div>
+                <button
+                  onClick={() => setChangelogModalOpen(false)}
+                  className="w-7 h-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="overflow-y-auto p-6 space-y-5">
+                {changelog.map((entry, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                    className="flex gap-4"
+                  >
+                    <div className="flex flex-col items-center gap-1 shrink-0">
+                      <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center">
+                        <Tag className="w-3.5 h-3.5 text-primary" />
+                      </div>
+                      {i < changelog.length - 1 && <div className="w-px flex-1 bg-border min-h-[16px]" />}
+                    </div>
+                    <div className="pb-2 flex-1">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-xs font-black text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-lg">{entry.version}</span>
+                        <span className="text-xs text-muted-foreground font-semibold">{entry.date}</span>
+                      </div>
+                      <ul className="space-y-1">
+                        {entry.changes.map((change, j) => (
+                          <li key={j} className="text-sm text-muted-foreground flex items-start gap-2">
+                            <span className="text-primary/60 mt-1.5 shrink-0">·</span>
+                            {change}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ── Updates Modal ── */}
+      <AnimatePresence>
+        {updatesModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+            onClick={() => setUpdatesModalOpen(false)}
+          >
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 16 }}
+              transition={{ duration: 0.2 }}
+              onClick={e => e.stopPropagation()}
+              className="relative w-full max-w-lg max-h-[80vh] flex flex-col rounded-2xl border border-border shadow-2xl overflow-hidden"
+              style={{ backgroundColor: isDark ? 'hsl(0 0% 7%)' : 'hsl(0 0% 97%)' }}
+            >
+              <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-black uppercase tracking-widest text-foreground">Updates</span>
+                  <span className="bg-primary/15 text-primary text-[10px] font-black px-2 py-0.5 rounded-lg border border-primary/25">{updates.length}</span>
+                </div>
+                <button
+                  onClick={() => setUpdatesModalOpen(false)}
+                  className="w-7 h-7 flex items-center justify-center rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="overflow-y-auto p-6 space-y-4">
+                {updates.map((update, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.07 }}
+                    className="p-4 rounded-xl border border-border"
+                    style={{ backgroundColor: isDark ? 'hsl(0 0% 10%)' : 'hsl(0 0% 92%)' }}
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5">
+                        <Megaphone className="w-3.5 h-3.5 text-primary" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <span className="text-sm font-black text-foreground block mb-1">{update.title}</span>
+                        <span className="text-[11px] font-bold tracking-widest text-muted-foreground uppercase block mb-2">{update.date}</span>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{update.body}</p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </div>
   );
