@@ -245,51 +245,26 @@ export default function ProjectDetail() {
         </Link>
       </motion.div>
 
-      {/* Header row */}
+      {/* Title + Status row */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6"
+        className="flex flex-wrap items-center justify-between gap-3 mb-3"
       >
-        <div className="flex flex-wrap items-center gap-2">
-          {project.categories.map((cat, i) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(i)}
-              className={cn(
-                "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
-                i === activeCategory
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
-              )}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-2">
-          <span className={cn(
-            "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold tracking-wider rounded-xl border",
-            project.status === "Completed"
-              ? "border-blue-500/40 text-blue-400 bg-blue-500/10"
-              : "border-yellow-500/40 text-yellow-400 bg-yellow-500/10"
-          )}>
-            <span className={cn("w-1.5 h-1.5 rounded-full", project.status === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
-            {project.status}
-          </span>
-        </div>
+        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight">
+          {project.title}
+        </h1>
+        <span className={cn(
+          "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold tracking-wider rounded-xl border shrink-0",
+          project.status === "Completed"
+            ? "border-blue-500/40 text-blue-400 bg-blue-500/10"
+            : "border-yellow-500/40 text-yellow-400 bg-yellow-500/10"
+        )}>
+          <span className={cn("w-1.5 h-1.5 rounded-full", project.status === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
+          {project.status}
+        </span>
       </motion.div>
-
-      {/* Title */}
-      <motion.h1
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.08 }}
-        className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6"
-      >
-        {project.title}
-      </motion.h1>
 
       {/* Image tabs + main image + thumbnails */}
       <motion.div
@@ -298,8 +273,25 @@ export default function ProjectDetail() {
         transition={{ delay: 0.12 }}
         className="mb-8"
       >
-        {/* Tab nav */}
-        <div className="flex items-center gap-2 mb-3">
+        {/* Categories + Tab nav row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {project.categories.map((cat, i) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(i)}
+                className={cn(
+                  "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
+                  i === activeCategory
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+                )}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 p-1 rounded-xl border border-border">
           {IMAGE_TABS.map((tab, i) => (
             <button
@@ -316,9 +308,10 @@ export default function ProjectDetail() {
             </button>
           ))}
           </div>
-          <span className="ml-auto text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50">
+          <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50">
             {activeGalleryIdx + 1} / {project.gallery.length}
           </span>
+          </div>
         </div>
 
         {/* Main image */}
