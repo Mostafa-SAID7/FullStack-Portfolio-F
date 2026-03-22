@@ -607,40 +607,40 @@ export default function ProjectDetail() {
         transition={{ delay: 0.12 }}
         className="mb-8"
       >
-        {/* Categories row */}
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          {project.categories.map((cat, i) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(i)}
-              className={cn(
-                "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
-                i === activeCategory
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
-              )}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Categories + Tab nav row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            {project.categories.map((cat, i) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(i)}
+                className={cn(
+                  "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
+                  i === activeCategory
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+                )}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <TabNav tabs={IMAGE_TABS} active={activeImageTab} onChange={setActiveImageTab} />
+            <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50">
+              {activeGalleryIdx + 1} / {project.gallery.length}
+            </span>
+          </div>
         </div>
 
         {/* Main image */}
         <div
-          className="relative w-full aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 flex flex-col"
+          className="relative w-full aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5"
           style={{
             backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
             backgroundSize: '20px 20px',
           }}
         >
-          {/* Shared inner top bar: main TabNav + counter */}
-          <div className="flex items-center justify-between px-4 pt-3 pb-1 shrink-0 z-10 relative">
-            <TabNav tabs={IMAGE_TABS} active={activeImageTab} onChange={setActiveImageTab} variant="ghost" />
-            <span className="text-[10px] font-black tracking-widest text-white/40 uppercase">
-              {activeGalleryIdx + 1} / {project.gallery.length}
-            </span>
-          </div>
-
           <AnimatePresence mode="wait">
             <motion.div
               key={`${activeImageTab}-${activeGalleryIdx}`}
@@ -648,12 +648,12 @@ export default function ProjectDetail() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="flex-1 min-h-0 flex flex-col"
+              className="w-full h-full flex flex-col"
             >
               {activeImageTab === 1 ? (
                 <div className="flex flex-col w-full h-full">
                   {/* Tools row */}
-                  <div className="flex items-center gap-2 px-4 pt-2 pb-2 shrink-0 border-b border-white/10">
+                  <div className="flex items-center gap-2 px-4 pt-3 pb-2 shrink-0 border-b border-white/10">
                     <span className="text-[10px] font-black tracking-widest text-white/40 uppercase mr-1">Tools</span>
                     {wireframe.tools.map(tool => (
                       <span key={tool} className={cn('px-2.5 py-0.5 text-[10px] font-black rounded-lg border tracking-wider', TOOL_COLORS[tool] ?? 'bg-white/10 text-white/60 border-white/20')}>
