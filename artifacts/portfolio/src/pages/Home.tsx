@@ -239,17 +239,9 @@ export default function Home() {
                       style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.5)' }}
                     />
 
-                    {/* Icon */}
-                    <motion.div
-                      whileHover={{ rotate: [0, -8, 8, 0], transition: { duration: 0.4 } }}
-                      className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary shrink-0"
-                    >
-                      <Code2 className="w-5 h-5" />
-                    </motion.div>
-
                     {/* Text */}
                     <div>
-                      <h3 className="font-bold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors duration-200">{service.title}</h3>
+                      <h3 className="font-bold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors duration-200">--- {service.title}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
                     </div>
                   </motion.div>
