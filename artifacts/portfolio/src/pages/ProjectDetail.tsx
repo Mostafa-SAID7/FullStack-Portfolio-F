@@ -1137,22 +1137,19 @@ export default function ProjectDetail() {
             }}>
             <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Tech Stack</h3>
             {project.techStack ? (
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
                 {([
                   { label: 'Frontend', items: project.techStack.frontend },
                   { label: 'Backend', items: project.techStack.backend },
                   { label: 'DevOps', items: project.techStack.devops },
                 ] as { label: string; items: string[] }[])
                   .filter(cat => cat.items.length > 0)
-                  .map((cat, idx, arr) => (
-                    <div key={cat.label}>
-                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1.5">{cat.label}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {cat.items.map(t => (
-                          <span key={t} className="px-2.5 py-1 text-xs font-bold bg-primary/10 text-primary rounded-xl border border-primary/20">{t}</span>
-                        ))}
-                      </div>
-                      {idx < arr.length - 1 && <div className="mt-3 border-t border-border/50" />}
+                  .map((cat) => (
+                    <div key={cat.label} className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{cat.label}:</span>
+                      {cat.items.map(t => (
+                        <span key={t} className="px-2.5 py-1 text-xs font-bold bg-primary/10 text-primary rounded-xl border border-primary/20">{t}</span>
+                      ))}
                     </div>
                   ))
                 }
