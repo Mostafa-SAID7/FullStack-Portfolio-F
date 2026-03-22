@@ -744,11 +744,12 @@ export default function ProjectDetail() {
         <div className="flex gap-3">
         {/* Main image — 2/3 */}
         <div
-          className="relative flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 min-w-0"
+          className="relative flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 min-w-0 cursor-pointer group"
           style={{
             backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
             backgroundSize: '20px 20px',
           }}
+          onClick={() => { setLightboxIdx(activeGalleryIdx); setLightboxOpen(true); }}
         >
           <AnimatePresence mode="wait">
             <motion.div
@@ -910,6 +911,12 @@ export default function ProjectDetail() {
           </AnimatePresence>
 
           <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
+          {/* Zoom-in hover overlay */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none bg-black/20">
+            <div className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+              <ZoomIn className="w-5 h-5 text-white" />
+            </div>
+          </div>
         </div>
 
         {/* Side thumbnails — 1/3 */}
@@ -1388,6 +1395,96 @@ export default function ProjectDetail() {
           </div>
         )}
       </motion.section>
+
+      {/* ── Lightbox ── */}
+      <AnimatePresence>
+        {lightboxOpen && createPortal(
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center"
+            onClick={() => setLightboxOpen(false)}
+          >
+            <div className="absolute inset-0 bg-black/92 backdrop-blur-md" />
+
+            {/* Close button */}
+            <button
+              onClick={() => setLightboxOpen(false)}
+              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition-colors"
+            >
+              <X className="w-5 h-5 text-white" />
+            </button>
+
+            {/* Counter */}
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-black text-white tracking-widest">
+              {lightboxIdx + 1} / {project.gallery.length}
+            </div>
+
+            {/* Left arrow */}
+            <button
+              onClick={e => { e.stopPropagation(); setLightboxIdx(p => (p - 1 + project.gallery.length) % project.gallery.length); }}
+              className="absolute left-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft className="w-6 h-6 text-white" />
+            </button>
+
+            {/* Right arrow */}
+            <button
+              onClick={e => { e.stopPropagation(); setLightboxIdx(p => (p + 1) % project.gallery.length); }}
+              className="absolute right-4 z-10 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/20 flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="w-6 h-6 text-white" />
+            </button>
+
+            {/* Image area */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={lightboxIdx}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.18 }}
+                onClick={e => e.stopPropagation()}
+                className="relative z-10 w-[85vw] max-w-5xl aspect-video rounded-2xl overflow-hidden border border-white/10"
+                style={{
+                  backgroundImage: `radial-gradient(circle, hsl(0 84% 47% / 0.22) 1px, transparent 1px)`,
+                  backgroundSize: '24px 24px',
+                  backgroundColor: 'hsl(0 0% 8%)',
+                }}
+              >
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                  <span className="text-[10rem] font-black leading-none text-primary/10 select-none">
+                    {(lightboxIdx + 1).toString().padStart(2, '0')}
+                  </span>
+                  <span className="text-xs font-black tracking-widest uppercase text-white/30">
+                    {project.title} — Image {lightboxIdx + 1}
+                  </span>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Dot indicators */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
+              {project.gallery.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={e => { e.stopPropagation(); setLightboxIdx(i); }}
+                  className={cn(
+                    'rounded-full transition-all duration-200',
+                    i === lightboxIdx
+                      ? 'w-6 h-2 bg-primary'
+                      : 'w-2 h-2 bg-white/30 hover:bg-white/60'
+                  )}
+                />
+              ))}
+            </div>
+          </motion.div>,
+          document.body
+        )}
+      </AnimatePresence>
 
       {/* ── Features Modal ── */}
       <AnimatePresence>
