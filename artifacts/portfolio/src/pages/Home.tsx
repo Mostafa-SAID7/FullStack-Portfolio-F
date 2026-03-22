@@ -400,8 +400,15 @@ export default function Home() {
                       </motion.span>
                     </div>
 
-                    {/* Code icon centered */}
-                    <div className="absolute inset-0 flex items-center justify-center">
+                    {/* Project image */}
+                    <img
+                      src={`/${project.image}`}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                    />
+                    {/* Code icon centered (fallback when no image) */}
+                    <div className="absolute inset-0 flex items-center justify-center -z-0">
                       <motion.div
                         animate={{ opacity: [0.15, 0.3, 0.15] }}
                         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}

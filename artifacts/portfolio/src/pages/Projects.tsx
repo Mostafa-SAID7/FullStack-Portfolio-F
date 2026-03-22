@@ -194,6 +194,12 @@ export default function Projects() {
                 </div>
                 <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
                   <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent z-10" />
+                  <img
+                    src={`/${project.image}`}
+                    alt={project.title}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                  />
                   <div className="w-full h-full flex items-center justify-center">
                     <span className="text-5xl font-black text-primary/20">{project.id.toString().padStart(2, '0')}</span>
                   </div>
