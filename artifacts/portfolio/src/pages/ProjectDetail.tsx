@@ -524,10 +524,8 @@ export default function ProjectDetail() {
   const [activeBaseTab, setActiveBaseTab] = useState(0);
   const [activeWireframePage, setActiveWireframePage] = useState(0);
   const wireframe = WIREFRAME_DATA[project?.slug ?? ''] ?? { tools: ['Figma'], pages: ['Home', 'Settings'] };
-  const [activeSketchPage, setActiveSketchPage] = useState(0);
   const [activeSketchSection, setActiveSketchSection] = useState(0);
-  const sketchPages = wireframe.pages;
-  const sketchSections = getSections(sketchPages[activeSketchPage] ?? 'Dashboard');
+  const sketchSections = getSections(wireframe.pages[0] ?? 'Dashboard');
 
   if (!project) {
     return (
@@ -790,17 +788,6 @@ export default function ProjectDetail() {
                 </div>
               ) : activeImageTab === 3 ? (
                 <div className="flex flex-col w-full h-full">
-                  {/* Page tabs */}
-                  <div className="px-4 pt-3 shrink-0">
-                    <TabNav
-                      tabs={sketchPages}
-                      active={activeSketchPage}
-                      onChange={(i) => { setActiveSketchPage(i); setActiveSketchSection(0); }}
-                      variant="ghost"
-                    />
-                  </div>
-                  <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
-
                   {/* Section tabs */}
                   <div className="px-4 pt-2 shrink-0">
                     <TabNav tabs={sketchSections} active={activeSketchSection} onChange={setActiveSketchSection} variant="outline" size="sm" wrap />
