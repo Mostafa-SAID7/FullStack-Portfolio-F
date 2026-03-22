@@ -64,16 +64,60 @@ export default function Contact() {
           transition={{ delay: 0.3 }}
           className="space-y-4"
         >
-          <div className="border border-border rounded-xl overflow-hidden bg-secondary/50 h-[300px] flex flex-col items-center justify-center gap-4 relative">
-            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, hsl(var(--primary)) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
-            <div className="relative z-10 flex flex-col items-center gap-3 text-center px-6">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center">
-                <MapPin className="w-7 h-7 text-primary" />
-              </div>
+          {/* Styled Map Card */}
+          <div className="border border-border rounded-xl overflow-hidden h-[300px] relative"
+            style={{ backgroundColor: isDark ? 'hsl(0 0% 4%)' : 'hsl(0 0% 88%)' }}>
+
+            {/* SVG street grid */}
+            <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" style={{ opacity: isDark ? 0.18 : 0.22 }}>
+              {/* Major roads */}
+              <line x1="0" y1="150" x2="640" y2="150" stroke="hsl(var(--primary))" strokeWidth="2.5" />
+              <line x1="320" y1="0" x2="320" y2="300" stroke="hsl(var(--primary))" strokeWidth="2.5" />
+              <line x1="0" y1="75" x2="640" y2="75" stroke="hsl(var(--primary))" strokeWidth="1" />
+              <line x1="0" y1="225" x2="640" y2="225" stroke="hsl(var(--primary))" strokeWidth="1" />
+              <line x1="160" y1="0" x2="160" y2="300" stroke="hsl(var(--primary))" strokeWidth="1" />
+              <line x1="480" y1="0" x2="480" y2="300" stroke="hsl(var(--primary))" strokeWidth="1" />
+              {/* Minor roads */}
+              <line x1="0" y1="37" x2="640" y2="37" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="0" y1="112" x2="640" y2="112" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="0" y1="187" x2="640" y2="187" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="0" y1="262" x2="640" y2="262" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="80" y1="0" x2="80" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="240" y1="0" x2="240" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="400" y1="0" x2="400" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="560" y1="0" x2="560" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              {/* Diagonal roads */}
+              <line x1="0" y1="0" x2="640" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.8" />
+              <line x1="640" y1="0" x2="0" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.8" />
+              <line x1="80" y1="0" x2="480" y2="300" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+              <line x1="160" y1="0" x2="640" y2="212" stroke="hsl(var(--primary))" strokeWidth="0.5" />
+            </svg>
+
+            {/* Radial vignette / glow */}
+            <div className="absolute inset-0" style={{
+              background: isDark
+                ? 'radial-gradient(ellipse 55% 55% at 50% 50%, transparent 30%, hsl(0 0% 4% / 0.85) 100%)'
+                : 'radial-gradient(ellipse 55% 55% at 50% 50%, transparent 30%, hsl(0 0% 88% / 0.85) 100%)',
+            }} />
+
+            {/* Pulsing location dot */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
+              <span className="relative flex h-5 w-5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-60" />
+                <span className="relative inline-flex rounded-full h-5 w-5 bg-primary shadow-lg shadow-primary/60 border-2 border-white/20" />
+              </span>
+            </div>
+
+            {/* Bottom info overlay */}
+            <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3 flex items-center justify-between"
+              style={{ backgroundColor: isDark ? 'hsl(0 0% 6% / 0.95)' : 'hsl(0 0% 92% / 0.95)', borderTop: '1px solid hsl(var(--border))' }}>
               <div>
-                <p className="text-foreground font-black text-lg">Gharbia Governorate</p>
-                <p className="text-muted-foreground text-sm font-medium">Egypt 🇪🇬</p>
+                <p className="text-foreground font-black text-sm leading-tight">Gharbia Governorate</p>
+                <p className="text-muted-foreground text-xs mt-0.5">Egypt 🇪🇬</p>
               </div>
+              <span className="text-[10px] font-black tracking-widest uppercase text-primary border border-primary/40 px-2.5 py-1 rounded-lg bg-primary/10">
+                Located Here
+              </span>
             </div>
           </div>
 
