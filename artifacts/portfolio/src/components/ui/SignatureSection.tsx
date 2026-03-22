@@ -69,9 +69,17 @@ export default function SignatureSection({
             <h2 className="text-3xl md:text-4xl font-black tracking-tight text-foreground leading-none">
               MOSTAFA SAID
             </h2>
-            <p className="text-primary font-semibold mt-2 text-lg tracking-wide">
-              Full Stack Developer
-            </p>
+            <div className="flex items-center justify-between mt-2">
+              <p className="text-primary font-semibold text-lg tracking-wide">
+                Full Stack Developer
+              </p>
+              <div className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                <span className="text-[11px] font-black tracking-[0.3em] text-muted-foreground uppercase">
+                  Verified Origin
+                </span>
+              </div>
+            </div>
           </div>
 
           {/* Role label — dotted/spaced style */}
@@ -83,14 +91,6 @@ export default function SignatureSection({
           <blockquote className="text-sm italic leading-relaxed text-muted-foreground max-w-xl border-l-2 border-primary/30 pl-4">
             &ldquo;{quote}&rdquo;
           </blockquote>
-
-          {/* Verified badge */}
-          <div className="flex items-center gap-2 mt-1">
-            <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-            <span className="text-[11px] font-black tracking-[0.3em] text-muted-foreground uppercase">
-              Verified Origin
-            </span>
-          </div>
         </div>
       </div>
     </motion.div>
