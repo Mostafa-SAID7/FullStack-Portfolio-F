@@ -15,7 +15,7 @@ export default function SignatureSection({
   const { isDark } = useTheme();
 
   return (
-    <div className="mt-24 px-4 sm:px-6 lg:px-8 flex justify-center">
+    <div className="px-4 sm:px-6 lg:px-8 flex justify-center">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
