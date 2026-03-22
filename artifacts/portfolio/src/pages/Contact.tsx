@@ -64,103 +64,105 @@ export default function Contact() {
           transition={{ delay: 0.3 }}
           className="space-y-4"
         >
-          {/* Styled Map Card */}
+          {/* Styled Map Card — Egypt border shape */}
           <div className="border border-border rounded-xl overflow-hidden h-[300px] relative"
-            style={{ backgroundColor: isDark ? 'hsl(210 12% 20%)' : 'hsl(210 14% 74%)' }}>
+            style={{ backgroundColor: isDark ? 'hsl(210 30% 8%)' : 'hsl(210 30% 62%)' }}>
 
-            {/* City road network SVG */}
-            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
-              {(() => {
-                const fine  = isDark ? 'hsl(210 8% 28%)'  : 'hsl(210 6% 55%)';
-                const mid   = isDark ? 'hsl(210 8% 24%)'  : 'hsl(210 6% 50%)';
-                const major = isDark ? 'hsl(210 9% 21%)'  : 'hsl(210 6% 45%)';
-                const cx = 310; const cy = 145;
-                const toRad = (d: number) => (d * Math.PI) / 180;
-                const pt = (deg: number, r: number) => ({
-                  x: cx + Math.cos(toRad(deg)) * r,
-                  y: cy + Math.sin(toRad(deg)) * r,
-                });
-                const spokes24 = Array.from({ length: 24 }, (_, i) => i * 15);
-                const majorSpokes = [0, 45, 90, 135, 180, 225, 270, 315];
-                return (
-                  <>
-                    {/* Ring roads — 8 rings */}
-                    {[22, 42, 65, 90, 118, 150, 188, 235].map((r, i) => (
-                      <circle key={r} cx={cx} cy={cy} r={r} fill="none"
-                        stroke={i < 2 ? fine : i < 4 ? mid : major}
-                        strokeWidth={i === 0 ? 2 : i === 1 ? 1.5 : i < 4 ? 1 : 0.7} />
-                    ))}
+            {/* SVG: Egypt outline + roads + dot
+                Coordinate system: x(lon)=320+(lon-31)*22, y(lat)=145-(lat-27.5)*22
+                Egypt border traced from real geographic coordinates.
+                Gharbia (31°E, 30.75°N) → SVG (320, 74)
+                Cairo hub  (31.2°E, 30.1°N) → SVG (324, 90) */}
+            <svg className="absolute inset-0 w-full h-full" viewBox="0 0 640 300"
+              xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <clipPath id="eg-clip">
+                  <path d="M 188,266 L 188,57 C 248,56 282,76 349,61 L 390,64 L 406,101 L 398,135 L 356,140 Q 378,130 353,90 L 349,99 L 366,125 L 382,152 L 393,176 L 419,198 L 419,224 L 441,259 L 450,266 Z" />
+                </clipPath>
+                <radialGradient id="eg-vig" cx="50%" cy="32%" r="62%">
+                  <stop offset="20%" stopColor="transparent" stopOpacity="0" />
+                  <stop offset="100%" stopColor={isDark ? 'hsl(210 30% 6%)' : 'hsl(210 30% 56%)'} stopOpacity="0.78" />
+                </radialGradient>
+              </defs>
 
-                    {/* 24 radial spokes */}
-                    {spokes24.map(deg => {
-                      const p = pt(deg, 290);
-                      const isMajor = majorSpokes.includes(deg);
-                      return <line key={deg} x1={cx} y1={cy} x2={p.x} y2={p.y}
-                        stroke={isMajor ? mid : fine}
-                        strokeWidth={isMajor ? 1.4 : 0.6} />;
-                    })}
+              {/* Land fill */}
+              <path d="M 188,266 L 188,57 C 248,56 282,76 349,61 L 390,64 L 406,101 L 398,135 L 356,140 Q 378,130 353,90 L 349,99 L 366,125 L 382,152 L 393,176 L 419,198 L 419,224 L 441,259 L 450,266 Z"
+                fill={isDark ? 'hsl(210 12% 20%)' : 'hsl(210 14% 80%)'} />
 
-                    {/* Inter-ring arc connectors between each pair of rings */}
-                    {[7.5, 22.5, 37.5, 52.5, 67.5, 82.5, 97.5, 112.5, 127.5, 142.5, 157.5, 172.5,
-                      187.5, 202.5, 217.5, 232.5, 247.5, 262.5, 277.5, 292.5, 307.5, 322.5, 337.5, 352.5].map(deg => {
-                      const a = pt(deg, 42); const b = pt(deg, 90);
-                      const c = pt(deg, 90); const d = pt(deg, 150);
-                      return (
-                        <g key={deg}>
-                          <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={fine} strokeWidth="0.5" />
-                          <line x1={c.x} y1={c.y} x2={d.x} y2={d.y} stroke={fine} strokeWidth="0.4" />
-                        </g>
-                      );
-                    })}
+              {/* Road network — clipped to Egypt */}
+              <g clipPath="url(#eg-clip)" opacity={isDark ? 0.28 : 0.32}>
+                {(() => {
+                  const road = isDark ? 'hsl(210 8% 38%)' : 'hsl(210 8% 58%)';
+                  const major = isDark ? 'hsl(210 8% 33%)' : 'hsl(210 8% 52%)';
+                  const cx = 324; const cy = 90;
+                  const toRad = (d: number) => (d * Math.PI) / 180;
+                  const pt = (deg: number, r: number) => [cx + Math.cos(toRad(deg)) * r, cy + Math.sin(toRad(deg)) * r] as [number, number];
+                  return (
+                    <>
+                      {/* Cairo ring roads */}
+                      {[18, 34, 54, 80, 115, 162].map((r, i) => (
+                        <circle key={r} cx={cx} cy={cy} r={r} fill="none"
+                          stroke={i < 2 ? road : major}
+                          strokeWidth={i === 0 ? 2 : i === 1 ? 1.4 : i < 3 ? 1 : 0.6} />
+                      ))}
+                      {/* Spokes — 20 directions */}
+                      {Array.from({ length: 20 }, (_, i) => i * 18).map(deg => {
+                        const [x2, y2] = pt(deg, 200);
+                        const isMaj = [0, 90, 180, 270].includes(deg);
+                        return <line key={deg} x1={cx} y1={cy} x2={x2} y2={y2}
+                          stroke={isMaj ? major : road} strokeWidth={isMaj ? 1.2 : 0.5} />;
+                      })}
+                      {/* Nile Valley — north-south main artery */}
+                      <path d="M 316,57 C 320,75 322,90 318,120 S 312,160 315,200 S 320,230 318,266"
+                        fill="none" stroke={major} strokeWidth="1.8" />
+                      {/* Mediterranean coast road */}
+                      <path d="M 188,62 C 240,60 290,63 349,62 L 390,65"
+                        fill="none" stroke={road} strokeWidth="1" />
+                      {/* Desert east-west highways */}
+                      <path d="M 188,120 C 240,118 300,115 350,110 S 390,105 420,120"
+                        fill="none" stroke={road} strokeWidth="0.8" />
+                      <path d="M 188,160 C 260,158 320,155 370,162 S 410,172 440,185"
+                        fill="none" stroke={road} strokeWidth="0.6" />
+                      <path d="M 188,200 C 260,198 320,200 370,208 S 415,220 440,240"
+                        fill="none" stroke={road} strokeWidth="0.5" />
+                      {/* Sinai roads */}
+                      <path d="M 355,68 C 365,85 375,100 385,115 S 390,128 378,138"
+                        fill="none" stroke={road} strokeWidth="0.8" />
+                      <path d="M 370,65 C 382,80 392,96 400,112"
+                        fill="none" stroke={road} strokeWidth="0.6" />
+                    </>
+                  );
+                })()}
+              </g>
 
-                    {/* Curved organic roads across the map */}
-                    <path d={`M 0,${cy-30} C 120,${cy+50} 200,${cy-60} ${cx},${cy-10} S 430,${cy+55} 640,${cy-25}`} fill="none" stroke={mid} strokeWidth="1" />
-                    <path d={`M 0,${cy+40} C 100,${cy-20} 220,${cy+80} ${cx},${cy+30} S 440,${cy-30} 640,${cy+50}`} fill="none" stroke={mid} strokeWidth="0.8" />
-                    <path d={`M 80,0 C 180,60 240,40 ${cx},${cy} S 400,220 380,300`} fill="none" stroke={fine} strokeWidth="0.7" />
-                    <path d={`M 560,0 C 460,60 400,40 ${cx},${cy} S 220,220 260,300`} fill="none" stroke={fine} strokeWidth="0.7" />
-                    <path d={`M 0,${cy-80} C 160,${cy-20} 280,${cy+40} 400,${cy-50} S 560,${cy+30} 640,${cy-60}`} fill="none" stroke={fine} strokeWidth="0.5" />
-                    <path d={`M 0,${cy+100} C 150,${cy+50} 280,${cy-40} 400,${cy+60} S 550,${cy-20} 640,${cy+80}`} fill="none" stroke={fine} strokeWidth="0.5" />
-                    <path d={`M 40,0 C 100,80 160,90 180,${cy} S 200,210 140,300`} fill="none" stroke={fine} strokeWidth="0.5" />
-                    <path d={`M 600,0 C 540,80 480,90 460,${cy} S 440,210 500,300`} fill="none" stroke={fine} strokeWidth="0.5" />
-                    <path d={`M 200,0 C 240,80 280,70 ${cx-20},${cy} S 350,200 320,300`} fill="none" stroke={fine} strokeWidth="0.6" />
-                    <path d={`M 420,0 C 390,80 360,70 ${cx+20},${cy} S 290,200 320,300`} fill="none" stroke={fine} strokeWidth="0.6" />
-                    {/* Fine cross streets in outer districts */}
-                    {[-120,-80,-50,-20,20,50,80,120].map(offset => (
-                      <line key={`h${offset}`} x1="0" y1={cy+offset} x2="640" y2={cy+offset+10}
-                        stroke={fine} strokeWidth="0.35" />
-                    ))}
-                    {[-240,-190,-140,-90,-40,0,40,90,140,190,240].map(offset => (
-                      <line key={`v${offset}`} x1={cx+offset} y1="0" x2={cx+offset+5} y2="300"
-                        stroke={fine} strokeWidth="0.35" />
-                    ))}
-                  </>
-                );
-              })()}
+              {/* Edge vignette clipped to Egypt shape */}
+              <g clipPath="url(#eg-clip)">
+                <rect x="0" y="0" width="640" height="300" fill="url(#eg-vig)" />
+              </g>
+
+              {/* Border outline of Egypt */}
+              <path d="M 188,266 L 188,57 C 248,56 282,76 349,61 L 390,64 L 406,101 L 398,135 L 356,140 Q 378,130 353,90 L 349,99 L 366,125 L 382,152 L 393,176 L 419,198 L 419,224 L 441,259 L 450,266 Z"
+                fill="none"
+                stroke={isDark ? 'hsl(210 12% 38%)' : 'hsl(210 12% 54%)'}
+                strokeWidth="1.5" />
+
+              {/* Pulsing location dot — Gharbia Governorate (31°E, 30.75°N) → (320, 74) */}
+              <circle cx="320" cy="74" r="12" fill="hsl(var(--primary))" opacity="0.18">
+                <animate attributeName="r" values="10;18;10" dur="2.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.22;0;0.22" dur="2.2s" repeatCount="indefinite" />
+              </circle>
+              <circle cx="320" cy="74" r="5" fill="hsl(var(--primary))"
+                style={{ filter: 'drop-shadow(0 0 4px hsl(var(--primary)))' }} />
             </svg>
-
-            {/* Strong edge vignette — matches reference darkness at edges */}
-            <div className="absolute inset-0 pointer-events-none" style={{
-              background: isDark
-                ? 'radial-gradient(ellipse 60% 58% at 50% 50%, transparent 20%, hsl(210 12% 20% / 0.55) 55%, hsl(210 12% 20% / 0.92) 100%)'
-                : 'radial-gradient(ellipse 60% 58% at 50% 50%, transparent 20%, hsl(210 14% 74% / 0.55) 55%, hsl(210 14% 74% / 0.92) 100%)',
-            }} />
 
             {/* Zoom controls — top right */}
             <div className="absolute top-3 right-3 z-20 flex flex-col gap-0.5">
               {['+', '−'].map(s => (
                 <div key={s} className="w-7 h-7 flex items-center justify-center rounded font-black text-base select-none cursor-default"
-                  style={{ backgroundColor: isDark ? 'hsl(210 12% 14%)' : 'hsl(210 14% 82%)', color: isDark ? 'hsl(0 0% 80%)' : 'hsl(0 0% 25%)', border: `1px solid ${isDark ? 'hsl(210 10% 28%)' : 'hsl(210 8% 60%)'}` }}>
+                  style={{ backgroundColor: isDark ? 'hsl(210 20% 12%)' : 'hsl(210 20% 78%)', color: isDark ? 'hsl(0 0% 75%)' : 'hsl(0 0% 20%)', border: `1px solid ${isDark ? 'hsl(210 12% 26%)' : 'hsl(210 10% 56%)'}` }}>
                   {s}
                 </div>
               ))}
-            </div>
-
-            {/* Pulsing location dot */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10" style={{ marginTop: '-2px' }}>
-              <span className="relative flex h-4 w-4">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-70" />
-                <span className="relative inline-flex rounded-full h-4 w-4 bg-primary shadow-lg shadow-primary/50 border-2 border-white/30" />
-              </span>
             </div>
 
             {/* Bottom info panel — matches reference exactly */}
