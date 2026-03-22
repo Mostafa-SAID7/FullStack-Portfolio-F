@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'wouter';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
-  Github, ChevronRight, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight,
-  CheckCircle2, Tag, Megaphone, X
+  Github, ChevronRight, ChevronLeft, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight,
+  CheckCircle2, Tag, Megaphone, X, ZoomIn
 } from 'lucide-react';
 import { PROJECTS, PROJECT_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
@@ -556,6 +557,8 @@ export default function ProjectDetail() {
   const [commentText, setCommentText] = useState('');
   const [activeImageTab, setActiveImageTab] = useState(0);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIdx, setLightboxIdx] = useState(0);
   const [activeOverviewTab, setActiveOverviewTab] = useState(0);
   const [featuresModalOpen, setFeaturesModalOpen] = useState(false);
   const [changelogModalOpen, setChangelogModalOpen] = useState(false);
@@ -577,6 +580,23 @@ export default function ProjectDetail() {
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, []);
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxOpen(false);
+      if (e.key === 'ArrowRight') setLightboxIdx(p => (p + 1) % (project?.gallery.length ?? 1));
+      if (e.key === 'ArrowLeft') setLightboxIdx(p => (p - 1 + (project?.gallery.length ?? 1)) % (project?.gallery.length ?? 1));
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [lightboxOpen, project?.gallery.length]);
+
+  useEffect(() => {
+    document.body.style.overflow = lightboxOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [lightboxOpen]);
+
   const wireframe = WIREFRAME_DATA[project?.slug ?? ''] ?? { tools: ['Figma'], pages: ['Home', 'Settings'] };
   const [activeSketchSection, setActiveSketchSection] = useState(0);
   const sketchSections = getSections(wireframe.pages[0] ?? 'Dashboard');
