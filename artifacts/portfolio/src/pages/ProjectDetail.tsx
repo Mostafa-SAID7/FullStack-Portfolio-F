@@ -666,7 +666,6 @@ export default function ProjectDetail() {
                   <div className="px-4 pt-2 shrink-0">
                     <TabNav tabs={wireframe.pages} active={activeWireframePage} onChange={setActiveWireframePage} variant="ghost" />
                   </div>
-                  <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
 
                   {/* Wireframe content */}
                   <div className="flex-1 min-h-0 p-4 overflow-hidden">
@@ -690,7 +689,6 @@ export default function ProjectDetail() {
                   <div className="px-4 pt-3 shrink-0">
                     <TabNav tabs={BASE_TABS} active={activeBaseTab} onChange={setActiveBaseTab} variant="ghost" />
                   </div>
-                  <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
 
                   {/* Panel content */}
                   <div className="flex-1 min-h-0 flex items-center justify-center p-5 overflow-hidden">
@@ -792,7 +790,6 @@ export default function ProjectDetail() {
                   <div className="px-4 pt-2 shrink-0">
                     <TabNav tabs={sketchSections} active={activeSketchSection} onChange={setActiveSketchSection} variant="outline" size="sm" wrap />
                   </div>
-                  <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
 
                   {/* Sketch area */}
                   <div className="flex-1 min-h-0 p-4 overflow-hidden">
