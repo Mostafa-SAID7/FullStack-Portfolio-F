@@ -1047,10 +1047,10 @@ export default function ProjectDetail() {
                   {changelog.length > TIMELINE_LIMIT && (
                     <button
                       onClick={() => setChangelogModalOpen(true)}
-                      className="mt-5 w-full flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/40 px-4 py-2.5 rounded-xl hover:bg-primary/5"
+                      className="mt-5 flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-white bg-red-600 hover:bg-red-700 transition-colors px-4 py-2.5 rounded-xl"
                     >
                       See all releases
-                      <span className="bg-muted text-muted-foreground px-1.5 py-0.5 rounded-md text-[10px]">{changelog.length}</span>
+                      <span className="bg-white/20 text-white px-1.5 py-0.5 rounded-md text-[10px]">{changelog.length}</span>
                     </button>
                   )}
                 </motion.div>
