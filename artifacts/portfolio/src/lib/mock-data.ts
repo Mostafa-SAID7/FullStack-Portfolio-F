@@ -430,6 +430,33 @@ export const PROJECTS = [
     views: 0,
     comments: 0,
   },
+  {
+    id: 16,
+    slug: "under-armour",
+    title: "Under Armour",
+    description: "A high-performance e-commerce platform built with Next.js 15 featuring Under Armour's bold athletic branding, product catalog, Stripe checkout, user accounts, and order tracking.",
+    longDescription: "Under Armour E-Commerce is a full-stack, production-grade shopping platform built with Next.js 15 (App Router) and TypeScript. It brings Under Armour's signature athletic aesthetic to life with sketchy-border UI styling, a bold dark theme, and a category-driven product catalog spanning men's, women's, shoes, and sports gear. Features include a real-time shopping cart, wishlist, Stripe-powered secure checkout, user account management with order history and order tracking, product image galleries, reviews, size selection, and toast notifications for all user actions. The app supports dark/light mode via next-themes and is fully responsive across all devices. Deployed on Vercel with GitHub Actions CI/CD and Vercel Analytics for performance monitoring.",
+    tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "Stripe", "shadcn/ui"],
+    techStack: {
+      frontend: ["Next.js 15", "React", "TypeScript", "Tailwind CSS 3.4", "Radix UI", "shadcn/ui", "Lucide React", "Embla Carousel"],
+      backend: ["Stripe", "Next.js API Routes", "React Hook Form", "Zod"],
+      devops: ["Vercel", "Vercel Analytics", "GitHub Actions"]
+    },
+    categories: ["FullStack", "Personal Project", "OpenSource"],
+    status: "Completed",
+    year: "2026",
+    phase: "Production",
+    type: "OpenSource",
+    githubUrl: "https://github.com/Mostafa-SAID7/UNDER-ARMOUR",
+    liveUrl: "https://under-armour73.vercel.app/",
+    image: "under-armour/home.png",
+    gallery: ["under-armour/home.png", "under-armour/men.png", "under-armour/women.png", "under-armour/shoes.png", "under-armour/checkout.png", "under-armour/account.png"],
+    featured: true,
+    badge: "Trending",
+    likes: 0,
+    views: 0,
+    comments: 0,
+  },
 ];
 
 export const NOTIFICATIONS = [
