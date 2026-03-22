@@ -403,6 +403,33 @@ export const PROJECTS = [
     views: 45,
     comments: 0,
   },
+  {
+    id: 15,
+    slug: "bella",
+    title: "Bella Restaurant",
+    description: "A premium restaurant landing page built with Angular 19, featuring menu showcase, chef profiles, reservation booking, and a restaurant story — powered by NgRx state management.",
+    longDescription: "Bella Restaurant is a modern, high-performance restaurant landing page built with Angular 19 (Standalone) and NgRx for global state management. The site covers all the key sections a premium dining brand needs: an immersive homepage, an interactive menu page, a chef profile page, a brand story section, and a reservation booking flow. The architecture follows a modular Core/Shared/Features/Layout pattern that keeps business logic, reusable UI, and page-level components cleanly separated. PrimeNG powers the UI component layer while Tailwind CSS handles responsive styling. HTTP calls are handled via Axios with RxJS integration. The project is deployed on Vercel with automated CI/CD via GitHub Actions, Dockerfile support for containerized deployments, and Lighthouse-checked performance scores.",
+    tech: ["Angular 19", "NgRx", "Tailwind CSS", "PrimeNG", "TypeScript"],
+    techStack: {
+      frontend: ["Angular 19", "NgRx Store", "NgRx Effects", "PrimeNG", "Tailwind CSS", "Lucide Angular", "Axios"],
+      backend: [],
+      devops: ["Vercel", "Docker", "GitHub Actions"]
+    },
+    categories: ["Frontend", "Personal Project", "OpenSource"],
+    status: "Completed",
+    year: "2026",
+    phase: "Production",
+    type: "OpenSource",
+    githubUrl: "https://github.com/Mostafa-SAID7/Bella",
+    liveUrl: "https://bella-73.vercel.app/",
+    image: "bella/home.png",
+    gallery: ["bella/home.png", "bella/menu.png", "bella/chef.png", "bella/story.png", "bella/reservation.png"],
+    featured: true,
+    badge: "Latest",
+    likes: 0,
+    views: 0,
+    comments: 0,
+  },
 ];
 
 export const NOTIFICATIONS = [
