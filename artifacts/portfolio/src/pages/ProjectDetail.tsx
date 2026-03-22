@@ -1136,11 +1136,34 @@ export default function ProjectDetail() {
               backgroundSize: '16px 16px',
             }}>
             <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Tech Stack</h3>
-            <div className="flex flex-wrap gap-2">
-              {project.tech.map(t => (
-                <span key={t} className="px-3 py-1 text-xs font-bold bg-primary/10 text-primary rounded-xl border border-primary/20">{t}</span>
-              ))}
-            </div>
+            {project.techStack ? (
+              <div className="flex flex-col gap-3">
+                {([
+                  { label: 'Frontend', items: project.techStack.frontend },
+                  { label: 'Backend', items: project.techStack.backend },
+                  { label: 'DevOps', items: project.techStack.devops },
+                ] as { label: string; items: string[] }[])
+                  .filter(cat => cat.items.length > 0)
+                  .map((cat, idx, arr) => (
+                    <div key={cat.label}>
+                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1.5">{cat.label}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {cat.items.map(t => (
+                          <span key={t} className="px-2.5 py-1 text-xs font-bold bg-primary/10 text-primary rounded-xl border border-primary/20">{t}</span>
+                        ))}
+                      </div>
+                      {idx < arr.length - 1 && <div className="mt-3 border-t border-border/50" />}
+                    </div>
+                  ))
+                }
+              </div>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {project.tech.map(t => (
+                  <span key={t} className="px-3 py-1 text-xs font-bold bg-primary/10 text-primary rounded-xl border border-primary/20">{t}</span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </motion.div>
