@@ -4,7 +4,8 @@ import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
-  Github, ChevronRight, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight
+  Github, ChevronRight, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight,
+  CheckCircle2, Tag, Megaphone
 } from 'lucide-react';
 import { PROJECTS, PROJECT_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
@@ -178,6 +179,43 @@ function ReplyCard({ reply, isDark }: { reply: Reply; isDark: boolean }) {
       </div>
     </div>
   );
+}
+
+/* ── Overview tab data ── */
+const KEY_FEATURES: Record<string, string[]> = {
+  'nexus-dashboard':    ['Real-time WebSocket data feeds with sub-100ms latency', 'Customizable drag-and-drop widget layouts', 'Powerful query builder accessible to non-technical users', 'Intelligent caching with optimized PostgreSQL views', 'Multi-tenant support with isolated data per organization'],
+  'aura-ai-chat':       ['Switch between GPT-4, Claude, and Gemini mid-conversation', 'Streaming responses with partial JSON handling', 'Conversation branching and version history', 'Custom system prompts per chat session', 'Persistent chat history backed by Prisma + PostgreSQL'],
+  'flux-design-system': ['60+ accessible components on Radix UI primitives', 'Full TypeScript support with strict typings', '1:1 Figma kit for seamless designer-developer handoff', 'Light, dark, and custom palette theme support', 'Tree-shakeable — import only what you use'],
+  'echo-cms':           ['Visual block-based editor with drag-and-drop', 'Real-time collaboration via Yjs CRDT sync', 'REST and GraphQL content API with auto-generated schema', 'Plugin system for custom blocks and field types', 'Headless architecture — bring your own frontend'],
+  'orbit-tasks':        ['Natural language date parsing (e.g. "next Monday 9am")', 'Lightning-fast command palette capture', 'GTD-inspired project and area structure', 'Frictionless daily review workflow', 'Offline-first PWA — installs on any device'],
+  'community-cars':     ['360-degree photo galleries for listings', 'Live price comparison and intelligent recommendations', 'Verified dealer onboarding and dashboards', 'Sub-200ms search response via Redis caching', 'Advanced filters: make, model, year, price, location'],
+  'vengo-roll':         ['Real-time order tracking synced across kitchen displays', 'Multi-location order management system', 'Loyalty points engine with reward tiers', 'Handles 500+ concurrent users during peak hours', 'Deployed on Azure with horizontal auto-scaling'],
+  'pulse-monitor':      ['Agent-based metrics collection every 10 seconds', 'Live WebSocket streaming to React dashboard', 'Alert rules with Slack and email escalation policies', 'Historical data with configurable retention policies', 'CPU, memory, disk, and network monitoring'],
+  'forma-ui':           ['40+ enterprise Angular components on CDK primitives', 'CSS custom properties theme generator', 'Virtual scrolling for large data tables', 'Rich text editor with full plugin support', '30% bundle size reduction vs previous solution'],
+  'dotnet-starter':     ['Clean Architecture with MediatR CQRS pattern', 'JWT authentication with refresh token support', 'FluentValidation + Serilog structured logging', 'Swagger/OpenAPI docs auto-generated', 'Docker + docker-compose ready out of the box'],
+  'hive-collab':        ['CRDT-based Kanban board for conflict-free simultaneous editing', 'Rich-text documents with inline comments and version history', 'WebRTC video calls via custom SFU for up to 25 participants', 'Integrated task management and document editing', 'Real-time presence indicators'],
+  'invoice-forge':      ['Drag-and-drop line-item invoice builder', 'Pixel-perfect PDF generation via headless Chrome', 'Automated payment reminder email sequences', 'Stripe integration for one-click payment links', 'Multi-currency support with live exchange rates'],
+};
+
+const CHANGELOG: Record<string, { version: string; date: string; changes: string[] }[]> = {
+  'nexus-dashboard':    [{ version: 'v2.3.0', date: 'Mar 2024', changes: ['Added query builder UI for non-technical users', 'Improved WebSocket reconnection with exponential backoff', 'Dark mode refinements'] }, { version: 'v2.0.0', date: 'Jan 2024', changes: ['Major redesign of widget layout system', 'Introduced multi-tenant support', 'PostgreSQL view optimizations'] }, { version: 'v1.0.0', date: 'Nov 2023', changes: ['Initial public release', 'Core dashboard and analytics', 'Basic widget system'] }],
+  'aura-ai-chat':       [{ version: 'v1.4.0', date: 'Dec 2024', changes: ['Added Gemini provider support', 'Conversation branching feature', 'Streaming performance improvements'] }, { version: 'v1.2.0', date: 'Oct 2024', changes: ['Custom system prompts per session', 'Persistent history via Prisma', 'Mobile-responsive redesign'] }, { version: 'v1.0.0', date: 'Aug 2024', changes: ['Initial release with GPT-4 and Claude support', 'Basic streaming responses', 'Chat history'] }],
+  'flux-design-system': [{ version: 'v0.9.0', date: 'Feb 2024', changes: ['Added 12 new components', 'Custom palette theme generator', 'Storybook docs updated'] }, { version: 'v0.7.0', date: 'Nov 2023', changes: ['Radix UI migration complete', 'Full TypeScript strict mode', 'Figma kit v2 released'] }, { version: 'v0.5.0', date: 'Sep 2023', changes: ['Beta release', '30 initial components', 'Basic theming support'] }],
+  default:              [{ version: 'v1.2.0', date: 'Jan 2025', changes: ['Performance improvements and bug fixes', 'Added new configuration options', 'Improved error handling'] }, { version: 'v1.1.0', date: 'Oct 2024', changes: ['UI redesign and accessibility improvements', 'New features based on user feedback'] }, { version: 'v1.0.0', date: 'Jul 2024', changes: ['Initial stable release', 'Core functionality', 'Documentation'] }],
+};
+
+const UPDATES: Record<string, { date: string; title: string; body: string }[]> = {
+  'nexus-dashboard':    [{ date: 'Mar 15, 2024', title: 'Performance milestone reached', body: 'Query response times dropped below 80ms average after the latest PostgreSQL view optimization pass. Real-world load tests confirm stability at 1M+ daily events.' }, { date: 'Feb 3, 2024', title: 'Multi-tenant rollout complete', body: 'All existing customers have been migrated to the new isolated tenant architecture. Zero downtime during migration thanks to the blue-green deployment strategy.' }],
+  'aura-ai-chat':       [{ date: 'Dec 20, 2024', title: 'Gemini support is live', body: 'You can now switch to Google Gemini mid-conversation. The new provider uses the same streaming abstraction as GPT-4 and Claude, so the experience is seamless.' }, { date: 'Nov 8, 2024', title: 'Mistral on the roadmap', body: 'Based on community requests, Mistral AI support is next. The abstraction layer makes adding new providers straightforward — expect a release by end of Q1 2025.' }],
+  'flux-design-system': [{ date: 'Feb 28, 2024', title: 'npm package coming soon', body: 'The @flux/ui npm package is in final review. It will be the easiest way to adopt the design system — just install and import. Publishing target is end of March.' }, { date: 'Jan 12, 2024', title: 'Figma kit v2 released', body: 'The updated Figma kit now mirrors 100% of the coded components, including all variant states. Download it from the community page.' }],
+  default:              [{ date: 'Jan 2025', title: 'Project status update', body: 'Development is progressing well. Key milestones have been reached and the project is on track for the next major release. Stay tuned for more updates.' }, { date: 'Oct 2024', title: 'Community feedback integrated', body: 'After collecting feedback from early adopters, several improvements have been shipped based on real-world usage patterns and requests.' }],
+};
+
+function getOverviewData(slug: string) {
+  const features = KEY_FEATURES[slug] ?? KEY_FEATURES['dotnet-starter'];
+  const changelog = CHANGELOG[slug] ?? CHANGELOG['default'];
+  const updates = UPDATES[slug] ?? UPDATES['default'];
+  return { features, changelog, updates };
 }
 
 /* ── Wireframe data ── */
@@ -518,6 +556,7 @@ export default function ProjectDetail() {
   const [commentText, setCommentText] = useState('');
   const [activeImageTab, setActiveImageTab] = useState(0);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+  const [activeOverviewTab, setActiveOverviewTab] = useState(0);
 
   const IMAGE_TABS = ['Production', 'Wireframe', 'Base', 'Sketching'];
   const BASE_TABS = ['Logo', 'Palette', 'Typography', 'Spacing'];
@@ -892,13 +931,140 @@ export default function ProjectDetail() {
         transition={{ delay: 0.18 }}
         className="grid md:grid-cols-3 gap-8 mb-16"
       >
-        <div className="md:col-span-2 glass-panel p-6 md:p-8" style={{
+        <div className="md:col-span-2 glass-panel overflow-hidden" style={{
             backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
             backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
             backgroundSize: '16px 16px',
           }}>
-          <h2 className="text-lg font-black uppercase tracking-widest text-muted-foreground mb-4">Project Overview</h2>
-          <p className="text-foreground leading-relaxed text-base">{project.longDescription}</p>
+          {/* Card header: title + tab nav */}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-6 md:px-8 pt-6 pb-4 border-b border-border">
+            <h2 className="text-lg font-black uppercase tracking-widest text-muted-foreground">Project Overview</h2>
+            <TabNav
+              tabs={['Description', 'Key Features', 'Changelog', 'Updates']}
+              active={activeOverviewTab}
+              onChange={setActiveOverviewTab}
+            />
+          </div>
+
+          {/* Tab panels */}
+          <div className="px-6 md:px-8 py-6 min-h-[200px]">
+            <AnimatePresence mode="wait">
+              {activeOverviewTab === 0 && (
+                <motion.div
+                  key="description"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <p className="text-foreground leading-relaxed text-base">{project.longDescription}</p>
+                </motion.div>
+              )}
+
+              {activeOverviewTab === 1 && (
+                <motion.div
+                  key="features"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18 }}
+                  className="space-y-3"
+                >
+                  {getOverviewData(project.slug).features.map((feature, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.06 }}
+                      className="flex items-start gap-3"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                      <span className="text-sm text-foreground leading-relaxed">{feature}</span>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              )}
+
+              {activeOverviewTab === 2 && (
+                <motion.div
+                  key="changelog"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18 }}
+                  className="space-y-5"
+                >
+                  {getOverviewData(project.slug).changelog.map((entry, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.07 }}
+                      className="flex gap-4"
+                    >
+                      <div className="flex flex-col items-center gap-1 shrink-0">
+                        <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center">
+                          <Tag className="w-3.5 h-3.5 text-primary" />
+                        </div>
+                        {i < getOverviewData(project.slug).changelog.length - 1 && (
+                          <div className="w-px flex-1 bg-border min-h-[16px]" />
+                        )}
+                      </div>
+                      <div className="pb-2 flex-1">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="text-xs font-black text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-lg">{entry.version}</span>
+                          <span className="text-xs text-muted-foreground font-semibold">{entry.date}</span>
+                        </div>
+                        <ul className="space-y-1">
+                          {entry.changes.map((change, j) => (
+                            <li key={j} className="text-sm text-muted-foreground flex items-start gap-2">
+                              <span className="text-primary/60 mt-1.5 shrink-0">·</span>
+                              {change}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              )}
+
+              {activeOverviewTab === 3 && (
+                <motion.div
+                  key="updates"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18 }}
+                  className="space-y-4"
+                >
+                  {getOverviewData(project.slug).updates.map((update, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.08 }}
+                      className="p-4 rounded-xl border border-border"
+                      style={{ backgroundColor: isDark ? 'hsl(0 0% 9%)' : 'hsl(0 0% 92%)' }}
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5">
+                          <Megaphone className="w-3.5 h-3.5 text-primary" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-sm font-black text-foreground">{update.title}</span>
+                          </div>
+                          <span className="text-[11px] font-bold tracking-widest text-muted-foreground uppercase block mb-2">{update.date}</span>
+                          <p className="text-sm text-muted-foreground leading-relaxed">{update.body}</p>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
         <div className="flex flex-col gap-4">
           <div className="glass-panel p-5" style={{
