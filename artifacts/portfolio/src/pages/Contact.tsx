@@ -146,16 +146,12 @@ export default function Contact() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Name</label>
-                <div className="border-l-2 border-primary rounded-xl overflow-hidden">
-                  <input {...register('name')} placeholder="YOUR NAME" className={inputClass + " rounded-l-none"} />
-                </div>
+                <input {...register('name')} placeholder="YOUR NAME" className={inputClass} />
                 {errors.name && <p className="text-primary text-xs mt-1 font-semibold">{errors.name.message}</p>}
               </div>
               <div>
                 <label className={labelClass}>Email</label>
-                <div className="border-l-2 border-primary rounded-xl overflow-hidden">
-                  <input {...register('email')} type="email" placeholder="YOUR@EMAIL.COM" className={inputClass + " rounded-l-none"} />
-                </div>
+                <input {...register('email')} type="email" placeholder="YOUR@EMAIL.COM" className={inputClass} />
                 {errors.email && <p className="text-primary text-xs mt-1 font-semibold">{errors.email.message}</p>}
               </div>
             </div>
@@ -163,29 +159,23 @@ export default function Contact() {
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <label className={labelClass}>Phone</label>
-                <div className="border-l-2 border-primary rounded-xl overflow-hidden">
-                  <input {...register('phone')} placeholder="CONTACT-FORM-PHONE" className={inputClass + " rounded-l-none"} />
-                </div>
+                <input {...register('phone')} placeholder="CONTACT-FORM-PHONE" className={inputClass} />
               </div>
               <div>
                 <label className={labelClass}>Subject</label>
-                <div className="border-l-2 border-primary rounded-xl overflow-hidden">
-                  <input {...register('subject')} placeholder="STRATEGIC REQUEST" className={inputClass + " rounded-l-none"} />
-                </div>
+                <input {...register('subject')} placeholder="STRATEGIC REQUEST" className={inputClass} />
                 {errors.subject && <p className="text-primary text-xs mt-1 font-semibold">{errors.subject.message}</p>}
               </div>
             </div>
 
             <div>
               <label className={labelClass}>Message</label>
-              <div className="border-l-2 border-primary rounded-xl overflow-hidden">
-                <textarea
-                  {...register('message')}
-                  rows={6}
-                  placeholder="INITIATE CODE BRIEFING HERE..."
-                  className={inputClass + " rounded-l-none resize-none"}
-                />
-              </div>
+              <textarea
+                {...register('message')}
+                rows={6}
+                placeholder="INITIATE CODE BRIEFING HERE..."
+                className={inputClass + " resize-none"}
+              />
               {errors.message && <p className="text-primary text-xs mt-1 font-semibold">{errors.message.message}</p>}
             </div>
 
