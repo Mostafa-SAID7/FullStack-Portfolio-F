@@ -157,8 +157,14 @@ export default function ProjectsAll() {
                   </div>
 
                   <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
-                    <div className="w-full h-full flex items-center justify-center">
-                      <span className="text-5xl font-black text-primary/20">{project.id.toString().padStart(2,'0')}</span>
+                    <img
+                      src={`/${project.image}`}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span className="text-5xl font-black text-primary/10">{project.id.toString().padStart(2,'0')}</span>
                     </div>
                     <div className="absolute top-2 right-2">
                       <span className="flex items-center gap-1 text-xs text-muted-foreground bg-background/60 backdrop-blur px-2 py-1 rounded-lg">
@@ -225,8 +231,16 @@ export default function ProjectsAll() {
                   }}
                   onClick={() => navigate(`/projects/${project.slug}`)}
                 >
-                  <div className="hidden sm:flex flex-col items-center justify-center w-10 shrink-0">
-                    <span className="text-2xl font-black text-primary/20 leading-none">{project.id.toString().padStart(2,'0')}</span>
+                  <div className="hidden sm:block w-16 h-12 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 relative">
+                    <img
+                      src={`/${project.image}`}
+                      alt={project.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                      <span className="text-xs font-black text-primary/20">{project.id.toString().padStart(2,'0')}</span>
+                    </div>
                   </div>
 
                   <div className="flex-1 min-w-0">
