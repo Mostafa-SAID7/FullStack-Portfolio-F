@@ -720,9 +720,11 @@ export default function ProjectDetail() {
           </div>
         </div>
 
-        {/* Main image */}
+        {/* Main image + side thumbnails */}
+        <div className="flex gap-3">
+        {/* Main image — 2/3 */}
         <div
-          className="relative w-full aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5"
+          className="relative flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 min-w-0"
           style={{
             backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
             backgroundSize: '20px 20px',
@@ -749,11 +751,6 @@ export default function ProjectDetail() {
                     ))}
                   </div>
 
-                  {/* Page tabs */}
-                  <div className="px-4 pt-2 shrink-0">
-                    <TabNav tabs={wireframe.pages} active={activeWireframePage} onChange={setActiveWireframePage} variant="ghost" />
-                  </div>
-
                   {/* Wireframe content */}
                   <div className="flex-1 min-h-0 p-4 overflow-hidden">
                     <AnimatePresence mode="wait">
@@ -772,11 +769,6 @@ export default function ProjectDetail() {
                 </div>
               ) : activeImageTab === 2 ? (
                 <div className="flex flex-col w-full h-full">
-                  {/* Inner sub-tabs */}
-                  <div className="px-4 pt-2 shrink-0">
-                    <TabNav tabs={BASE_TABS} active={activeBaseTab} onChange={setActiveBaseTab} variant="ghost" />
-                  </div>
-
                   {/* Panel content */}
                   <div className="flex-1 min-h-0 flex items-center justify-center p-5 overflow-hidden">
                     <AnimatePresence mode="wait">
@@ -873,11 +865,6 @@ export default function ProjectDetail() {
                 </div>
               ) : activeImageTab === 3 ? (
                 <div className="flex flex-col w-full h-full">
-                  {/* Section tabs */}
-                  <div className="px-4 pt-2 shrink-0">
-                    <TabNav tabs={sketchSections} active={activeSketchSection} onChange={setActiveSketchSection} variant="outline" size="sm" wrap />
-                  </div>
-
                   {/* Sketch area */}
                   <div className="flex-1 min-h-0 p-4 overflow-hidden">
                     <AnimatePresence mode="wait">
@@ -905,32 +892,38 @@ export default function ProjectDetail() {
           <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
         </div>
 
-        {/* Thumbnail strip */}
-        {project.gallery.length > 1 && activeImageTab === 0 && (
-          <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
-            {project.gallery.map((_, i) => (
+        {/* Side thumbnails — 1/3 */}
+        <div className="flex-[1] flex flex-col gap-2 min-w-0">
+          {[1, 2, 3].map((offset) => {
+            const galleryIdx = offset;
+            const available = galleryIdx < project.gallery.length;
+            const isActive = activeImageTab === 0 && galleryIdx === activeGalleryIdx;
+            return (
               <button
-                key={i}
-                onClick={() => setActiveGalleryIdx(i)}
+                key={offset}
+                onClick={() => { if (available) { setActiveGalleryIdx(galleryIdx); setActiveImageTab(0); } }}
                 className={cn(
-                  "shrink-0 w-24 aspect-video rounded-xl overflow-hidden border-2 transition-all duration-200",
-                  i === activeGalleryIdx
+                  "flex-1 min-h-0 rounded-xl overflow-hidden border-2 transition-all duration-200 relative",
+                  isActive
                     ? "border-primary shadow-sm shadow-primary/30"
-                    : "border-border opacity-50 hover:opacity-80 hover:border-primary/40"
+                    : available
+                      ? "border-border opacity-60 hover:opacity-100 hover:border-primary/40 cursor-pointer"
+                      : "border-border/30 opacity-20 cursor-default"
                 )}
                 style={{
-                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.25)' : 'hsl(0 84% 47% / 0.15)'} 1px, transparent 1px)`,
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
                   backgroundSize: '10px 10px',
-                  backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 88%)',
+                  backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 90%)',
                 }}
               >
-                <div className="w-full h-full flex items-center justify-center">
-                  <span className="text-lg font-black text-primary/30">{(i + 1).toString().padStart(2, '0')}</span>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="text-2xl font-black text-primary/25">{(offset + 1).toString().padStart(2, '0')}</span>
                 </div>
               </button>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
+        </div>
       </motion.div>
 
       {/* Engagement row */}
