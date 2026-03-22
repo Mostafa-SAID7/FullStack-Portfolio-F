@@ -46,33 +46,13 @@ export default function Contact() {
 
   return (
     <>
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 pt-28">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 
       <PageHeader
-        badge="◆ Available For Strategic Build ◆"
-        title="LET'S COLLABORATE."
-        size="xl"
-        className="mb-8"
+        title="Let's Collaborate"
+        highlight="Collaborate"
+        subtitle="Architecting the future through technical excellence and intentional design. Reach out to initiate the roadmap."
       />
-
-      {/* Quote */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="flex justify-center mb-14"
-      >
-        <div className="border border-border max-w-xl px-8 py-5 text-center rounded-xl glass-panel" style={{
-            backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
-            backgroundSize: '16px 16px',
-          }}>
-          <p className="text-muted-foreground italic text-sm leading-relaxed">
-            "Architecting the future through technical excellence and intentional design.
-            Reach out to initiate the roadmap."
-          </p>
-        </div>
-      </motion.div>
 
       {/* Map + Form */}
       <div className="grid md:grid-cols-2 gap-8">
