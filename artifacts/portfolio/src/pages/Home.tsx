@@ -146,15 +146,16 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.12 }}
-                  className="relative flex flex-col items-start p-4 rounded-xl border border-border overflow-hidden"
+                  className="relative flex flex-col items-center justify-between p-5 rounded-xl border border-border overflow-hidden min-h-[120px]"
                   style={{
                     backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
                     backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
                     backgroundSize: '16px 16px',
                   }}
                 >
-                  <span className="text-3xl md:text-4xl font-black text-primary mb-1 leading-none">{stat.value}+</span>
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{stat.label}</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{stat.label.split(' ')[0]}</span>
+                  <span className="text-4xl md:text-5xl font-black text-primary leading-none">{stat.value}+</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{stat.label.split(' ').slice(1).join(' ')}</span>
                 </motion.div>
               ))}
             </div>
