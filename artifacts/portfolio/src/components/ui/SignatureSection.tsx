@@ -49,11 +49,11 @@ export default function SignatureSection({
 
           {/* Name + title */}
           <div className="flex flex-col justify-center gap-2 px-5 sm:px-7 py-5 flex-1 min-w-0">
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground leading-none">
+            <h2 className="text-[10px] font-black tracking-widest text-primary/50 uppercase leading-none">
               Mostafa Samir Said
             </h2>
             <div className="flex items-center gap-1.5">
-              <span className="text-[10px] font-black tracking-widest text-primary/50 uppercase select-none">
+              <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground select-none">
                 M.Said
               </span>
               <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" />
