@@ -936,9 +936,8 @@ export default function ProjectDetail() {
             backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
             backgroundSize: '16px 16px',
           }}>
-          {/* Card header: title + tab nav */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-6 md:px-8 pt-6 pb-4 border-b border-border">
-            <h2 className="text-lg font-black uppercase tracking-widest text-muted-foreground">Project Overview</h2>
+          {/* Card header: centered tab nav */}
+          <div className="flex items-center justify-center px-6 md:px-8 pt-6 pb-4 border-b border-border">
             <TabNav
               tabs={['Description', 'Key Features', 'Changelog', 'Updates']}
               active={activeOverviewTab}
