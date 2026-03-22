@@ -196,15 +196,18 @@ export default function Contact() {
                 <p className="text-sm text-foreground font-semibold group-hover:text-primary transition-colors duration-200">Gharbia Governorate, Egypt</p>
               </div>
             </a>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <a
+              href="mailto:m.ssaid356@gmail.com"
+              className="flex items-center gap-3 group"
+            >
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-200">
                 <Send className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Email</p>
-                <p className="text-sm text-foreground font-semibold">m.ssaid356@gmail.com</p>
+                <p className="text-sm text-foreground font-semibold group-hover:text-primary transition-colors duration-200">m.ssaid356@gmail.com</p>
               </div>
-            </div>
+            </a>
           </div>
         </motion.div>
 
