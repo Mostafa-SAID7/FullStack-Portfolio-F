@@ -175,18 +175,18 @@ export function Navbar() {
                           key={notif.id}
                           onClick={() => markOneRead(notif.id)}
                           className={cn(
-                            "flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors",
+                            "relative flex items-start gap-3 px-4 pt-3 pb-5 cursor-pointer transition-colors",
                             notif.read ? "opacity-60" : "bg-primary/5 hover:bg-primary/10"
                           )}
                         >
                           <span className="mt-0.5 shrink-0">{NOTIF_ICONS[notif.type]}</span>
                           <div className="flex-1 min-w-0">
                             <p className="text-xs text-foreground leading-snug">{notif.message}</p>
-                            <p className="text-[10px] text-muted-foreground mt-0.5">{notif.time}</p>
                           </div>
                           {!notif.read && (
                             <span className="shrink-0 w-2 h-2 rounded-full bg-primary mt-1" />
                           )}
+                          <p className="absolute bottom-1.5 left-11 text-[10px] text-muted-foreground">{notif.time}</p>
                         </div>
                       ))}
                     </div>
