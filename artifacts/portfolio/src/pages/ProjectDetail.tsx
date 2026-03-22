@@ -889,12 +889,7 @@ export default function ProjectDetail() {
               )}
             </motion.div>
           </AnimatePresence>
-          {/* Tab type badge */}
-          <div className="absolute top-4 left-4 px-3 py-1 rounded-lg bg-black/50 backdrop-blur-sm border border-white/10">
-            <span className="text-[10px] font-black tracking-widest uppercase text-white/80">
-              {IMAGE_TABS[activeImageTab]}
-            </span>
-          </div>
+
           <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
         </div>
 
