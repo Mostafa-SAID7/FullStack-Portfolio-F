@@ -32,21 +32,16 @@ export default function SignatureSection({
 
           {/* ── Photo panel ── */}
           <div
-            className="relative shrink-0 h-56 md:h-auto md:w-64 border-b md:border-b-0 md:border-r border-primary/20"
+            className="relative shrink-0 md:w-64 border-b md:border-b-0 md:border-r border-primary/20 overflow-hidden"
             style={{
               backgroundColor: isDark ? 'hsl(0 0% 3%)' : 'hsl(0 0% 92%)',
             }}
           >
-            {/* Glow */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-              <div className="w-40 h-40 rounded-full bg-primary/8 blur-3xl" />
-            </div>
-
-            {/* Photo — fills entire panel */}
+            {/* Photo — full natural size, no cropping */}
             <img
               src={profilePhoto}
               alt="Mostafa Said"
-              className="absolute inset-0 w-full h-full object-cover object-top z-10"
+              className="w-full h-auto block"
             />
 
             {/* Name label */}
