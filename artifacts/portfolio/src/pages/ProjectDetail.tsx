@@ -188,6 +188,10 @@ export default function ProjectDetail() {
   const [likeCount, setLikeCount] = useState(project?.likes ?? 0);
   const [activeCategory, setActiveCategory] = useState(0);
   const [commentText, setCommentText] = useState('');
+  const [activeImageTab, setActiveImageTab] = useState(0);
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
+
+  const IMAGE_TABS = ['Production', 'Wireframe', 'Base'];
 
   if (!project) {
     return (
@@ -287,21 +291,89 @@ export default function ProjectDetail() {
         {project.title}
       </motion.h1>
 
-      {/* Main image */}
+      {/* Image tabs + main image + thumbnails */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.12 }}
-        className="relative w-full aspect-video rounded-2xl overflow-hidden glass-panel mb-8 bg-gradient-to-br from-primary/20 to-primary/5"
-        style={{
-          backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
-          backgroundSize: '20px 20px',
-        }}
+        className="mb-8"
       >
-        <div className="w-full h-full flex items-center justify-center">
-          <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
+        {/* Tab nav */}
+        <div className="flex items-center gap-1 mb-3">
+          {IMAGE_TABS.map((tab, i) => (
+            <button
+              key={tab}
+              onClick={() => setActiveImageTab(i)}
+              className={cn(
+                "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
+                i === activeImageTab
+                  ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/30"
+                  : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+              )}
+            >
+              {tab}
+            </button>
+          ))}
+          <span className="ml-auto text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50">
+            {activeGalleryIdx + 1} / {project.gallery.length}
+          </span>
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent" />
+
+        {/* Main image */}
+        <div
+          className="relative w-full aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5"
+          style={{
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
+            backgroundSize: '20px 20px',
+          }}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`${activeImageTab}-${activeGalleryIdx}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="w-full h-full flex items-center justify-center"
+            >
+              <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
+            </motion.div>
+          </AnimatePresence>
+          {/* Tab type badge */}
+          <div className="absolute top-4 left-4 px-3 py-1 rounded-lg bg-black/50 backdrop-blur-sm border border-white/10">
+            <span className="text-[10px] font-black tracking-widest uppercase text-white/80">
+              {IMAGE_TABS[activeImageTab]}
+            </span>
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
+        </div>
+
+        {/* Thumbnail strip */}
+        {project.gallery.length > 1 && (
+          <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
+            {project.gallery.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveGalleryIdx(i)}
+                className={cn(
+                  "shrink-0 w-24 aspect-video rounded-xl overflow-hidden border-2 transition-all duration-200",
+                  i === activeGalleryIdx
+                    ? "border-primary shadow-sm shadow-primary/30"
+                    : "border-border opacity-50 hover:opacity-80 hover:border-primary/40"
+                )}
+                style={{
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.25)' : 'hsl(0 84% 47% / 0.15)'} 1px, transparent 1px)`,
+                  backgroundSize: '10px 10px',
+                  backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 88%)',
+                }}
+              >
+                <div className="w-full h-full flex items-center justify-center">
+                  <span className="text-lg font-black text-primary/30">{(i + 1).toString().padStart(2, '0')}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        )}
       </motion.div>
 
       {/* Engagement row */}
