@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link, useParams } from 'wouter';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -565,6 +565,18 @@ export default function ProjectDetail() {
   const BASE_TABS = ['Logo', 'Palette', 'Typography', 'Spacing'];
   const [activeBaseTab, setActiveBaseTab] = useState(0);
   const [activeWireframePage, setActiveWireframePage] = useState(0);
+  const [shareOpen, setShareOpen] = useState(false);
+  const shareRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (shareRef.current && !shareRef.current.contains(e.target as Node)) {
+        setShareOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
   const wireframe = WIREFRAME_DATA[project?.slug ?? ''] ?? { tools: ['Figma'], pages: ['Home', 'Settings'] };
   const [activeSketchSection, setActiveSketchSection] = useState(0);
   const sketchSections = getSections(wireframe.pages[0] ?? 'Dashboard');
@@ -594,10 +606,40 @@ export default function ProjectDetail() {
     if (next) toast.success(`Liked "${project.title}"`, { description: 'Thanks for the love!' });
   };
 
-  const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href).catch(() => {});
-    toast.success('Link copied to clipboard!', { description: 'Share this project with others.' });
-  };
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const shareTitle = project?.title ?? 'Check out this project';
+
+  const shareOptions = [
+    {
+      label: 'X / Twitter',
+      icon: '𝕏',
+      action: () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`, '_blank'),
+    },
+    {
+      label: 'LinkedIn',
+      icon: 'in',
+      action: () => window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`, '_blank'),
+    },
+    {
+      label: 'Facebook',
+      icon: 'f',
+      action: () => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank'),
+    },
+    {
+      label: 'WhatsApp',
+      icon: '💬',
+      action: () => window.open(`https://wa.me/?text=${encodeURIComponent(shareTitle + ' ' + shareUrl)}`, '_blank'),
+    },
+    {
+      label: 'Copy Link',
+      icon: '🔗',
+      action: () => {
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
+        toast.success('Link copied!');
+        setShareOpen(false);
+      },
+    },
+  ];
 
   const handleComment = () => {
     if (!commentText.trim()) return;
@@ -908,12 +950,36 @@ export default function ProjectDetail() {
           <Heart className={cn("w-4 h-4", liked && "fill-primary")} />
           {likeCount}
         </button>
-        <button
-          onClick={handleShare}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border text-muted-foreground text-sm font-bold hover:border-primary/40 hover:text-primary transition-all duration-200"
-        >
-          <Share2 className="w-4 h-4" /> Share
-        </button>
+        <div className="relative" ref={shareRef}>
+          <button
+            onClick={() => setShareOpen(v => !v)}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border text-muted-foreground text-sm font-bold hover:border-primary/40 hover:text-primary transition-all duration-200"
+          >
+            <Share2 className="w-4 h-4" /> Share <ChevronDown className={cn("w-3 h-3 transition-transform duration-200", shareOpen && "rotate-180")} />
+          </button>
+          <AnimatePresence>
+            {shareOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.96 }}
+                transition={{ duration: 0.15 }}
+                className="absolute left-0 top-full mt-2 z-50 min-w-[170px] rounded-xl border border-border bg-background shadow-xl overflow-hidden"
+              >
+                {shareOptions.map(opt => (
+                  <button
+                    key={opt.label}
+                    onClick={() => { opt.action(); if (opt.label !== 'Copy Link') setShareOpen(false); }}
+                    className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-primary/10 hover:text-primary transition-colors text-left"
+                  >
+                    <span className="text-base w-5 text-center">{opt.icon}</span>
+                    {opt.label}
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <Eye className="w-4 h-4" /> {project.views} views
         </span>
