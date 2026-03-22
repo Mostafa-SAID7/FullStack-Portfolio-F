@@ -907,7 +907,15 @@ export default function ProjectDetail() {
                 </div>
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
+                  {project.gallery[activeGalleryIdx] ? (
+                    <img
+                      src={`/${project.gallery[activeGalleryIdx]}`}
+                      alt={`${project.title} screenshot ${activeGalleryIdx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
+                  )}
                 </div>
               )}
             </motion.div>
@@ -940,9 +948,17 @@ export default function ProjectDetail() {
                   backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 90%)',
                 }}
               >
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-2xl font-black text-primary/25">{(offset + 1).toString().padStart(2, '0')}</span>
-                </div>
+                {available && project.gallery[galleryIdx] ? (
+                  <img
+                    src={`/${project.gallery[galleryIdx]}`}
+                    alt={`${project.title} ${galleryIdx + 1}`}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-2xl font-black text-primary/25">{(offset + 1).toString().padStart(2, '0')}</span>
+                  </div>
+                )}
               </button>
             );
           })}
@@ -1453,14 +1469,22 @@ export default function ProjectDetail() {
                     backgroundColor: 'hsl(0 0% 8%)',
                   }}
                 >
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                    <span className="text-[10rem] font-black leading-none text-primary/10 select-none">
-                      {(lightboxIdx + 1).toString().padStart(2, '0')}
-                    </span>
-                    <span className="text-xs font-black tracking-widest uppercase text-white/30">
-                      {project.title} — Image {lightboxIdx + 1}
-                    </span>
-                  </div>
+                  {project.gallery[lightboxIdx] ? (
+                    <img
+                      src={`/${project.gallery[lightboxIdx]}`}
+                      alt={`${project.title} screenshot ${lightboxIdx + 1}`}
+                      className="absolute inset-0 w-full h-full object-contain"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                      <span className="text-[10rem] font-black leading-none text-primary/10 select-none">
+                        {(lightboxIdx + 1).toString().padStart(2, '0')}
+                      </span>
+                      <span className="text-xs font-black tracking-widest uppercase text-white/30">
+                        {project.title} — Image {lightboxIdx + 1}
+                      </span>
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
                 </motion.div>
               </AnimatePresence>
