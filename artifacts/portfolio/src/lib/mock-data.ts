@@ -457,6 +457,33 @@ export const PROJECTS = [
     views: 0,
     comments: 0,
   },
+  {
+    id: 17,
+    slug: "shof-tv",
+    title: "ShofTV",
+    description: "A modern Arabic streaming platform for live TV channels and on-demand video content, featuring user profiles, an admin dashboard, and a clean responsive UI.",
+    longDescription: "ShofTV (شوف TV) is a full-featured streaming platform built with Next.js and TypeScript, designed to deliver a seamless live TV and on-demand viewing experience. The platform includes a rich channel browser, video player integration, user profile management, and a powerful admin dashboard for content moderation and analytics. The UI is fully responsive with a dark-first aesthetic optimized for media consumption. Deployed on Vercel with edge-optimized delivery for low-latency streaming.",
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+    techStack: {
+      frontend: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      backend: ["Next.js API Routes"],
+      devops: ["Vercel"]
+    },
+    categories: ["FullStack", "Personal Project", "OpenSource"],
+    status: "Completed",
+    year: "2026",
+    phase: "Production",
+    type: "OpenSource",
+    githubUrl: "https://github.com/Mostafa-SAID7/ShofTV",
+    liveUrl: "https://shof-tv.vercel.app/",
+    image: "shof-tv/home.png",
+    gallery: ["shof-tv/home.png", "shof-tv/admin.png", "shof-tv/profile.png"],
+    featured: true,
+    badge: "Latest",
+    likes: 0,
+    views: 0,
+    comments: 0,
+  },
 ];
 
 export const NOTIFICATIONS = [
