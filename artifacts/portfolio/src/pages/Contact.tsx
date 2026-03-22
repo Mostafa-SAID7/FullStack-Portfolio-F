@@ -71,50 +71,78 @@ export default function Contact() {
             {/* City road network SVG */}
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               {(() => {
-                const road = isDark ? 'hsl(210 10% 32%)' : 'hsl(210 8% 58%)';
-                const major = isDark ? 'hsl(210 10% 28%)' : 'hsl(210 8% 52%)';
-                const cx = 320; const cy = 148;
+                const fine  = isDark ? 'hsl(210 8% 28%)'  : 'hsl(210 6% 55%)';
+                const mid   = isDark ? 'hsl(210 8% 24%)'  : 'hsl(210 6% 50%)';
+                const major = isDark ? 'hsl(210 9% 21%)'  : 'hsl(210 6% 45%)';
+                const cx = 310; const cy = 145;
+                const toRad = (d: number) => (d * Math.PI) / 180;
+                const pt = (deg: number, r: number) => ({
+                  x: cx + Math.cos(toRad(deg)) * r,
+                  y: cy + Math.sin(toRad(deg)) * r,
+                });
+                const spokes24 = Array.from({ length: 24 }, (_, i) => i * 15);
+                const majorSpokes = [0, 45, 90, 135, 180, 225, 270, 315];
                 return (
                   <>
-                    {/* Ring roads */}
-                    <circle cx={cx} cy={cy} r="38"  fill="none" stroke={road}  strokeWidth="2.5" />
-                    <circle cx={cx} cy={cy} r="75"  fill="none" stroke={road}  strokeWidth="1.5" />
-                    <circle cx={cx} cy={cy} r="118" fill="none" stroke={major} strokeWidth="1"   />
-                    <circle cx={cx} cy={cy} r="165" fill="none" stroke={major} strokeWidth="0.8" />
-                    <circle cx={cx} cy={cy} r="220" fill="none" stroke={major} strokeWidth="0.6" />
+                    {/* Ring roads — 8 rings */}
+                    {[22, 42, 65, 90, 118, 150, 188, 235].map((r, i) => (
+                      <circle key={r} cx={cx} cy={cy} r={r} fill="none"
+                        stroke={i < 2 ? fine : i < 4 ? mid : major}
+                        strokeWidth={i === 0 ? 2 : i === 1 ? 1.5 : i < 4 ? 1 : 0.7} />
+                    ))}
 
-                    {/* Radial arterials — 12 spokes */}
-                    {[0,30,60,90,120,150,180,210,240,270,300,330].map(deg => {
-                      const r = (deg * Math.PI) / 180;
-                      const x2 = cx + Math.cos(r) * 320;
-                      const y2 = cy + Math.sin(r) * 320;
-                      const sw = [0,60,120,180,240,300].includes(deg) ? 2 : 1;
-                      return <line key={deg} x1={cx} y1={cy} x2={x2} y2={y2} stroke={road} strokeWidth={sw} />;
+                    {/* 24 radial spokes */}
+                    {spokes24.map(deg => {
+                      const p = pt(deg, 290);
+                      const isMajor = majorSpokes.includes(deg);
+                      return <line key={deg} x1={cx} y1={cy} x2={p.x} y2={p.y}
+                        stroke={isMajor ? mid : fine}
+                        strokeWidth={isMajor ? 1.4 : 0.6} />;
                     })}
 
-                    {/* Cross-ring connectors */}
-                    {[15,75,135,195,255,315].map(deg => {
-                      const r = (deg * Math.PI) / 180;
-                      const x1 = cx + Math.cos(r) * 38;  const y1 = cy + Math.sin(r) * 38;
-                      const x2 = cx + Math.cos(r) * 118; const y2 = cy + Math.sin(r) * 118;
-                      return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2} stroke={road} strokeWidth="0.8" strokeDasharray="4 3" />;
+                    {/* Inter-ring arc connectors between each pair of rings */}
+                    {[7.5, 22.5, 37.5, 52.5, 67.5, 82.5, 97.5, 112.5, 127.5, 142.5, 157.5, 172.5,
+                      187.5, 202.5, 217.5, 232.5, 247.5, 262.5, 277.5, 292.5, 307.5, 322.5, 337.5, 352.5].map(deg => {
+                      const a = pt(deg, 42); const b = pt(deg, 90);
+                      const c = pt(deg, 90); const d = pt(deg, 150);
+                      return (
+                        <g key={deg}>
+                          <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={fine} strokeWidth="0.5" />
+                          <line x1={c.x} y1={c.y} x2={d.x} y2={d.y} stroke={fine} strokeWidth="0.4" />
+                        </g>
+                      );
                     })}
 
-                    {/* Curved secondary roads */}
-                    <path d={`M ${cx-220} ${cy-40} Q ${cx-80} ${cy+60} ${cx+220} ${cy-20}`} fill="none" stroke={road} strokeWidth="0.8" />
-                    <path d={`M ${cx-200} ${cy+80} Q ${cx} ${cy-30} ${cx+200} ${cy+60}`}  fill="none" stroke={road} strokeWidth="0.8" />
-                    <path d={`M ${cx-160} ${cy-90} Q ${cx+40} ${cy+20} ${cx+180} ${cy-80}`} fill="none" stroke={road} strokeWidth="0.6" />
-                    <path d={`M ${cx-180} ${cy+30} Q ${cx-40} ${cy+110} ${cx+160} ${cy+50}`} fill="none" stroke={road} strokeWidth="0.6" />
+                    {/* Curved organic roads across the map */}
+                    <path d={`M 0,${cy-30} C 120,${cy+50} 200,${cy-60} ${cx},${cy-10} S 430,${cy+55} 640,${cy-25}`} fill="none" stroke={mid} strokeWidth="1" />
+                    <path d={`M 0,${cy+40} C 100,${cy-20} 220,${cy+80} ${cx},${cy+30} S 440,${cy-30} 640,${cy+50}`} fill="none" stroke={mid} strokeWidth="0.8" />
+                    <path d={`M 80,0 C 180,60 240,40 ${cx},${cy} S 400,220 380,300`} fill="none" stroke={fine} strokeWidth="0.7" />
+                    <path d={`M 560,0 C 460,60 400,40 ${cx},${cy} S 220,220 260,300`} fill="none" stroke={fine} strokeWidth="0.7" />
+                    <path d={`M 0,${cy-80} C 160,${cy-20} 280,${cy+40} 400,${cy-50} S 560,${cy+30} 640,${cy-60}`} fill="none" stroke={fine} strokeWidth="0.5" />
+                    <path d={`M 0,${cy+100} C 150,${cy+50} 280,${cy-40} 400,${cy+60} S 550,${cy-20} 640,${cy+80}`} fill="none" stroke={fine} strokeWidth="0.5" />
+                    <path d={`M 40,0 C 100,80 160,90 180,${cy} S 200,210 140,300`} fill="none" stroke={fine} strokeWidth="0.5" />
+                    <path d={`M 600,0 C 540,80 480,90 460,${cy} S 440,210 500,300`} fill="none" stroke={fine} strokeWidth="0.5" />
+                    <path d={`M 200,0 C 240,80 280,70 ${cx-20},${cy} S 350,200 320,300`} fill="none" stroke={fine} strokeWidth="0.6" />
+                    <path d={`M 420,0 C 390,80 360,70 ${cx+20},${cy} S 290,200 320,300`} fill="none" stroke={fine} strokeWidth="0.6" />
+                    {/* Fine cross streets in outer districts */}
+                    {[-120,-80,-50,-20,20,50,80,120].map(offset => (
+                      <line key={`h${offset}`} x1="0" y1={cy+offset} x2="640" y2={cy+offset+10}
+                        stroke={fine} strokeWidth="0.35" />
+                    ))}
+                    {[-240,-190,-140,-90,-40,0,40,90,140,190,240].map(offset => (
+                      <line key={`v${offset}`} x1={cx+offset} y1="0" x2={cx+offset+5} y2="300"
+                        stroke={fine} strokeWidth="0.35" />
+                    ))}
                   </>
                 );
               })()}
             </svg>
 
-            {/* Edge vignette to fade roads near borders */}
+            {/* Strong edge vignette — matches reference darkness at edges */}
             <div className="absolute inset-0 pointer-events-none" style={{
               background: isDark
-                ? 'radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, hsl(210 12% 20% / 0.7) 100%)'
-                : 'radial-gradient(ellipse 75% 75% at 50% 50%, transparent 40%, hsl(210 14% 74% / 0.7) 100%)',
+                ? 'radial-gradient(ellipse 60% 58% at 50% 50%, transparent 20%, hsl(210 12% 20% / 0.55) 55%, hsl(210 12% 20% / 0.92) 100%)'
+                : 'radial-gradient(ellipse 60% 58% at 50% 50%, transparent 20%, hsl(210 14% 74% / 0.55) 55%, hsl(210 14% 74% / 0.92) 100%)',
             }} />
 
             {/* Zoom controls — top right */}
