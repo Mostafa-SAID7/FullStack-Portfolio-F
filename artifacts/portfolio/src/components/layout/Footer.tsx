@@ -6,7 +6,7 @@ export function Footer() {
   const yearRange = currentYear > 2024 ? `2024-${currentYear}` : '2024';
 
   return (
-    <footer className="border-t border-border bg-background/80 backdrop-blur-sm py-12 mt-20">
+    <footer className="border-t border-border bg-background/80 backdrop-blur-sm py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
 
