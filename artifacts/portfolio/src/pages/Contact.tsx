@@ -182,15 +182,20 @@ export default function Contact() {
               backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
               backgroundSize: '16px 16px',
             }}>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <a
+              href="https://maps.google.com/?q=Gharbia+Governorate,Egypt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 group"
+            >
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors duration-200">
                 <MapPin className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Location</p>
-                <p className="text-sm text-foreground font-semibold">Gharbia Governorate, Egypt</p>
+                <p className="text-sm text-foreground font-semibold group-hover:text-primary transition-colors duration-200">Gharbia Governorate, Egypt</p>
               </div>
-            </div>
+            </a>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                 <Send className="w-5 h-5 text-primary" />
