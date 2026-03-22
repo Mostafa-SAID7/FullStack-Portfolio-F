@@ -9,6 +9,7 @@ import {
 import { PROJECTS, PROJECT_COMMENTS } from '@/lib/mock-data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
+import { TabNav } from '@/components/ui/tab-nav';
 
 type Reply = { id: number; author: string; avatar: string; time: string; text: string; likes: number };
 type Comment = {
@@ -627,22 +628,7 @@ export default function ProjectDetail() {
             ))}
           </div>
           <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 p-1 rounded-xl border border-border">
-          {IMAGE_TABS.map((tab, i) => (
-            <button
-              key={tab}
-              onClick={() => setActiveImageTab(i)}
-              className={cn(
-                "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-lg transition-all duration-200",
-                i === activeImageTab
-                  ? "bg-primary text-primary-foreground shadow-sm shadow-primary/30"
-                  : "bg-transparent text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {tab}
-            </button>
-          ))}
-          </div>
+          <TabNav tabs={IMAGE_TABS} active={activeImageTab} onChange={setActiveImageTab} />
           <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50">
             {activeGalleryIdx + 1} / {project.gallery.length}
           </span>
@@ -679,21 +665,8 @@ export default function ProjectDetail() {
                   </div>
 
                   {/* Page tabs */}
-                  <div className="flex items-center gap-1 px-4 pt-2 shrink-0">
-                    {wireframe.pages.map((page, i) => (
-                      <button
-                        key={page}
-                        onClick={() => setActiveWireframePage(i)}
-                        className={cn(
-                          'px-4 py-1.5 text-[11px] font-black tracking-widest uppercase rounded-lg transition-all duration-200',
-                          i === activeWireframePage
-                            ? 'bg-white/20 text-white'
-                            : 'text-white/40 hover:text-white/70'
-                        )}
-                      >
-                        {page}
-                      </button>
-                    ))}
+                  <div className="px-4 pt-2 shrink-0">
+                    <TabNav tabs={wireframe.pages} active={activeWireframePage} onChange={setActiveWireframePage} variant="ghost" />
                   </div>
                   <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
 
@@ -716,21 +689,8 @@ export default function ProjectDetail() {
               ) : activeImageTab === 2 ? (
                 <div className="flex flex-col w-full h-full">
                   {/* Inner sub-tabs */}
-                  <div className="flex items-center gap-1 px-4 pt-3 shrink-0">
-                    {BASE_TABS.map((tab, i) => (
-                      <button
-                        key={tab}
-                        onClick={() => setActiveBaseTab(i)}
-                        className={cn(
-                          'px-4 py-1.5 text-[11px] font-black tracking-widest uppercase rounded-lg transition-all duration-200',
-                          i === activeBaseTab
-                            ? 'bg-white/20 text-white'
-                            : 'text-white/40 hover:text-white/70'
-                        )}
-                      >
-                        {tab}
-                      </button>
-                    ))}
+                  <div className="px-4 pt-3 shrink-0">
+                    <TabNav tabs={BASE_TABS} active={activeBaseTab} onChange={setActiveBaseTab} variant="ghost" />
                   </div>
                   <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
 
@@ -831,38 +791,19 @@ export default function ProjectDetail() {
               ) : activeImageTab === 3 ? (
                 <div className="flex flex-col w-full h-full">
                   {/* Page tabs */}
-                  <div className="flex items-center gap-1 px-4 pt-3 shrink-0">
-                    {sketchPages.map((page, i) => (
-                      <button
-                        key={page}
-                        onClick={() => { setActiveSketchPage(i); setActiveSketchSection(0); }}
-                        className={cn(
-                          'px-4 py-1.5 text-[11px] font-black tracking-widest uppercase rounded-lg transition-all duration-200',
-                          i === activeSketchPage ? 'bg-white/20 text-white' : 'text-white/40 hover:text-white/70'
-                        )}
-                      >
-                        {page}
-                      </button>
-                    ))}
+                  <div className="px-4 pt-3 shrink-0">
+                    <TabNav
+                      tabs={sketchPages}
+                      active={activeSketchPage}
+                      onChange={(i) => { setActiveSketchPage(i); setActiveSketchSection(0); }}
+                      variant="ghost"
+                    />
                   </div>
                   <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
 
                   {/* Section tabs */}
-                  <div className="flex items-center gap-1 px-4 pt-2 flex-wrap shrink-0">
-                    {sketchSections.map((sec, i) => (
-                      <button
-                        key={sec}
-                        onClick={() => setActiveSketchSection(i)}
-                        className={cn(
-                          'px-3 py-1 text-[10px] font-black tracking-widest uppercase rounded-lg transition-all duration-200 border',
-                          i === activeSketchSection
-                            ? 'bg-primary/20 text-primary border-primary/40'
-                            : 'text-white/35 border-white/10 hover:text-white/60 hover:border-white/25'
-                        )}
-                      >
-                        {sec}
-                      </button>
-                    ))}
+                  <div className="px-4 pt-2 shrink-0">
+                    <TabNav tabs={sketchSections} active={activeSketchSection} onChange={setActiveSketchSection} variant="outline" size="sm" wrap />
                   </div>
                   <div className="h-px bg-white/10 mx-4 mt-2 shrink-0" />
 
