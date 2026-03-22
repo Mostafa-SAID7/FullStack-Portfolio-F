@@ -165,20 +165,6 @@ export default function Contact() {
               ))}
             </div>
 
-            {/* Bottom info panel */}
-            <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3 space-y-1.5"
-              style={{ backgroundColor: isDark ? 'hsl(210 15% 11% / 0.97)' : 'hsl(210 15% 18% / 0.97)', borderTop: `1px solid ${isDark ? 'hsl(210 10% 20%)' : 'hsl(210 10% 32%)'}` }}>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Location</span>
-                <span className="text-xs font-semibold text-white/90 ml-auto">Gharbia Governorate, Egypt</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Send className="w-3.5 h-3.5 text-primary shrink-0" />
-                <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Email</span>
-                <span className="text-xs font-semibold text-white/90 ml-auto">m.ssaid356@gmail.com</span>
-              </div>
-            </div>
           </div>
 
           <a
@@ -211,7 +197,7 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Email</p>
-                <p className="text-sm text-foreground font-semibold">hello@alexdev.io</p>
+                <p className="text-sm text-foreground font-semibold">m.ssaid356@gmail.com</p>
               </div>
             </div>
           </div>
