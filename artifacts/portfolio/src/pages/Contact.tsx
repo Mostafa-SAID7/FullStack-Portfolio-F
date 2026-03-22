@@ -165,21 +165,18 @@ export default function Contact() {
               ))}
             </div>
 
-            {/* Bottom info panel — matches reference exactly */}
-            <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3"
-              style={{ backgroundColor: isDark ? 'hsl(210 15% 11%)' : 'hsl(210 15% 22%)', borderTop: `1px solid ${isDark ? 'hsl(210 10% 22%)' : 'hsl(210 10% 35%)'}` }}>
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <p className="text-white font-black text-sm leading-tight">Gharbia Governorate</p>
-                    <span className="w-2 h-2 rounded-full bg-primary inline-block shrink-0" />
-                  </div>
-                  <p className="text-white/50 text-xs mt-0.5">Gharbia, Egypt 🇪🇬</p>
-                  <p className="text-white/40 text-[11px] mt-0.5">Delta Region, North Egypt</p>
-                </div>
-                <span className="text-[10px] font-black tracking-widest uppercase text-primary shrink-0 mt-0.5">
-                  LOCATED HERE
-                </span>
+            {/* Bottom info panel */}
+            <div className="absolute bottom-0 inset-x-0 z-20 px-4 py-3 space-y-1.5"
+              style={{ backgroundColor: isDark ? 'hsl(210 15% 11% / 0.97)' : 'hsl(210 15% 18% / 0.97)', borderTop: `1px solid ${isDark ? 'hsl(210 10% 20%)' : 'hsl(210 10% 32%)'}` }}>
+              <div className="flex items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Location</span>
+                <span className="text-xs font-semibold text-white/90 ml-auto">Gharbia Governorate, Egypt</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Send className="w-3.5 h-3.5 text-primary shrink-0" />
+                <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Email</span>
+                <span className="text-xs font-semibold text-white/90 ml-auto">m.ssaid356@gmail.com</span>
               </div>
             </div>
           </div>
