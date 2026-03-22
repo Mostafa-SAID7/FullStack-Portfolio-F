@@ -241,7 +241,7 @@ export default function Home() {
 
                     {/* Text */}
                     <div>
-                      <h3 className="font-bold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors duration-200">--- {service.title}</h3>
+                      <h3 className="font-bold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors duration-200 flex items-center gap-2"><span className="inline-block w-6 h-0.5 bg-primary shrink-0" />{service.title}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
                     </div>
                   </motion.div>
