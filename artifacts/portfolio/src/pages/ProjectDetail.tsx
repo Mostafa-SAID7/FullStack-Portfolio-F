@@ -191,7 +191,7 @@ export default function ProjectDetail() {
   const [activeImageTab, setActiveImageTab] = useState(0);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
 
-  const IMAGE_TABS = ['Production', 'Wireframe', 'Base'];
+  const IMAGE_TABS = ['Production', 'Wireframe', 'Base', 'Sketching'];
 
   if (!project) {
     return (
