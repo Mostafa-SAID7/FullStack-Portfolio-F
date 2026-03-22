@@ -189,7 +189,7 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 32 }}
           transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-          className="relative w-full h-full overflow-hidden shadow-2xl flex flex-col"
+          className="relative w-2/3 max-h-[90vh] overflow-hidden shadow-2xl flex flex-col rounded-2xl"
           style={{ backgroundColor: isDark ? 'hsl(0 0% 5%)' : 'hsl(0 0% 97%)' }}
           onClick={e => e.stopPropagation()}
         >
