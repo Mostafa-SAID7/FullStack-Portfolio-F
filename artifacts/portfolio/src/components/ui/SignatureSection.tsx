@@ -28,68 +28,58 @@ export default function SignatureSection({
           backgroundSize: '20px 20px',
         }}
       >
-        {/* Grid: photo column auto-sizes to image, info column takes the rest */}
-        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr]">
+        {/* ── Top row: photo + name/title ── */}
+        <div className="flex items-center gap-0 border-b border-primary/20">
 
-          {/* ── Photo panel ── */}
+          {/* Photo */}
           <div
-            className="relative border-b md:border-b-0 md:border-r border-primary/20"
-            style={{
-              backgroundColor: isDark ? 'hsl(0 0% 3%)' : 'hsl(0 0% 92%)',
-            }}
+            className="relative shrink-0 border-r border-primary/20"
+            style={{ backgroundColor: isDark ? 'hsl(0 0% 3%)' : 'hsl(0 0% 92%)' }}
           >
-            {/* Image — natural size, no cropping, drives the column width */}
             <img
               src={profilePhoto}
               alt="Mostafa Said"
-              className="block w-full md:max-w-[260px] h-auto"
+              className="block w-28 sm:w-36 md:w-44 h-auto"
             />
-
-            {/* Name label */}
-            <span className="absolute top-3 left-4 z-10 text-[10px] font-black tracking-widest text-white/70 uppercase select-none drop-shadow">
-              Mostafa Said
-            </span>
-
             {/* M.S badge */}
-            <div className="absolute bottom-4 right-4 z-10 w-10 h-10 rounded-full bg-background border-2 border-primary/40 flex items-center justify-center shadow-lg shadow-primary/10">
-              <span className="text-[10px] font-black text-primary tracking-wider">M.S</span>
+            <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-background border-2 border-primary/40 flex items-center justify-center shadow-lg shadow-primary/10">
+              <span className="text-[9px] font-black text-primary tracking-wider">M.S</span>
             </div>
           </div>
 
-          {/* ── Info panel ── */}
-          <div className="flex flex-col justify-center gap-4 px-6 sm:px-8 py-8 min-w-0">
-
-            {/* Name + title row */}
-            <div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-foreground leading-none">
-                MOSTAFA SAID
-              </h2>
-              <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
-                <p className="text-primary font-semibold text-base sm:text-lg tracking-wide">
-                  Full Stack Developer
-                </p>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
-                  <span className="text-[10px] sm:text-[11px] font-black tracking-[0.3em] text-muted-foreground uppercase">
-                    Verified Origin
-                  </span>
-                </div>
+          {/* Name + title */}
+          <div className="flex flex-col justify-center gap-2 px-5 sm:px-7 py-5 flex-1 min-w-0">
+            <span className="text-[10px] font-black tracking-widest text-primary/50 uppercase select-none">
+              Mostafa Said
+            </span>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground leading-none">
+              MOSTAFA SAID
+            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-primary font-semibold text-sm sm:text-base tracking-wide">
+                Full Stack Developer
+              </p>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                <span className="text-[10px] font-black tracking-[0.3em] text-muted-foreground uppercase">
+                  Verified Origin
+                </span>
               </div>
             </div>
-
-            {/* Role label */}
-            <p className="text-[11px] font-black tracking-[0.35em] text-primary/50 uppercase w-fit border-b border-dashed border-primary/25 pb-0.5">
-              .{roleLabel}.
-            </p>
-
-            {/* Quote */}
-            <blockquote className="text-sm italic leading-relaxed text-muted-foreground border-l-2 border-primary/30 pl-4">
-              &ldquo;{quote}&rdquo;
-            </blockquote>
-
           </div>
 
         </div>
+
+        {/* ── Bottom row: full-width role label + quote ── */}
+        <div className="px-6 sm:px-8 py-6 flex flex-col gap-3">
+          <p className="text-[11px] font-black tracking-[0.35em] text-primary/50 uppercase w-fit border-b border-dashed border-primary/25 pb-0.5">
+            .{roleLabel}.
+          </p>
+          <blockquote className="text-sm italic leading-relaxed text-muted-foreground border-l-2 border-primary/30 pl-4">
+            &ldquo;{quote}&rdquo;
+          </blockquote>
+        </div>
+
       </motion.div>
     </div>
   );
