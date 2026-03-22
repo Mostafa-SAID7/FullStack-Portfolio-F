@@ -153,13 +153,11 @@ export default function Projects() {
     <div className="relative min-h-screen">
 
       {/* ── Hero ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <PageHeader
-          badge="◆ Portfolio Showcase ◆"
           title="Selected Works"
           highlight="Works"
-          subtitle='"Professional Portfolio & Case Studies"'
-          size="lg"
+          subtitle="Professional portfolio and case studies from my journey in tech."
         />
 
         {/* Cards grid */}

@@ -99,7 +99,6 @@ export default function ProjectsAll() {
         highlight="Projects"
         subtitle={`${PROJECTS.length} projects — browse, filter, and explore`}
         align="left"
-        size="lg"
       />
 
       {/* Toolbar */}
