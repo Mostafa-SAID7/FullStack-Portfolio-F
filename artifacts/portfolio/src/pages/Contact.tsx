@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import SignatureSection from '@/components/ui/SignatureSection';
-import { Send, Loader2, CheckCircle2, MapPin, ArrowRight } from 'lucide-react';
+import { Send, Loader2, CheckCircle2, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTheme } from '@/App';
 import PageHeader from '@/components/layout/PageHeader';
@@ -166,15 +166,6 @@ export default function Contact() {
             </div>
 
           </div>
-
-          <a
-            href="https://maps.google.com/?q=Gharbia+Governorate,Egypt"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-border text-sm font-black text-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all duration-200 uppercase tracking-widest"
-          >
-            <MapPin className="w-4 h-4" /> Open in Google Maps <ArrowRight className="w-4 h-4" />
-          </a>
 
           {/* Contact info */}
           <div className="glass-panel p-6 space-y-4" style={{
