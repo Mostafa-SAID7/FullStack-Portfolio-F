@@ -49,23 +49,18 @@ export default function SignatureSection({
 
           {/* Name + title */}
           <div className="flex flex-col justify-center gap-2 px-5 sm:px-7 py-5 flex-1 min-w-0">
-            <span className="text-[10px] font-black tracking-widest text-primary/50 uppercase select-none">
-              Mostafa Said
-            </span>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground leading-none">
-              MOSTAFA SAID
-            </h2>
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-primary font-semibold text-sm sm:text-base tracking-wide">
-                Full Stack Developer
-              </p>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
-                <span className="text-[10px] font-black tracking-[0.3em] text-muted-foreground uppercase">
-                  Verified Origin
-                </span>
-              </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] font-black tracking-widest text-primary/50 uppercase select-none">
+                M.Said
+              </span>
+              <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" />
             </div>
+            <h2 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground leading-none">
+              Mostafa Samir Said
+            </h2>
+            <p className="text-primary font-semibold text-sm sm:text-base tracking-wide">
+              Full Stack Developer
+            </p>
           </div>
 
         </div>
