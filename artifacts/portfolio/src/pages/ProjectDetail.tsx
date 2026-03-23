@@ -44,6 +44,7 @@ function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean })
   const [showReplies, setShowReplies] = useState(false);
   const [replyOpen, setReplyOpen] = useState(false);
   const [replyText, setReplyText] = useState('');
+  const { t } = useTranslation();
 
   const handleLike = () => {
     setLiked(p => !p);
@@ -52,7 +53,7 @@ function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean })
 
   const handleReply = () => {
     if (!replyText.trim()) return;
-    toast.success('Reply posted!', { description: 'Your reply has been added.' });
+    toast.success(t('projects.details.reply') + ' posted!', { description: 'Your reply has been added.' });
     setReplyText('');
     setReplyOpen(false);
   };
@@ -91,7 +92,7 @@ function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean })
             onClick={() => setReplyOpen(p => !p)}
             className="text-xs font-bold text-muted-foreground hover:text-primary transition-colors"
           >
-            Reply
+            {t('projects.details.reply')}
           </button>
           {comment.replies.length > 0 && (
             <button
@@ -99,7 +100,7 @@ function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean })
               className="flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-primary transition-colors"
             >
               {showReplies ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-              {showReplies ? 'Hide' : `${comment.replies.length}`} {comment.replies.length === 1 ? 'reply' : 'replies'}
+              {showReplies ? t('projects.details.hide') : `${comment.replies.length}`} {comment.replies.length === 1 ? t('projects.details.reply') : t('projects.details.replies')}
             </button>
           )}
         </div>
@@ -119,7 +120,7 @@ function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean })
                     value={replyText}
                     onChange={e => setReplyText(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && handleReply()}
-                    placeholder="Write a reply..."
+                    placeholder={t('projects.details.writeReply')}
                     className="flex-1 bg-transparent border border-border rounded-xl px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
                   />
                   <button
@@ -185,6 +186,8 @@ function ReplyCard({ reply, isDark }: { reply: Reply; isDark: boolean }) {
 
 /* ── Overview tab data ── */
 const KEY_FEATURES: Record<string, string[]> = {
+  'e-inventory':        ['Product CRUD with bulk CSV/Excel import-export', 'Real-time stock level tracking across multiple warehouse locations', 'Low-stock alerts and complete audit trail of every transaction', 'Analytics module with revenue trends, charts (line, bar, area, pie) and CSV/PDF export', 'Role-based access control (Admin, Manager, Staff) with email invitation flow', 'Full RTL layout with Arabic-Indic numerals and persistent language preference'],
+  'clothing-shop':      ['Smart product catalog with category filtering and real-time search', 'Persistent shopping cart and wishlist using localStorage', 'Product variants (sizes & colors) with detailed product pages', 'Full Stripe-powered checkout flow with order confirmation', 'Feature flags via Statsig for safe A/B rollouts', 'Dockerfile and CI/CD configs included for deployment'],
   'nexus-dashboard':    ['Real-time WebSocket data feeds with sub-100ms latency', 'Customizable drag-and-drop widget layouts', 'Powerful query builder accessible to non-technical users', 'Intelligent caching with optimized PostgreSQL views', 'Multi-tenant support with isolated data per organization'],
   'aura-ai-chat':       ['Switch between GPT-4, Claude, and Gemini mid-conversation', 'Streaming responses with partial JSON handling', 'Conversation branching and version history', 'Custom system prompts per chat session', 'Persistent chat history backed by Prisma + PostgreSQL'],
   'flux-design-system': ['60+ accessible components on Radix UI primitives', 'Full TypeScript support with strict typings', '1:1 Figma kit for seamless designer-developer handoff', 'Light, dark, and custom palette theme support', 'Tree-shakeable — import only what you use'],
@@ -203,6 +206,8 @@ const KEY_FEATURES: Record<string, string[]> = {
 };
 
 const CHANGELOG: Record<string, { version: string; date: string; changes: string[] }[]> = {
+  'e-inventory':        [{ version: 'v1.2.0', date: 'Jan 2025', changes: ['Added CSV/PDF export for analytics reports', 'RTL layout and Arabic-Indic numerals support', 'Low-stock alert notifications'] }, { version: 'v1.1.0', date: 'Nov 2024', changes: ['Role-based access control (Admin, Manager, Staff)', 'Email invitation flow for team members', 'Bulk CSV/Excel import-export for products'] }, { version: 'v1.0.0', date: 'Sep 2024', changes: ['Initial release with product CRUD', 'Real-time stock tracking across warehouses', 'Analytics dashboard with charts'] }],
+  'clothing-shop':      [{ version: 'v1.2.0', date: 'Feb 2025', changes: ['Statsig feature flags for A/B rollouts', 'Product variants (sizes & colors)', 'Dockerfile and CI/CD configs added'] }, { version: 'v1.1.0', date: 'Dec 2024', changes: ['Stripe checkout flow complete', 'Wishlist system with localStorage persistence', 'Real-time search improvements'] }, { version: 'v1.0.0', date: 'Oct 2024', changes: ['Initial release with Next.js 15', 'Product catalog with category filtering', 'Shopping cart with localStorage'] }],
   'nexus-dashboard':    [{ version: 'v2.3.0', date: 'Mar 2024', changes: ['Added query builder UI for non-technical users', 'Improved WebSocket reconnection with exponential backoff', 'Dark mode refinements'] }, { version: 'v2.0.0', date: 'Jan 2024', changes: ['Major redesign of widget layout system', 'Introduced multi-tenant support', 'PostgreSQL view optimizations'] }, { version: 'v1.0.0', date: 'Nov 2023', changes: ['Initial public release', 'Core dashboard and analytics', 'Basic widget system'] }],
   'aura-ai-chat':       [{ version: 'v1.4.0', date: 'Dec 2024', changes: ['Added Gemini provider support', 'Conversation branching feature', 'Streaming performance improvements'] }, { version: 'v1.2.0', date: 'Oct 2024', changes: ['Custom system prompts per session', 'Persistent history via Prisma', 'Mobile-responsive redesign'] }, { version: 'v1.0.0', date: 'Aug 2024', changes: ['Initial release with GPT-4 and Claude support', 'Basic streaming responses', 'Chat history'] }],
   'flux-design-system': [{ version: 'v0.9.0', date: 'Feb 2024', changes: ['Added 12 new components', 'Custom palette theme generator', 'Storybook docs updated'] }, { version: 'v0.7.0', date: 'Nov 2023', changes: ['Radix UI migration complete', 'Full TypeScript strict mode', 'Figma kit v2 released'] }, { version: 'v0.5.0', date: 'Sep 2023', changes: ['Beta release', '30 initial components', 'Basic theming support'] }],
@@ -213,6 +218,8 @@ const CHANGELOG: Record<string, { version: string; date: string; changes: string
 };
 
 const UPDATES: Record<string, { date: string; title: string; body: string }[]> = {
+  'e-inventory':        [{ date: 'Jan 2025', title: 'RTL & Arabic support shipped', body: 'E-Inventory now fully supports Arabic with RTL layout, Arabic-Indic numerals, and persistent language preference — all switchable without a page reload.' }, { date: 'Nov 2024', title: 'Analytics module launched', body: 'The analytics module is live with revenue trends, product performance insights, and inventory utilization charts. CSV and PDF export are available for all reports.' }],
+  'clothing-shop':      [{ date: 'Feb 2025', title: 'Statsig feature flags integrated', body: 'Feature flags via Statsig are now live, enabling safe A/B rollouts for new features without redeployment. The first experiment targets the checkout flow.' }, { date: 'Dec 2024', title: 'Stripe checkout complete', body: 'The full Stripe-powered checkout flow is live with order confirmation emails. Customers can now complete purchases end-to-end on the platform.' }],
   'nexus-dashboard':    [{ date: 'Mar 15, 2024', title: 'Performance milestone reached', body: 'Query response times dropped below 80ms average after the latest PostgreSQL view optimization pass. Real-world load tests confirm stability at 1M+ daily events.' }, { date: 'Feb 3, 2024', title: 'Multi-tenant rollout complete', body: 'All existing customers have been migrated to the new isolated tenant architecture. Zero downtime during migration thanks to the blue-green deployment strategy.' }],
   'aura-ai-chat':       [{ date: 'Dec 20, 2024', title: 'Gemini support is live', body: 'You can now switch to Google Gemini mid-conversation. The new provider uses the same streaming abstraction as GPT-4 and Claude, so the experience is seamless.' }, { date: 'Nov 8, 2024', title: 'Mistral on the roadmap', body: 'Based on community requests, Mistral AI support is next. The abstraction layer makes adding new providers straightforward — expect a release by end of Q1 2025.' }],
   'flux-design-system': [{ date: 'Feb 28, 2024', title: 'npm package coming soon', body: 'The @flux/ui npm package is in final review. It will be the easiest way to adopt the design system — just install and import. Publishing target is end of March.' }, { date: 'Jan 12, 2024', title: 'Figma kit v2 released', body: 'The updated Figma kit now mirrors 100% of the coded components, including all variant states. Download it from the community page.' }],
@@ -231,6 +238,8 @@ function getOverviewData(slug: string) {
 
 /* ── Wireframe data ── */
 const WIREFRAME_DATA: Record<string, { tools: string[]; pages: string[] }> = {
+  'e-inventory':        { tools: ['Figma'],              pages: ['Dashboard', 'Products', 'Inventory', 'Analytics', 'Team', 'Settings'] },
+  'clothing-shop':      { tools: ['Figma'],              pages: ['Home', 'Listings', 'Detail', 'Cart', 'Checkout', 'Account'] },
   'nexus-dashboard':    { tools: ['Figma', 'FigJam'],   pages: ['Dashboard', 'Analytics', 'Reports', 'Settings'] },
   'aura-ai-chat':       { tools: ['Figma'],              pages: ['Chat', 'History', 'Settings', 'Onboarding'] },
   'flux-design-system': { tools: ['Figma', 'Storybook'], pages: ['Components', 'Documentation', 'Playground', 'Tokens'] },
@@ -365,6 +374,9 @@ function WireframeLayout({ index }: { index: number }) {
 function getSections(page: string): string[] {
   const map: Record<string, string[]> = {
     Dashboard:      ['Header', 'Stats Row', 'Charts Area', 'Activity Feed', 'Footer'],
+    Products:       ['Header', 'Filters Bar', 'Product Table', 'Pagination'],
+    Inventory:      ['Header', 'Warehouse Tabs', 'Stock Table', 'Alert Feed'],
+    Team:           ['Header', 'Invite Bar', 'Member List', 'Role Panel'],
     Analytics:      ['Header', 'Filters Bar', 'Main Chart', 'Data Table', 'Footer'],
     Reports:        ['Header', 'Report List', 'Export Bar', 'Footer'],
     Settings:       ['Header', 'Profile Info', 'Preferences', 'Danger Zone'],
@@ -578,8 +590,8 @@ export default function ProjectDetail() {
   const [changelogModalOpen, setChangelogModalOpen] = useState(false);
   const [updatesModalOpen, setUpdatesModalOpen] = useState(false);
 
-  const IMAGE_TABS = ['Production', 'Wireframe', 'Base', 'Sketching'];
-  const BASE_TABS = ['Logo', 'Palette', 'Typography', 'Spacing'];
+  const IMAGE_TABS = [t('projects.details.tabProduction'), t('projects.details.tabWireframe'), t('projects.details.tabBase'), t('projects.details.tabSketching')];
+  const BASE_TABS = [t('projects.details.tabLogo'), t('projects.details.tabPalette'), t('projects.details.tabTypography'), t('projects.details.tabSpacing')];
   const [activeBaseTab, setActiveBaseTab] = useState(0);
   const [activeWireframePage, setActiveWireframePage] = useState(0);
   const [shareOpen, setShareOpen] = useState(false);
@@ -619,16 +631,16 @@ export default function ProjectDetail() {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
         <h1 className="text-6xl font-black text-primary mb-4">404</h1>
-        <h2 className="text-2xl font-semibold mb-6">Project Not Found</h2>
+        <h2 className="text-2xl font-semibold mb-6">{t('projects.details.notFound')}</h2>
         <Link href="/projects" className="btn-primary flex items-center gap-2">
-          <ArrowLeft className="w-4 h-4" /> Back to Projects
+          <ArrowLeft className="w-4 h-4" /> {t('projects.details.backToProjects')}
         </Link>
       </div>
     );
   }
 
   const comments = PROJECT_COMMENTS[project.id] ?? [];
-  const related = PROJECTS.filter(p => p.id !== project.id && p.categories.some(c => project.categories.includes(c))).slice(0, 2);
+  const related = PROJECTS.filter(p => p.id !== project.id && p.categories.some(c => project.categories.some(pc => pc.en === c.en))).slice(0, 2);
   const { features, changelog, updates } = getOverviewData(project.slug);
   const FEATURES_LIMIT = 7;
   const TIMELINE_LIMIT = 2;
@@ -637,39 +649,44 @@ export default function ProjectDetail() {
     const next = !liked;
     setLiked(next);
     setLikeCount(prev => next ? prev + 1 : prev - 1);
-    if (next) toast.success(`Liked "${project.title}"`, { description: 'Thanks for the love!' });
+    if (next) toast.success(`Liked "${getLocalized(project.title)}"`, { description: t('projects.details.likedProject') });
   };
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const shareTitle = project?.title ?? 'Check out this project';
+  const shareTitle = project ? getLocalized(project.title) : 'Check out this project' as string;
 
   const shareOptions = [
     {
       label: 'X / Twitter',
+      id: 'twitter',
       icon: '𝕏',
       action: () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`, '_blank'),
     },
     {
       label: 'LinkedIn',
+      id: 'linkedin',
       icon: 'in',
       action: () => window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`, '_blank'),
     },
     {
       label: 'Facebook',
+      id: 'facebook',
       icon: 'f',
       action: () => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank'),
     },
     {
       label: 'WhatsApp',
+      id: 'whatsapp',
       icon: '💬',
       action: () => window.open(`https://wa.me/?text=${encodeURIComponent(shareTitle + ' ' + shareUrl)}`, '_blank'),
     },
     {
-      label: 'Copy Link',
+      label: t('common.copy'),
+      id: 'copy',
       icon: '🔗',
       action: () => {
         navigator.clipboard.writeText(shareUrl).catch(() => {});
-        toast.success('Link copied!');
+        toast.success(t('projects.details.linkCopied'));
         setShareOpen(false);
       },
     },
@@ -677,7 +694,7 @@ export default function ProjectDetail() {
 
   const handleComment = () => {
     if (!commentText.trim()) return;
-    toast.success('Comment posted!', { description: 'Your comment has been added.' });
+    toast.success(t('projects.details.commentPosted'), { description: 'Your comment has been added.' });
     setCommentText('');
   };
 
@@ -693,7 +710,7 @@ export default function ProjectDetail() {
         <nav className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground">
           <Link href="/projects" className="hover:text-primary transition-colors">{t('projects.title')}</Link>
           <ChevronRight className="w-3 h-3" />
-          <span className="text-foreground">{project.title}</span>
+          <span className="text-foreground">{getLocalized(project.title)}</span>
         </nav>
         <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest">
           <ArrowLeft className="w-4 h-4" /> {t('common.back')} {t('projects.allProjects')}
@@ -708,16 +725,16 @@ export default function ProjectDetail() {
         className="flex flex-wrap items-center justify-between gap-3 mb-3"
       >
         <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight">
-          {project.title}
+          {getLocalized(project.title)}
         </h1>
         <span className={cn(
           "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold tracking-wider rounded-xl border shrink-0",
-          project.status === "Completed"
+          project.status.en === "Completed"
             ? "border-blue-500/40 text-blue-400 bg-blue-500/10"
             : "border-yellow-500/40 text-yellow-400 bg-yellow-500/10"
         )}>
-          <span className={cn("w-1.5 h-1.5 rounded-full", project.status === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
-          {project.status}
+          <span className={cn("w-1.5 h-1.5 rounded-full", project.status.en === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
+          {project.status.en === 'Completed' ? t('projects.details.statusCompleted') : t('projects.details.statusInProgress')}
         </span>
       </motion.div>
 
@@ -733,7 +750,7 @@ export default function ProjectDetail() {
           <div className="flex flex-wrap items-center gap-2">
             {project.categories.map((cat, i) => (
               <button
-                key={cat}
+                key={cat.en}
                 onClick={() => setActiveCategory(i)}
                 className={cn(
                   "px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
@@ -742,7 +759,7 @@ export default function ProjectDetail() {
                     : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
                 )}
               >
-                {cat}
+                {getLocalized(cat)}
               </button>
             ))}
           </div>
@@ -781,7 +798,7 @@ export default function ProjectDetail() {
                 <div className="flex flex-col w-full h-full">
                   {/* Tools row */}
                   <div className="flex items-center gap-2 px-4 pt-3 pb-2 shrink-0 border-b border-white/10">
-                    <span className="text-[10px] font-black tracking-widest text-white/40 uppercase mr-1">Tools</span>
+                    <span className="text-[10px] font-black tracking-widest text-white/40 uppercase mr-1">{t('projects.details.tools')}</span>
                     {wireframe.tools.map(tool => (
                       <span key={tool} className={cn('px-2.5 py-0.5 text-[10px] font-black rounded-lg border tracking-wider', TOOL_COLORS[tool] ?? 'bg-white/10 text-white/60 border-white/20')}>
                         {tool}
@@ -830,7 +847,7 @@ export default function ProjectDetail() {
                               <div key={v.label} className="flex flex-col items-center gap-2">
                                 <div className={cn('flex items-center justify-center', v.cls)}>
                                   <span className={cn('font-black', v.textCls)}>
-                                    {project.title.split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
+                                    {getLocalized(project.title).split(' ').map((w: string) => w[0]).join('').slice(0, 2)}
                                   </span>
                                 </div>
                                 <span className="text-[10px] font-black tracking-widest text-white/50 uppercase">{v.label}</span>
@@ -924,7 +941,7 @@ export default function ProjectDetail() {
                   {project.gallery[activeGalleryIdx] ? (
                     <img
                       src={`/${project.gallery[activeGalleryIdx]}`}
-                      alt={`${project.title} screenshot ${activeGalleryIdx + 1}`}
+                      alt={`${getLocalized(project.title)} screenshot ${activeGalleryIdx + 1}`}
                       className="w-full h-full object-cover"
                     />
                   ) : (
@@ -965,7 +982,7 @@ export default function ProjectDetail() {
                 {available && project.gallery[galleryIdx] ? (
                   <img
                     src={`/${project.gallery[galleryIdx]}`}
-                    alt={`${project.title} ${galleryIdx + 1}`}
+                    alt={`${getLocalized(project.title)} ${galleryIdx + 1}`}
                     className="absolute inset-0 w-full h-full object-cover"
                   />
                 ) : (
@@ -1002,7 +1019,7 @@ export default function ProjectDetail() {
             onClick={() => setShareOpen(v => !v)}
             className="flex items-center gap-2 px-4 py-2 rounded-xl border border-border text-muted-foreground text-sm font-bold hover:border-primary/40 hover:text-primary transition-all duration-200"
           >
-            <Share2 className="w-4 h-4" /> Share <ChevronDown className={cn("w-3 h-3 transition-transform duration-200", shareOpen && "rotate-180")} />
+            <Share2 className="w-4 h-4" /> {t('projects.details.share')} <ChevronDown className={cn("w-3 h-3 transition-transform duration-200", shareOpen && "rotate-180")} />
           </button>
           <AnimatePresence>
             {shareOpen && (
@@ -1016,7 +1033,7 @@ export default function ProjectDetail() {
                 {shareOptions.map(opt => (
                   <button
                     key={opt.label}
-                    onClick={() => { opt.action(); if (opt.label !== 'Copy Link') setShareOpen(false); }}
+                    onClick={() => { opt.action(); if (opt.id !== 'copy') setShareOpen(false); }}
                     className="flex items-center gap-3 w-full px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-primary/10 hover:text-primary transition-colors text-left"
                   >
                     <span className="text-base w-5 text-center">{opt.icon}</span>
@@ -1028,17 +1045,17 @@ export default function ProjectDetail() {
           </AnimatePresence>
         </div>
         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Eye className="w-4 h-4" /> {project.views} views
+          <Eye className="w-4 h-4" /> {project.views} {t('projects.details.views')}
         </span>
         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <MessageCircle className="w-4 h-4" /> {comments.length} comments
+          <MessageCircle className="w-4 h-4" /> {comments.length} {t('projects.details.comments')}
         </span>
         <div className="ml-auto flex items-center gap-2">
           <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-black text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-xl border border-border hover:border-foreground/30">
-            <Github className="w-4 h-4" /> Source
+            <Github className="w-4 h-4" /> {t('projects.details.source')}
           </a>
           <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-black text-primary hover:text-primary/80 transition-colors px-3 py-1.5 rounded-xl border border-primary/40 hover:border-primary bg-primary/5">
-            <ExternalLink className="w-4 h-4" /> Live Demo
+            <ExternalLink className="w-4 h-4" /> {t('projects.details.liveDemo')}
           </a>
         </div>
       </motion.div>
@@ -1075,7 +1092,7 @@ export default function ProjectDetail() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.18 }}
                 >
-                  <p className="text-foreground leading-relaxed text-base">{project.longDescription}</p>
+                  <p className="text-foreground leading-relaxed text-base">{getLocalized(project.longDescription)}</p>
                 </motion.div>
               )}
 
@@ -1227,7 +1244,7 @@ export default function ProjectDetail() {
             <div className="space-y-3 text-sm">
               <div className="flex justify-between items-center py-2 border-b border-border">
                 <span className="text-muted-foreground font-semibold">{t('projects.details.status')}</span>
-                <span className={cn("font-black", project.status === "Completed" ? "text-blue-400" : "text-yellow-400")}>{project.status}</span>
+                <span className={cn("font-black", project.status.en === "Completed" ? "text-blue-400" : "text-yellow-400")}>{project.status.en === 'Completed' ? t('projects.details.statusCompleted') : t('projects.details.statusInProgress')}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-border">
                 <span className="text-muted-foreground font-semibold">{t('projects.details.year')}</span>
@@ -1235,11 +1252,11 @@ export default function ProjectDetail() {
               </div>
               <div className="flex justify-between items-center py-2 border-b border-border">
                 <span className="text-muted-foreground font-semibold">{t('projects.details.phase')}</span>
-                <span className="text-foreground font-black">{project.phase}</span>
+                <span className="text-foreground font-black">{getLocalized(project.phase)}</span>
               </div>
               <div className="flex justify-between items-center py-2">
                 <span className="text-muted-foreground font-semibold">{t('projects.details.type')}</span>
-                <span className="text-primary font-black">{project.type}</span>
+                <span className="text-primary font-black">{getLocalized(project.type)}</span>
               </div>
             </div>
           </div>
@@ -1338,12 +1355,12 @@ export default function ProjectDetail() {
                 {/* Details side */}
                 <div className="flex-1 p-4 flex flex-col gap-1.5 min-w-0">
                   <span className="text-[10px] font-black tracking-widest uppercase text-primary block">
-                    {rel.categories[0]}
+                    {getLocalized(rel.categories[0])}
                   </span>
                   <h3 className="font-black text-lg group-hover:text-primary transition-colors duration-200 leading-tight">
-                    {rel.title}
+                    {getLocalized(rel.title)}
                   </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{rel.description}</p>
+                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{getLocalized(rel.description)}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {rel.tech.slice(0, 3).map(t => (
                       <span key={t} className="px-2 py-0.5 text-[10px] font-bold bg-primary/10 text-primary rounded-lg border border-primary/20">
@@ -1486,7 +1503,7 @@ export default function ProjectDetail() {
                   {project.gallery[lightboxIdx] ? (
                     <img
                       src={`/${project.gallery[lightboxIdx]}`}
-                      alt={`${project.title} screenshot ${lightboxIdx + 1}`}
+                      alt={`${getLocalized(project.title)} screenshot ${lightboxIdx + 1}`}
                       className="absolute inset-0 w-full h-full object-contain"
                     />
                   ) : (
@@ -1495,7 +1512,7 @@ export default function ProjectDetail() {
                         {(lightboxIdx + 1).toString().padStart(2, '0')}
                       </span>
                       <span className="text-xs font-black tracking-widest uppercase text-white/30">
-                        {project.title} — Image {lightboxIdx + 1}
+                        {getLocalized(project.title)} — Image {lightboxIdx + 1}
                       </span>
                     </div>
                   )}
@@ -1547,7 +1564,7 @@ export default function ProjectDetail() {
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-black uppercase tracking-widest text-foreground">Key Features</span>
+                  <span className="text-sm font-black uppercase tracking-widest text-foreground">{t('projects.details.keyFeatures')}</span>
                   <span className="bg-primary/15 text-primary text-[10px] font-black px-2 py-0.5 rounded-lg border border-primary/25">{features.length}</span>
                 </div>
                 <button
@@ -1599,8 +1616,8 @@ export default function ProjectDetail() {
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-black uppercase tracking-widest text-foreground">Changelog</span>
-                  <span className="bg-primary/15 text-primary text-[10px] font-black px-2 py-0.5 rounded-lg border border-primary/25">{changelog.length} releases</span>
+                  <span className="text-sm font-black uppercase tracking-widest text-foreground">{t('projects.details.changelog')}</span>
+                  <span className="bg-primary/15 text-primary text-[10px] font-black px-2 py-0.5 rounded-lg border border-primary/25">{changelog.length} {t('projects.details.releases')}</span>
                 </div>
                 <button
                   onClick={() => setChangelogModalOpen(false)}
@@ -1669,7 +1686,7 @@ export default function ProjectDetail() {
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-border shrink-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-black uppercase tracking-widest text-foreground">Updates</span>
+                  <span className="text-sm font-black uppercase tracking-widest text-foreground">{t('projects.details.updates')}</span>
                   <span className="bg-primary/15 text-primary text-[10px] font-black px-2 py-0.5 rounded-lg border border-primary/25">{updates.length}</span>
                 </div>
                 <button

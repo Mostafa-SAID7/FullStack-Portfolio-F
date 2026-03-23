@@ -101,6 +101,7 @@ export interface TranslationKeys {
       sourceCode: string;
       trending: string;
       latest: string;
+      status: string;
     };
     experience: {
       title: string;
@@ -184,6 +185,37 @@ export interface TranslationKeys {
       devops: string;
       seeAllReleases: string;
       seeAllUpdates: string;
+      viewProject: string;
+      share: string;
+      views: string;
+      comments: string;
+      reply: string;
+      replies: string;
+      hide: string;
+      writeReply: string;
+      tools: string;
+      releases: string;
+      status: string;
+      // image tabs
+      tabProduction: string;
+      tabWireframe: string;
+      tabBase: string;
+      tabSketching: string;
+      // base sub-tabs
+      tabLogo: string;
+      tabPalette: string;
+      tabTypography: string;
+      tabSpacing: string;
+      // status values
+      statusCompleted: string;
+      statusInProgress: string;
+      // 404
+      notFound: string;
+      backToProjects: string;
+      // toasts
+      commentPosted: string;
+      linkCopied: string;
+      likedProject: string;
     };
     sort: {
       latest: string;
