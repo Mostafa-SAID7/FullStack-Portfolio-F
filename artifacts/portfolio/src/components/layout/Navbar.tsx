@@ -6,8 +6,9 @@ import {
   Bell, Heart, Eye, MessageCircle, Star, Info, CheckCheck
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { PERSONAL_INFO, NOTIFICATIONS } from '@/lib/mock-data';
+import { PERSONAL_INFO, NOTIFICATIONS } from '@/data';
 import { useTheme, useLang } from '@/App';
+import { useTranslation } from '@/hooks/use-translation';
 import { toast } from 'sonner';
 
 const NAV_LINKS = [
@@ -34,7 +35,15 @@ export function Navbar() {
   const [notifications, setNotifications] = useState(NOTIFICATIONS);
   const { isDark, toggleTheme } = useTheme();
   const { lang, toggleLang } = useLang();
+  const { t, translations, getLocalized } = useTranslation();
   const notifRef = useRef<HTMLDivElement>(null);
+
+  const NAV_LINKS_TRANSLATED = [
+    { href: "/", label: t('nav.home') },
+    { href: "/education", label: t('nav.education') },
+    { href: "/projects", label: t('nav.projects') },
+    { href: "/blog", label: t('nav.blog') },
+  ];
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
@@ -85,13 +94,13 @@ export function Navbar() {
               <Code2 className="w-5 h-5" />
             </div>
             <span className="font-display font-black text-xl tracking-tight text-foreground">
-              {PERSONAL_INFO.name.split(' ')[0]}<span className="text-primary">.</span>
+              M.Said<span className="text-primary">.</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-7">
-            {NAV_LINKS.map((link) => {
+            {NAV_LINKS_TRANSLATED.map((link) => {
               const isActive = location === link.href || (link.href !== '/' && location.startsWith(link.href));
               return (
                 <Link
@@ -197,7 +206,7 @@ export function Navbar() {
 
             {/* CTA */}
             <Link href="/contact" className="hidden md:flex btn-primary text-sm py-2 px-4">
-              Hire Me
+              {t('home.hero.cta.hireMe')}
             </Link>
 
             {/* Mobile Menu Toggle */}
@@ -221,7 +230,7 @@ export function Navbar() {
             className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-1">
-              {NAV_LINKS.map((link) => {
+              {NAV_LINKS_TRANSLATED.map((link) => {
                 const isActive = location === link.href;
                 return (
                   <Link
@@ -239,7 +248,7 @@ export function Navbar() {
                 );
               })}
               <Link href="/contact" className="block mt-2 btn-primary text-center text-sm">
-                Hire Me
+                {t('home.hero.cta.hireMe')}
               </Link>
             </div>
           </motion.div>

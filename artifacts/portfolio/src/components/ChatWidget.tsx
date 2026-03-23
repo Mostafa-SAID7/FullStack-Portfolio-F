@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Minimize2 } from 'lucide-react';
-import { PERSONAL_INFO } from '@/lib/mock-data';
-import imgProfile from '@assets/pixverse_i2i_ori_8c0ae988-f11b-4642-881b-88ebf280502b_1774117165748.jpg';
+import { PERSONAL_INFO } from '@/data';
+import { useTranslation } from '@/hooks/use-translation';
+const imgProfile = '/attachments/profile.jpg';
 
 interface Message {
   id: number;
@@ -43,6 +44,7 @@ interface ChatWidgetProps {
 }
 
 export function ChatWidget({ open, onClose }: ChatWidgetProps) {
+  const { getLocalized } = useTranslation();
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -101,7 +103,7 @@ export function ChatWidget({ open, onClose }: ChatWidgetProps) {
               <img src={imgProfile} alt="M.Said" className="w-full h-full object-cover object-top" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-black text-sm leading-none truncate">{PERSONAL_INFO.name}</p>
+              <p className="font-black text-sm leading-none truncate">{getLocalized(PERSONAL_INFO.name)}</p>
               <p className="text-xs text-primary-foreground/70 mt-0.5 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-300 inline-block" />
                 Online now

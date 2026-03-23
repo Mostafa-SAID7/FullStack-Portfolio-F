@@ -3,18 +3,20 @@ import { Link } from 'wouter';
 import { motion, type Variants } from 'framer-motion';
 import { MessageCircle, Terminal, ChevronRight, Github, Linkedin, Eye, Code2, ArrowRight, ArrowUpRight, Flame, ExternalLink } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
-import { PERSONAL_INFO, SKILLS, SERVICES, PROJECTS, EXPERIENCE } from '@/lib/mock-data';
+import { useTranslation } from '@/hooks/use-translation';
+import { PERSONAL_INFO, SKILLS, SERVICES, PROJECTS, EXPERIENCE } from '@/data';
 import { ChatWidget } from '@/components/ChatWidget';
 import { Lightbox } from '@/components/ui/lightbox';
 import { useTheme } from '@/App';
+import { cn } from '@/lib/utils';
 
-import imgAsp from '@assets/14779d4968d4999239dc8264fdd026cc-removebg-preview_1774115975335.png';
-import imgAngular from '@assets/e6f3204bd34862cd764314637857e193-removebg-preview_1774115975339.png';
-import imgSql from '@assets/1cfc4a8ce39794c8e21e0c6d439f1f97-removebg-preview_1774115975328.png';
-import imgJs from '@assets/6d60ecf9ab52a54117a67e91b555482a-removebg-preview_1774115975333.png';
-import imgHtml from '@assets/78ba4f00554f48fdf46b813f832fd45a-removebg-preview_1774115975331.png';
-import imgCss from '@assets/050d237bb2c8c6b4bf58e67a6f7842b1-removebg-preview_1774115975320.png';
-import imgProfile from '@assets/pixverse_i2i_ori_8c0ae988-f11b-4642-881b-88ebf280502b_1774117165748.jpg';
+const imgAsp     = '/icons/asp.png';
+const imgAngular = '/icons/angular.png';
+const imgSql     = '/icons/sql.png';
+const imgJs      = '/icons/js.png';
+const imgHtml    = '/icons/html.png';
+const imgCss     = '/icons/css.png';
+const imgProfile = '/attachments/profile.jpg';
 
 const SKILL_ICONS: Record<string, string> = {
   asp: imgAsp,
@@ -75,7 +77,8 @@ const SOCIAL_ICONS = [
 ];
 
 export default function Home() {
-  const typedText = useTypewriter(PERSONAL_INFO.titles);
+  const { t, translations, lang, getLocalized, isRTL } = useTranslation();
+  const typedText = useTypewriter(getLocalized(PERSONAL_INFO.titles));
   const [chatOpen, setChatOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const { isDark } = useTheme();
@@ -100,32 +103,32 @@ export default function Home() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
                 </span>
-                Available for new opportunities
+                {t('home.hero.availability')}
               </motion.div>
 
               <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-black leading-tight">
-                Hi, I'm <span className="text-foreground">{PERSONAL_INFO.name}</span>
+                {t('home.hero.greeting')} <span className="text-foreground">{getLocalized(PERSONAL_INFO.name)}</span>
                 <br />
                 <span className="text-gradient h-[1.2em] inline-block">{typedText}</span>
                 <span className="animate-pulse text-primary">_</span>
               </motion.h1>
 
               <motion.p variants={itemVariants} className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
-                {PERSONAL_INFO.bio}
+                {getLocalized(PERSONAL_INFO.bio)}
               </motion.p>
 
               {/* Buttons + Social — visible only on mobile (hidden on lg+, shown in right panel on desktop) */}
               <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 lg:hidden">
                 <button onClick={() => setChatOpen(true)} className="btn-primary flex items-center gap-2 text-sm px-6 py-3">
-                  <MessageCircle className="w-4 h-4" /> Let's Chat
+                  <MessageCircle className="w-4 h-4" /> {t('home.hero.cta.contactMe')}
                 </button>
                 <button onClick={() => setCvOpen(true)} className="btn-outline flex items-center gap-2 text-sm px-4 py-3">
-                  <Eye className="w-4 h-4" /> View My CV
+                  <Eye className="w-4 h-4" /> {t('home.hero.cta.downloadCV')}
                 </button>
               </motion.div>
 
               <motion.div variants={itemVariants} className="flex items-center gap-3 lg:hidden">
-                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mr-1">Follow me</span>
+                <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mr-1">{t('contact.social.followMe')}</span>
                 {SOCIAL_ICONS.map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
                     className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
@@ -141,7 +144,7 @@ export default function Home() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {PERSONAL_INFO.stats.map((stat, i) => (
                 <motion.div
-                  key={stat.label}
+                  key={getLocalized(stat.label)}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -153,9 +156,9 @@ export default function Home() {
                     backgroundSize: '16px 16px',
                   }}
                 >
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{stat.label.split(' ')[0]}</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{getLocalized(stat.label).split(' ')[0]}</span>
                   <span className="text-4xl md:text-5xl font-black text-primary leading-none">{stat.value}+</span>
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{stat.label.split(' ').slice(1).join(' ')}</span>
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.18em]">{getLocalized(stat.label).split(' ').slice(1).join(' ')}</span>
                 </motion.div>
               ))}
             </div>
@@ -164,14 +167,14 @@ export default function Home() {
           {/* Skills */}
           <section className="py-10">
             <div className="text-center mb-8">
-              <h2 className="text-3xl md:text-4xl font-black mb-4">Technical <span className="text-gradient">Arsenal</span></h2>
-              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Tools and technologies I use to bring ideas to life.</p>
+              <h2 className="text-3xl md:text-4xl font-black mb-4">{t('home.skills.technicalArsenal').split(' ')[0]} <span className="text-gradient">{t('home.skills.technicalArsenal').split(' ')[1]}</span></h2>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{t('home.skills.toolsDescription')}</p>
             </div>
 
             <div className="grid grid-cols-3 md:grid-cols-6 gap-4 max-w-3xl mx-auto">
               {SKILLS.map((skill, i) => (
                 <motion.div
-                  key={skill.name}
+                  key={getLocalized(skill.name)}
                   initial={{ opacity: 0, scale: 0.6, y: 20 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -182,18 +185,18 @@ export default function Home() {
                   <div className="w-16 h-16 flex items-center justify-center rounded-2xl bg-secondary/60 border border-border p-2 shadow-sm">
                     <img
                       src={SKILL_ICONS[skill.iconKey]}
-                      alt={skill.name}
+                      alt={getLocalized(skill.name)}
                       className="w-full h-full object-contain drop-shadow-sm"
                     />
                   </div>
-                  <span className="text-[11px] font-semibold text-muted-foreground text-center leading-tight">{skill.name}</span>
+                  <span className="text-[11px] font-semibold text-muted-foreground text-center leading-tight">{getLocalized(skill.name)}</span>
                 </motion.div>
               ))}
             </div>
 
             <div className="mt-8 text-center">
               <Link href="/education" className="btn-outline inline-flex items-center gap-2 text-sm">
-                See my educational background <ChevronRight className="w-4 h-4" />
+                {t('home.skills.educationalBackground')} <ChevronRight className="w-4 h-4" />
               </Link>
             </div>
           </section>
@@ -208,7 +211,7 @@ export default function Home() {
               className="flex items-center gap-3 mb-10"
             >
               <div className="w-1 h-7 rounded-full bg-primary" />
-              <h2 className="text-2xl md:text-3xl font-black">What I Do</h2>
+              <h2 className="text-2xl md:text-3xl font-black">{t('home.services.title')}</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -221,7 +224,7 @@ export default function Home() {
                 ];
                 return (
                   <motion.div
-                    key={service.title}
+                    key={getLocalized(service.title)}
                     initial={{ opacity: 0, x: directions[i].x, y: directions[i].y }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
                     viewport={{ once: true }}
@@ -242,8 +245,8 @@ export default function Home() {
 
                     {/* Text */}
                     <div>
-                      <h3 className="font-bold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors duration-200 flex items-center gap-2"><span className="inline-block w-6 h-0.5 bg-primary shrink-0" />{service.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
+                      <h3 className="font-bold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors duration-200 flex items-center gap-2"><span className="inline-block w-6 h-0.5 bg-primary shrink-0" />{getLocalized(service.title)}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{getLocalized(service.description)}</p>
                     </div>
                   </motion.div>
                 );
@@ -263,21 +266,8 @@ export default function Home() {
                 className="flex items-center gap-3"
               >
                 <div className="w-1 h-7 rounded-full bg-primary" />
-                <h2 className="text-2xl md:text-3xl font-black">Featured Projects</h2>
+                <h2 className="text-2xl md:text-3xl font-black">{t('home.projects.title')}</h2>
               </motion.div>
-              <motion.a
-                href="https://github.com/Mostafa-SAID7"
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                whileHover={{ x: 4 }}
-                className="flex items-center gap-1.5 text-xs font-bold tracking-widest text-muted-foreground hover:text-primary transition-colors uppercase mt-1"
-              >
-                View Github <ArrowRight className="w-3.5 h-3.5" />
-              </motion.a>
             </div>
             <motion.p
               initial={{ opacity: 0 }}
@@ -286,7 +276,7 @@ export default function Home() {
               transition={{ delay: 0.15 }}
               className="text-sm text-muted-foreground mb-10 pl-4"
             >
-              Some of the works I am most proud of
+              {t('home.projects.description')}
             </motion.p>
 
             {/* Cards */}
@@ -322,20 +312,6 @@ export default function Home() {
 
                     {/* Hover action icons */}
                     <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-                      <motion.a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        whileHover={{ scale: 1.12, y: -2 }}
-                        whileTap={{ scale: 0.95 }}
-                        initial={{ y: 8, opacity: 0 }}
-                        whileInView={{ y: 0, opacity: 1 }}
-                        onClick={(e) => e.stopPropagation()}
-                        className="w-10 h-10 rounded-xl flex items-center justify-center bg-background/90 backdrop-blur-sm border border-border text-foreground hover:text-primary hover:border-primary/50 shadow-lg transition-colors"
-                        title="View on GitHub"
-                      >
-                        <Github className="w-4 h-4" />
-                      </motion.a>
                       <motion.a
                         href={project.liveUrl}
                         target="_blank"
@@ -374,7 +350,7 @@ export default function Home() {
                           transition={{ delay: i * 0.15 + 0.3, type: "spring" }}
                           className="flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-primary text-white uppercase tracking-wider"
                         >
-                          Trending <Flame className="w-3 h-3" />
+                          {t('home.projects.trending')} <Flame className="w-3 h-3" />
                         </motion.span>
                       )}
                       {project.badge === 'Featured' && (
@@ -385,7 +361,7 @@ export default function Home() {
                           transition={{ delay: i * 0.15 + 0.3, type: "spring" }}
                           className="flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-lg bg-blue-600 text-white uppercase tracking-wider"
                         >
-                          Latest <ArrowUpRight className="w-3 h-3" />
+                          {t('home.projects.latest')} <ArrowUpRight className="w-3 h-3" />
                         </motion.span>
                       )}
                       <motion.span
@@ -461,7 +437,7 @@ export default function Home() {
                   whileTap={{ scale: 0.97 }}
                   className="btn-primary inline-flex items-center gap-2 text-sm uppercase tracking-widest"
                 >
-                  View All Projects <ArrowRight className="w-4 h-4" />
+                  {t('home.projects.viewAll')} <ArrowRight className="w-4 h-4" />
                 </motion.span>
               </Link>
             </motion.div>
@@ -477,7 +453,7 @@ export default function Home() {
               className="flex items-center gap-3 mb-8"
             >
               <div className="w-1 h-7 rounded-full bg-primary" />
-              <h2 className="text-2xl md:text-3xl font-black">Latest Experience</h2>
+              <h2 className="text-2xl md:text-3xl font-black">{t('home.experience.title')}</h2>
             </motion.div>
 
             <div className="space-y-4">
@@ -500,7 +476,7 @@ export default function Home() {
 
                   {/* Content */}
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold text-sm text-foreground mb-1">{exp.title}</p>
+                    <p className="font-bold text-sm text-foreground mb-1">{getLocalized(exp.title)}</p>
                     <div className="flex items-center gap-1.5 text-xs text-muted-foreground flex-wrap">
                       {exp.tags.map((tag, ti) => (
                         <span key={tag} className="flex items-center gap-1.5">
@@ -533,12 +509,18 @@ export default function Home() {
 
         {/* ── RIGHT: Fixed Sidebar ── */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.92, rotate: -4 }}
+          initial={{ opacity: 0, scale: 0.92, rotate: isRTL ? 4 : -4 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ duration: 0.8, type: "spring" }}
-          className="hidden lg:flex flex-col gap-4 w-80 xl:w-96 fixed top-24 right-4 xl:right-8 z-40 h-fit"
+          className={cn(
+            "hidden lg:flex flex-col gap-4 w-80 xl:w-96 fixed top-24 z-40 h-fit",
+            isRTL ? "left-4 xl:left-8" : "right-4 xl:right-8"
+          )}
         >
-          <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl rotate-3 blur-2xl -z-10" />
+          <div className={cn(
+            "absolute -inset-4 bg-gradient-to-tr from-primary/20 to-primary/5 rounded-3xl blur-2xl -z-10",
+            isRTL ? "-rotate-3" : "rotate-3"
+          )} />
 
           {/* Profile Image */}
           <motion.div
@@ -579,7 +561,7 @@ export default function Home() {
                 }}
                 transition={{ delay: 0.04, type: 'spring', stiffness: 260, damping: 22 }}
               >
-                Let's Build Together
+                {t('home.hero.cta.contactMe')}
               </motion.p>
               <motion.div
                 className="flex items-center gap-2 text-primary text-[11px] font-bold tracking-[0.18em] uppercase"
@@ -590,7 +572,7 @@ export default function Home() {
                 transition={{ delay: 0.1, type: 'spring', stiffness: 260, damping: 22 }}
               >
                 <span className="w-5 h-px bg-primary rounded-full" />
-                Available for new work
+                {t('home.hero.subtitle')}
                 <span className="w-5 h-px bg-primary rounded-full" />
               </motion.div>
             </div>
@@ -617,9 +599,9 @@ export default function Home() {
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
               </div>
             </div>
-            <p className="opacity-60 mb-1">~ % npm run dev</p>
-            <p className="opacity-60 mb-1">{'>'} starting server...</p>
-            <p className="text-green-400">{'>'} ready on port 3000</p>
+            <p className="opacity-60 mb-1">{t('terminal.npmRunDev')}</p>
+            <p className="opacity-60 mb-1">{t('terminal.startingServer')}</p>
+            <p className="text-green-400">{t('terminal.readyOnPort')}</p>
           </motion.div>
 
           {/* Social Icons */}
@@ -648,13 +630,13 @@ export default function Home() {
               onClick={() => setChatOpen(true)}
               className="btn-primary flex-1 flex items-center justify-center gap-2 text-sm py-2.5"
             >
-              <MessageCircle className="w-4 h-4" /> Let's Chat
+              <MessageCircle className="w-4 h-4" /> {t('home.hero.cta.contactMe')}
             </button>
             <button
               onClick={() => setCvOpen(true)}
               className="btn-outline flex items-center justify-center gap-2 text-sm py-2.5 px-4"
             >
-              <Eye className="w-4 h-4" /> View My CV
+              <Eye className="w-4 h-4" /> {t('home.hero.cta.downloadCV')}
             </button>
           </motion.div>
         </motion.div>

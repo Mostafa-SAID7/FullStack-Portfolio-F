@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -27,6 +28,7 @@
 
   --font-sans: 'DM Sans', sans-serif;
   --font-display: 'Outfit', sans-serif;
+  --font-arabic: 'Cairo', 'Tajawal', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -81,9 +83,110 @@
   --ring: 0 84% 50%;
 }
 
+/* ── RTL SUPPORT ─────────────────────────────────── */
+[dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  font-family: var(--font-arabic);
+}
+
+/* RTL-specific animations */
+[dir="rtl"] .animate-slide-in-left {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+[dir="rtl"] .animate-slide-in-right {
+  animation: slide-in-left 0.3s ease-out;
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* RTL-specific margins and paddings */
+[dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .mr-auto { margin-right: 0; margin-left: auto; }
+[dir="rtl"] .text-left { text-align: right; }
+[dir="rtl"] .text-right { text-align: left; }
+
+/* RTL text spacing improvements */
+[dir="rtl"] p,
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  line-height: 1.8;
+  word-spacing: 0.1em;
+}
+
+[dir="rtl"] .text-sm {
+  line-height: 1.7;
+}
+
+[dir="rtl"] .text-xs {
+  line-height: 1.6;
+}
+
+/* Better Arabic text rendering */
+[dir="rtl"] {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Force RTL text direction for Arabic content */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] div {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: embed;
+}
+
+/* Ensure proper text flow for mixed content */
+[dir="rtl"] .text-content {
+  direction: rtl;
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+
+/* RTL-specific transforms */
+[dir="rtl"] .rotate-180 { transform: rotate(0deg); }
+[dir="rtl"] .scale-x-flip { transform: scaleX(1); }
+
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
+}
+
+[dir="rtl"] .animate-marquee {
+  animation: marquee-rtl 20s linear infinite;
 }
 
 @layer base {
@@ -94,10 +197,26 @@
     @apply bg-background text-foreground antialiased transition-colors duration-300;
     font-family: 'DM Sans', sans-serif;
   }
+  
+  [dir="rtl"] body {
+    font-family: var(--font-arabic);
+  }
+  
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', sans-serif;
     @apply tracking-tight;
   }
+  
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6 {
+    font-family: var(--font-arabic);
+    @apply tracking-normal;
+  }
+  
   *:focus-visible {
     @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background rounded-xl;
   }
@@ -126,6 +245,37 @@
   }
   .font-display {
     font-family: 'Outfit', sans-serif;
+  }
+  
+  [dir="rtl"] .font-display {
+    font-family: var(--font-arabic);
+  }
+  
+  /* RTL-specific utilities */
+  .rtl\:text-right {
+    text-align: right;
+  }
+  
+  .rtl\:text-left {
+    text-align: left;
+  }
+  
+  .rtl\:ml-auto {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  
+  .rtl\:mr-auto {
+    margin-right: auto;
+    margin-left: 0;
+  }
+  
+  .rtl\:rotate-180 {
+    transform: rotate(180deg);
+  }
+  
+  .rtl\:scale-x-flip {
+    transform: scaleX(-1);
   }
 }
 

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { useTranslation } from '@/hooks/use-translation';
 
 interface PageHeaderProps {
   badge?: string;
@@ -39,15 +40,25 @@ export default function PageHeader({
   size = 'md',
   className,
 }: PageHeaderProps) {
+  const { isRTL } = useTranslation();
   const isCenter = align === 'center';
 
   return (
-    <div className={cn(isCenter ? 'text-center' : 'text-left', 'mb-16', className)}>
+    <div className={cn(
+      isCenter ? 'text-center' : isRTL ? 'text-right' : 'text-left', 
+      'mb-16', 
+      className
+    )}>
       {badge && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className={cn('mb-6', isCenter && 'flex justify-center')}
+          className={cn(
+            'mb-6', 
+            isCenter && 'flex justify-center',
+            !isCenter && isRTL && 'flex justify-end',
+            !isCenter && !isRTL && 'flex justify-start'
+          )}
         >
           <span className="inline-flex items-center border border-primary/60 text-primary text-xs font-black tracking-[0.2em] px-5 py-2 rounded-xl uppercase">
             {badge}
@@ -72,6 +83,8 @@ export default function PageHeader({
           className={cn(
             'text-muted-foreground text-lg leading-relaxed',
             isCenter && 'max-w-2xl mx-auto',
+            !isCenter && isRTL && 'text-right',
+            !isCenter && !isRTL && 'text-left'
           )}
         >
           {subtitle}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, HTMLMotionProps } from 'framer-motion';
 import { X, Download, Mail, Phone, MapPin, Linkedin, Globe } from 'lucide-react';
 
 interface LightboxProps {
@@ -37,8 +37,8 @@ export function Lightbox({ open, onClose }: LightboxProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            onClick={onClose}
             className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm"
+            onClick={onClose}
           />
 
           {/* Panel */}
@@ -50,7 +50,7 @@ export function Lightbox({ open, onClose }: LightboxProps) {
             transition={{ type: 'spring', stiffness: 300, damping: 28 }}
             className="fixed inset-4 md:inset-8 lg:inset-12 z-[201] flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-border bg-background"
             style={{ boxShadow: '0 8px 64px rgba(220,38,38,0.18), 0 2px 24px rgba(0,0,0,0.4)' }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e: React.MouseEvent) => e.stopPropagation()}
           >
             {/* Header bar */}
             <div className="flex items-center gap-3 px-5 py-3.5 border-b border-border bg-background/95 backdrop-blur-sm shrink-0">
@@ -58,7 +58,7 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                 Curriculum Vitae — Mostafa Samir
               </span>
               <a
-                href="/cv.pdf"
+                href="/attachments/cv.pdf"
                 download="Mostafa-Samir-CV.pdf"
                 className="flex items-center gap-1.5 text-xs font-bold text-primary hover:underline px-3 py-1.5 rounded-lg hover:bg-primary/10 transition-colors"
               >

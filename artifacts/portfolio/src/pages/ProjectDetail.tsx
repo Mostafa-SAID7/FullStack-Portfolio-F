@@ -8,9 +8,10 @@ import {
   Github, ChevronRight, ChevronLeft, ArrowLeft, Send, ChevronDown, ChevronUp, Code2, ArrowRight,
   CheckCircle2, Tag, Megaphone, X
 } from 'lucide-react';
-import { PROJECTS, PROJECT_COMMENTS } from '@/lib/mock-data';
+import { PROJECTS, PROJECT_COMMENTS } from '@/data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
+import { useTranslation } from '@/hooks/use-translation';
 import { TabNav } from '@/components/ui/tab-nav';
 
 type Reply = { id: number; author: string; avatar: string; time: string; text: string; likes: number };
@@ -561,6 +562,7 @@ function SketchLayout({ sections, activeSection }: { sections: string[]; activeS
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const { isDark } = useTheme();
+  const { t, getLocalized, isRTL } = useTranslation();
   const project = PROJECTS.find(p => p.slug === slug);
 
   const [liked, setLiked] = useState(false);
@@ -689,12 +691,12 @@ export default function ProjectDetail() {
         className="flex items-center justify-between mb-6"
       >
         <nav className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground">
-          <Link href="/projects" className="hover:text-primary transition-colors">Projects</Link>
+          <Link href="/projects" className="hover:text-primary transition-colors">{t('projects.title')}</Link>
           <ChevronRight className="w-3 h-3" />
           <span className="text-foreground">{project.title}</span>
         </nav>
         <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest">
-          <ArrowLeft className="w-4 h-4" /> Back to All Projects
+          <ArrowLeft className="w-4 h-4" /> {t('common.back')} {t('projects.allProjects')}
         </Link>
       </motion.div>
 
@@ -1056,7 +1058,7 @@ export default function ProjectDetail() {
           {/* Card header: centered tab nav */}
           <div className="flex items-center justify-center px-6 md:px-8 pt-6 pb-4 border-b border-border">
             <TabNav
-              tabs={['Description', 'Key Features', 'Changelog', 'Updates']}
+              tabs={[t('projects.details.description'), t('projects.details.keyFeatures'), t('projects.details.changelog'), t('projects.details.updates')]}
               active={activeOverviewTab}
               onChange={setActiveOverviewTab}
             />
@@ -1105,7 +1107,7 @@ export default function ProjectDetail() {
                       onClick={() => setFeaturesModalOpen(true)}
                       className="mt-4 flex items-center gap-2 text-xs font-black tracking-widest uppercase text-primary hover:text-primary/80 transition-colors border border-primary/30 hover:border-primary/60 px-4 py-2 rounded-xl bg-primary/5 hover:bg-primary/10"
                     >
-                      Show all
+                      {t('projects.details.showAll')}
                       <span className="bg-primary/20 text-primary px-1.5 py-0.5 rounded-md text-[10px]">{features.length}</span>
                     </button>
                   )}
@@ -1161,7 +1163,7 @@ export default function ProjectDetail() {
                       onClick={() => setChangelogModalOpen(true)}
                       className="flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-white bg-red-600 hover:bg-red-700 transition-colors px-4 py-2.5 rounded-xl"
                     >
-                      See all releases
+                      {t('projects.details.seeAllReleases')}
                       <span className="bg-white/20 text-white px-1.5 py-0.5 rounded-md text-[10px]">{changelog.length}</span>
                     </button>
                     </div>
@@ -1206,7 +1208,7 @@ export default function ProjectDetail() {
                       onClick={() => setUpdatesModalOpen(true)}
                       className="mt-4 w-full flex items-center justify-center gap-2 text-xs font-black tracking-widest uppercase text-muted-foreground hover:text-primary transition-colors border border-border hover:border-primary/40 px-4 py-2.5 rounded-xl hover:bg-primary/5"
                     >
-                      See all updates
+                      {t('projects.details.seeAllUpdates')}
                       <span className="bg-muted text-muted-foreground px-1.5 py-0.5 rounded-md text-[10px]">{updates.length}</span>
                     </button>
                   )}
@@ -1221,22 +1223,22 @@ export default function ProjectDetail() {
               backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
               backgroundSize: '16px 16px',
             }}>
-            <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Project Details</h3>
+            <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">{t('projects.details.projectDetails')}</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between items-center py-2 border-b border-border">
-                <span className="text-muted-foreground font-semibold">Status</span>
+                <span className="text-muted-foreground font-semibold">{t('projects.details.status')}</span>
                 <span className={cn("font-black", project.status === "Completed" ? "text-blue-400" : "text-yellow-400")}>{project.status}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-border">
-                <span className="text-muted-foreground font-semibold">Year</span>
+                <span className="text-muted-foreground font-semibold">{t('projects.details.year')}</span>
                 <span className="text-foreground font-black">{project.year}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-border">
-                <span className="text-muted-foreground font-semibold">Phase</span>
+                <span className="text-muted-foreground font-semibold">{t('projects.details.phase')}</span>
                 <span className="text-foreground font-black">{project.phase}</span>
               </div>
               <div className="flex justify-between items-center py-2">
-                <span className="text-muted-foreground font-semibold">Type</span>
+                <span className="text-muted-foreground font-semibold">{t('projects.details.type')}</span>
                 <span className="text-primary font-black">{project.type}</span>
               </div>
             </div>
@@ -1246,13 +1248,13 @@ export default function ProjectDetail() {
               backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
               backgroundSize: '16px 16px',
             }}>
-            <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Tech Stack</h3>
+            <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">{t('projects.details.techStack')}</h3>
             {project.techStack ? (
               <div className="flex flex-col gap-2">
                 {([
-                  { label: 'Frontend', items: project.techStack.frontend },
-                  { label: 'Backend', items: project.techStack.backend },
-                  { label: 'DevOps', items: project.techStack.devops },
+                  { label: t('projects.details.frontend'), items: project.techStack.frontend },
+                  { label: t('projects.details.backend'), items: project.techStack.backend },
+                  { label: t('projects.details.devops'), items: project.techStack.devops },
                 ] as { label: string; items: string[] }[])
                   .filter(cat => cat.items.length > 0)
                   .map((cat) => (
@@ -1287,7 +1289,7 @@ export default function ProjectDetail() {
         >
           <div className="flex items-center gap-3 mb-8">
             <div className="w-1 h-7 rounded-full bg-primary" />
-            <h2 className="text-2xl font-black uppercase tracking-widest">Related Projects</h2>
+            <h2 className="text-2xl font-black uppercase tracking-widest">{t('projects.details.relatedProjects')}</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -1353,7 +1355,7 @@ export default function ProjectDetail() {
                     href={`/projects/${rel.slug}`}
                     className="flex items-center gap-1.5 text-[11px] font-black text-primary uppercase tracking-widest hover:gap-3 transition-all duration-200 w-fit mt-1"
                   >
-                    View Project <ArrowRight className="w-3.5 h-3.5" />
+                    {t('projects.details.viewProject')} <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </motion.div>
@@ -1373,7 +1375,7 @@ export default function ProjectDetail() {
         <div className="flex items-center gap-3 mb-8">
           <div className="w-1 h-7 rounded-full bg-primary" />
           <h2 className="text-2xl font-black uppercase tracking-widest">
-            Comments <span className="text-primary">({comments.length})</span>
+            {t('common.comments')} <span className="text-primary">({comments.length})</span>
           </h2>
         </div>
 
@@ -1391,7 +1393,7 @@ export default function ProjectDetail() {
             <textarea
               value={commentText}
               onChange={e => setCommentText(e.target.value)}
-              placeholder="Share your thoughts about this project..."
+              placeholder={t('projects.details.shareThoughts')}
               rows={3}
               className="w-full bg-transparent border border-border rounded-xl px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors resize-none"
             />
@@ -1400,7 +1402,7 @@ export default function ProjectDetail() {
                 onClick={handleComment}
                 className="flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-white text-sm font-black hover:bg-primary/90 transition-colors"
               >
-                <Send className="w-3.5 h-3.5" /> Post Comment
+                <Send className="w-3.5 h-3.5" /> {t('projects.details.postComment')}
               </button>
             </div>
           </div>
@@ -1416,7 +1418,7 @@ export default function ProjectDetail() {
         ) : (
           <div className="text-center py-12 text-muted-foreground">
             <MessageCircle className="w-10 h-10 mx-auto mb-3 opacity-30" />
-            <p className="text-sm font-semibold">No comments yet. Be the first!</p>
+            <p className="text-sm font-semibold">{t('projects.details.noComments')}</p>
           </div>
         )}
       </motion.section>

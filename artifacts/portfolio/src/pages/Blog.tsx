@@ -7,11 +7,12 @@ import {
   Heart, Send, ChevronDown, ChevronUp, MessageCircle,
 } from 'lucide-react';
 import FilterToolbar from '@/components/ui/FilterToolbar';
-import Pagination from '@/components/ui/Pagination';
+import Pagination from '@/components/ui/pagination';
 import { toast } from 'sonner';
-import { BLOG_POSTS, BLOG_COMMENTS } from '@/lib/mock-data';
+import { BLOG_POSTS, BLOG_COMMENTS } from '@/data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
+import { useTranslation } from '@/hooks/use-translation';
 import SignatureSection from '@/components/ui/SignatureSection';
 import PageHeader from '@/components/layout/PageHeader';
 
@@ -164,6 +165,7 @@ function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean })
 /* ── Article Modal ── */
 function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => void; isDark: boolean }) {
   const [newComment, setNewComment] = useState('');
+  const { getLocalized } = useTranslation();
   const comments: Comment[] = BLOG_COMMENTS[post.id] ?? [];
   const postIndex = BLOG_POSTS.findIndex(p => p.id === post.id) + 1;
 
@@ -238,7 +240,7 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
                       <span key={tag} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">#{tag}</span>
                     ))}
                   </div>
-                  <h2 className="text-lg font-black leading-snug text-foreground">{post.title}</h2>
+                  <h2 className="text-lg font-black leading-snug text-foreground">{getLocalized(post.title)}</h2>
                   <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{post.date}</span>
                     <span className="text-border">•</span>
@@ -254,7 +256,7 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
 
               {/* Scrollable content */}
               <div className="overflow-y-auto flex-1 px-6 pb-5 space-y-3">
-                {post.content.split('\n\n').map((para, i) => (
+                {getLocalized(post.content).split('\n\n').map((para, i) => (
                   <p key={i} className="text-sm text-muted-foreground leading-relaxed">{para}</p>
                 ))}
               </div>
@@ -322,12 +324,20 @@ function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: () => vo
 /* ═══════════════════════════════════════════════════════ */
 export default function Blog() {
   const { isDark } = useTheme();
+  const { t, getLocalized } = useTranslation();
   const [search, setSearch]       = useState('');
   const [activeTag, setActiveTag] = useState('All');
   const [sort, setSort]           = useState('newest');
   const [page, setPage]           = useState(1);
   const [modal, setModal]         = useState<Post | null>(null);
   const [viewMode, setViewMode]   = useState<'grid' | 'list'>('grid');
+
+  const SORT_OPTIONS = [
+    { value: 'newest',   label: t('blog.sort.newest') },
+    { value: 'oldest',   label: t('blog.sort.oldest') },
+    { value: 'shortest', label: t('blog.sort.shortest') },
+    { value: 'longest',  label: t('blog.sort.longest') },
+  ];
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -339,11 +349,13 @@ export default function Blog() {
     let posts = [...BLOG_POSTS];
     if (search.trim()) {
       const q = search.toLowerCase();
-      posts = posts.filter(p =>
-        p.title.toLowerCase().includes(q) ||
-        p.excerpt.toLowerCase().includes(q) ||
-        p.tags.some(t => t.toLowerCase().includes(q))
-      );
+      posts = posts.filter(p => {
+        const title = getLocalized(p.title).toLowerCase();
+        const excerpt = getLocalized(p.excerpt).toLowerCase();
+        return title.includes(q) ||
+               excerpt.includes(q) ||
+               p.tags.some(t => t.toLowerCase().includes(q));
+      });
     }
     if (activeTag !== 'All') posts = posts.filter(p => p.tags.includes(activeTag));
     switch (sort) {
@@ -353,7 +365,7 @@ export default function Blog() {
       case 'longest':  posts.sort((a, b) => parseMinutes(b.readTime) - parseMinutes(a.readTime)); break;
     }
     return posts;
-  }, [search, activeTag, sort]);
+  }, [search, activeTag, sort, getLocalized]);
 
   const totalPages = Math.ceil(Math.max(filtered.length - 1, 0) / PER_PAGE);
   const featured   = filtered[0] ?? null;
@@ -365,9 +377,9 @@ export default function Blog() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 
       <PageHeader
-        title="Thoughts & Ideas"
-        highlight="Ideas"
-        subtitle="Writing about web development, architecture, and my journey in tech."
+        title={t('blog.title')}
+        highlight={t('blog.title')}
+        subtitle={t('blog.subtitle')}
       />
 
       {/* Featured Post */}
@@ -397,9 +409,9 @@ export default function Blog() {
                 </span>
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 leading-tight group-hover:text-primary transition-colors">
-                {featured.title}
+                {getLocalized(featured.title)}
               </h2>
-              <p className="text-muted-foreground text-lg mb-8 leading-relaxed">{featured.excerpt}</p>
+              <p className="text-muted-foreground text-lg mb-8 leading-relaxed">{getLocalized(featured.excerpt)}</p>
               <div className="mt-auto flex items-center justify-between">
                 <div className="flex gap-2 flex-wrap">
                   {featured.tags.map(tag => (
@@ -407,7 +419,7 @@ export default function Blog() {
                   ))}
                 </div>
                 <button className="flex items-center gap-2 text-foreground font-bold hover:text-primary transition-colors shrink-0">
-                  Read Article <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  {t('blog.readTime')} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
               </div>
             </div>
@@ -425,7 +437,7 @@ export default function Blog() {
       <FilterToolbar
         search={search}
         onSearch={v => { setSearch(v); resetPage(); }}
-        searchPlaceholder="Search articles…"
+        searchPlaceholder={t('blog.search.placeholder')}
         filterOptions={allTags.map(t => ({ value: t, label: t }))}
         activeFilter={activeTag}
         onFilter={v => { setActiveTag(v); resetPage(); }}
@@ -436,7 +448,7 @@ export default function Blog() {
         onViewMode={setViewMode}
         resultText={
           (search || activeTag !== 'All')
-            ? `${filtered.length} article${filtered.length !== 1 ? 's' : ''} found${search ? ` for "${search}"` : ''}${activeTag !== 'All' ? ` in #${activeTag}` : ''}`
+            ? `${filtered.length} ${t('blog.search.resultsFound')}${filtered.length !== 1 ? 's' : ''}${search ? ` ${t('blog.search.resultsFor')} "${search}"` : ''}${activeTag !== 'All' ? ` ${t('blog.search.resultsIn')} #${activeTag}` : ''}`
             : undefined
         }
       />
@@ -467,10 +479,10 @@ export default function Blog() {
                   </span>
                 </div>
                 <h3 className="text-xl font-black text-foreground mb-3 group-hover:text-primary transition-colors leading-snug">
-                  {post.title}
+                  {getLocalized(post.title)}
                 </h3>
                 <p className="text-muted-foreground text-sm mb-6 flex-1 line-clamp-3 leading-relaxed">
-                  {post.excerpt}
+                  {getLocalized(post.excerpt)}
                 </p>
                 <div className="mt-auto pt-4 border-t border-border flex items-center justify-between">
                   <div className="flex gap-2 flex-wrap">
@@ -507,9 +519,9 @@ export default function Blog() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-snug line-clamp-1 mb-1">
-                    {post.title}
+                    {getLocalized(post.title)}
                   </h3>
-                  <p className="text-muted-foreground text-xs line-clamp-1 leading-relaxed">{post.excerpt}</p>
+                  <p className="text-muted-foreground text-xs line-clamp-1 leading-relaxed">{getLocalized(post.excerpt)}</p>
                 </div>
                 <div className="hidden md:flex items-center gap-2 shrink-0">
                   {post.tags.slice(0, 2).map(tag => (
@@ -532,9 +544,9 @@ export default function Blog() {
       ) : (
         <div className="text-center py-20 text-muted-foreground">
           <Search className="w-10 h-10 mx-auto mb-3 opacity-30" />
-          <p className="font-semibold text-sm">No articles match your search.</p>
+          <p className="font-semibold text-sm">{t('blog.search.noResults')}</p>
           <button onClick={() => { setSearch(''); setActiveTag('All'); }} className="mt-3 text-primary text-sm font-bold hover:underline">
-            Clear filters
+            {t('blog.search.clearFilters')}
           </button>
         </div>
       )}
@@ -547,7 +559,7 @@ export default function Blog() {
     </div>
 
     <SignatureSection
-      quote="Ideas are the blueprints of tomorrow. I write to share the architecture of thought — bridging theory with the practice of modern engineering and creative design."
+      quote={t('signature.blog')}
     />
     </>
   );

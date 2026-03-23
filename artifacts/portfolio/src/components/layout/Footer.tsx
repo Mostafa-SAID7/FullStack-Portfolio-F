@@ -1,7 +1,9 @@
 import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
-import { PERSONAL_INFO } from '@/lib/mock-data';
+import { PERSONAL_INFO } from '@/data';
+import { useTranslation } from '@/hooks/use-translation';
 
 export function Footer() {
+  const { getLocalized, t } = useTranslation();
   const currentYear = new Date().getFullYear();
   const yearRange = currentYear > 2024 ? `2024-${currentYear}` : '2024';
 
@@ -12,7 +14,7 @@ export function Footer() {
 
           <div className="flex flex-col items-center md:items-start gap-2">
             <span className="font-display font-bold text-xl tracking-tight text-foreground">
-              {PERSONAL_INFO.name}<span className="text-primary">.</span>
+              {getLocalized(PERSONAL_INFO.name)}<span className="text-primary">.</span>
             </span>
             <p className="text-sm text-muted-foreground">
               &copy; {yearRange} All rights reserved.

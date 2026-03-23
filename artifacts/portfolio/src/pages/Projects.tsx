@@ -2,16 +2,17 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Eye, Flame, Star, Zap, Quote, MapPin, Calendar, X, Briefcase, Users } from "lucide-react";
-import { PROJECTS, EXPERIENCE, REFERENCES, BRANDS } from "@/lib/mock-data";
+import { PROJECTS, EXPERIENCE, REFERENCES, BRANDS } from "@/data";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/App";
+import { useTranslation } from "@/hooks/use-translation";
 import SignatureSection from "@/components/ui/SignatureSection";
 import PageHeader from "@/components/layout/PageHeader";
 
-const BADGE_CONFIG: Record<string, { label: string; icon: React.ReactNode; cls: string }> = {
-  Trending: { label: "Trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
-  Featured: { label: "Featured", icon: <Star  className="w-3 h-3" />, cls: "bg-yellow-500/20 text-yellow-400 border-yellow-500/40" },
-  Latest:   { label: "Latest",   icon: <Zap   className="w-3 h-3" />, cls: "bg-blue-500/20 text-blue-400 border-blue-500/40"   },
+const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: string }> = {
+  Trending: { key: "projects.badges.trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
+  Featured: { key: "projects.badges.featured", icon: <Star  className="w-3 h-3" />, cls: "bg-yellow-500/20 text-yellow-400 border-yellow-500/40" },
+  Latest:   { key: "projects.badges.latest",   icon: <Zap   className="w-3 h-3" />, cls: "bg-blue-500/20 text-blue-400 border-blue-500/40"   },
 };
 const PHASE_CONFIG: Record<string, string> = {
   Production: "border-green-500/40 text-green-400 bg-green-500/10",
@@ -26,6 +27,7 @@ const ticker = [...BRANDS, ...BRANDS];
 const PREVIEW = 2;
 
 function ExperienceCard({ exp, isDark }: { exp: typeof EXPERIENCE[0]; isDark: boolean }) {
+  const { getLocalized } = useTranslation();
   return (
     <div
       className="group relative p-5 rounded-2xl border border-border transition-all duration-300 hover:border-primary/40"
@@ -40,12 +42,12 @@ function ExperienceCard({ exp, isDark }: { exp: typeof EXPERIENCE[0]; isDark: bo
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 mb-1">
-            <h3 className="text-sm font-black uppercase tracking-wider text-foreground">{exp.title}</h3>
+            <h3 className="text-sm font-black uppercase tracking-wider text-foreground">{getLocalized(exp.title)}</h3>
             {exp.isNew && (
               <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-lg bg-primary/15 text-primary border border-primary/30">New</span>
             )}
           </div>
-          <p className="text-xs text-primary font-bold mb-3">@ {exp.company}</p>
+          <p className="text-xs text-primary font-bold mb-3">@ {getLocalized(exp.company)}</p>
           <div className="flex flex-wrap items-center gap-2">
             <span className="flex items-center gap-1 text-[10px] font-black text-muted-foreground">
               <Calendar className="w-3 h-3" /> {exp.period}
@@ -63,6 +65,7 @@ function ExperienceCard({ exp, isDark }: { exp: typeof EXPERIENCE[0]; isDark: bo
 }
 
 function ReferenceCard({ ref, isDark }: { ref: typeof REFERENCES[0]; isDark: boolean }) {
+  const { getLocalized } = useTranslation();
   return (
     <div
       className="group relative p-5 rounded-2xl border border-border transition-all duration-300 hover:border-primary/40"
@@ -75,14 +78,14 @@ function ReferenceCard({ ref, isDark }: { ref: typeof REFERENCES[0]; isDark: boo
       <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.4)' }} />
       <Quote className="w-5 h-5 text-primary/40 mb-3" />
-      <p className="text-sm text-muted-foreground leading-relaxed mb-4 italic">"{ref.text}"</p>
+      <p className="text-sm text-muted-foreground leading-relaxed mb-4 italic">"{getLocalized(ref.text)}"</p>
       <div className="flex items-center gap-3">
         <div className={cn("w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-black shrink-0", AVATAR_COLORS[ref.avatar] ?? 'bg-primary')}>
           {ref.avatar}
         </div>
         <div>
-          <p className="text-sm font-black text-foreground">{ref.name}</p>
-          <p className="text-[11px] text-primary font-semibold">{ref.title}</p>
+          <p className="text-sm font-black text-foreground">{getLocalized(ref.name)}</p>
+          <p className="text-[11px] text-primary font-semibold">{getLocalized(ref.title)}</p>
         </div>
       </div>
     </div>
@@ -144,6 +147,7 @@ function Modal({ open, onClose, title, icon, children }: {
 export default function Projects() {
   const [, navigate] = useLocation();
   const { isDark } = useTheme();
+  const { t, getLocalized } = useTranslation();
   const featured = PROJECTS.slice(0, 3);
 
   const [workModal, setWorkModal]  = useState(false);
@@ -155,9 +159,9 @@ export default function Projects() {
       {/* ── Hero ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <PageHeader
-          title="Selected Works"
-          highlight="Works"
-          subtitle="Professional portfolio and case studies from my journey in tech."
+          title={t('projects.title')}
+          highlight={t('projects.title')}
+          subtitle={t('projects.subtitle')}
         />
 
         {/* Cards grid */}
@@ -184,7 +188,7 @@ export default function Projects() {
                   <div className="flex flex-col items-end gap-1">
                     {badge && (
                       <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
-                        {badge.icon} {badge.label.toUpperCase()}
+                        {badge.icon} {t(badge.key).toUpperCase()}
                       </span>
                     )}
                     <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
@@ -219,7 +223,7 @@ export default function Projects() {
                   <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{project.description}</p>
                   <div className="pt-1">
                     <span className="inline-flex items-center gap-1.5 text-xs font-black text-primary uppercase tracking-widest group-hover:gap-2.5 transition-all">
-                      Project Insights <ArrowRight className="w-3.5 h-3.5" />
+                      {t('projects.details.projectInsights')} <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </div>
@@ -233,7 +237,7 @@ export default function Projects() {
             href="/projects/all"
             className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground rounded-xl font-black text-sm tracking-widest uppercase hover:bg-primary/90 transition-all duration-200 group shadow-lg shadow-primary/30"
           >
-            View All Projects
+            {t('projects.viewAll')}
             <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary-foreground/20 text-xs font-black group-hover:bg-primary-foreground/30 transition-colors">
               {PROJECTS.length}
             </span>
@@ -270,7 +274,7 @@ export default function Projects() {
           >
             <div className="flex items-center gap-3 mb-8">
               <div className="w-1 h-7 rounded-full bg-primary" />
-              <h2 className="text-2xl font-black uppercase tracking-widest">Work History</h2>
+              <h2 className="text-2xl font-black uppercase tracking-widest">{t('projects.details.workHistory')}</h2>
             </div>
 
             <div className="space-y-4 mb-4">
@@ -293,7 +297,7 @@ export default function Projects() {
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-border text-sm font-black text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200 group"
               >
                 <Briefcase className="w-4 h-4" />
-                View All
+                {t('projects.details.viewAll')}
                 <span className="flex items-center justify-center w-5 h-5 rounded-lg bg-primary/10 text-primary text-[10px] font-black group-hover:bg-primary group-hover:text-white transition-colors">
                   {EXPERIENCE.length}
                 </span>
@@ -310,7 +314,7 @@ export default function Projects() {
           >
             <div className="flex items-center gap-3 mb-8">
               <div className="w-1 h-7 rounded-full bg-primary" />
-              <h2 className="text-2xl font-black uppercase tracking-widest">References</h2>
+              <h2 className="text-2xl font-black uppercase tracking-widest">{t('projects.details.references')}</h2>
             </div>
 
             <div className="space-y-4 mb-4">
@@ -333,7 +337,7 @@ export default function Projects() {
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-border text-sm font-black text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200 group"
               >
                 <Users className="w-4 h-4" />
-                View All
+                {t('projects.details.viewAll')}
                 <span className="flex items-center justify-center w-5 h-5 rounded-lg bg-primary/10 text-primary text-[10px] font-black group-hover:bg-primary group-hover:text-white transition-colors">
                   {REFERENCES.length}
                 </span>
@@ -345,18 +349,18 @@ export default function Projects() {
       </div>
 
       <SignatureSection
-        quote="Every project is a new dimension to explore. I architect solutions with precision, turning complex problems into elegant, scalable systems that stand the test of time."
+        quote={t('signature.projects')}
       />
 
       {/* ── Work History Modal ── */}
-      <Modal open={workModal} onClose={() => setWorkModal(false)} title="Work History" icon={<Briefcase className="w-4 h-4" />}>
+      <Modal open={workModal} onClose={() => setWorkModal(false)} title={t('projects.details.workHistory')} icon={<Briefcase className="w-4 h-4" />}>
         {EXPERIENCE.map(exp => (
           <ExperienceCard key={exp.id} exp={exp} isDark={isDark} />
         ))}
       </Modal>
 
       {/* ── References Modal ── */}
-      <Modal open={refModal} onClose={() => setRefModal(false)} title="References" icon={<Users className="w-4 h-4" />}>
+      <Modal open={refModal} onClose={() => setRefModal(false)} title={t('projects.details.references')} icon={<Users className="w-4 h-4" />}>
         {REFERENCES.map(ref => (
           <ReferenceCard key={ref.id} ref={ref} isDark={isDark} />
         ))}

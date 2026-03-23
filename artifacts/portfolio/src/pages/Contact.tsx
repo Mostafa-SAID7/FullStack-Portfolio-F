@@ -7,6 +7,7 @@ import SignatureSection from '@/components/ui/SignatureSection';
 import { Send, Loader2, CheckCircle2, MapPin } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTheme } from '@/App';
+import { useTranslation } from '@/hooks/use-translation';
 import PageHeader from '@/components/layout/PageHeader';
 
 const contactSchema = z.object({
@@ -24,6 +25,7 @@ const labelClass = "block text-xs font-bold tracking-widest text-muted-foregroun
 
 export default function Contact() {
   const { isDark } = useTheme();
+  const { t, getLocalized } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -33,14 +35,14 @@ export default function Contact() {
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
-    const toastId = toast.loading('Sending your message...', { description: 'Please wait a moment.' });
+    const toastId = toast.loading(t('contact.form.sending'), { description: 'Please wait a moment.' });
     await new Promise(resolve => setTimeout(resolve, 1500));
     console.log('Form data:', data);
     setIsSubmitting(false);
     setIsSuccess(true);
     reset();
     toast.dismiss(toastId);
-    toast.success('Message sent!', { description: `Thanks ${data.name}, I'll get back to you soon.` });
+    toast.success(t('contact.form.sent'), { description: `Thanks ${data.name}, I'll get back to you soon.` });
     setTimeout(() => setIsSuccess(false), 5000);
   };
 
@@ -49,9 +51,9 @@ export default function Contact() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
 
       <PageHeader
-        title="Let's Collaborate"
-        highlight="Collaborate"
-        subtitle="Architecting the future through technical excellence and intentional design. Reach out to initiate the roadmap."
+        title={t('contact.title')}
+        highlight={t('contact.title')}
+        subtitle={t('contact.subtitle')}
       />
 
       {/* Map + Form */}
@@ -183,7 +185,7 @@ export default function Contact() {
                 <MapPin className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Location</p>
+                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">{t('contact.info.location')}</p>
                 <p className="text-sm text-foreground font-semibold group-hover:text-primary transition-colors duration-200">Gharbia Governorate, Egypt</p>
               </div>
             </a>
@@ -195,7 +197,7 @@ export default function Contact() {
                 <Send className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">Email</p>
+                <p className="text-xs text-muted-foreground font-bold uppercase tracking-widest">{t('contact.info.email')}</p>
                 <p className="text-sm text-foreground font-semibold group-hover:text-primary transition-colors duration-200">m.ssaid356@gmail.com</p>
               </div>
             </a>
@@ -215,35 +217,35 @@ export default function Contact() {
             }}>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className={labelClass}>Name</label>
-                <input {...register('name')} placeholder="YOUR NAME" className={inputClass} />
+                <label className={labelClass}>{t('contact.form.name')}</label>
+                <input {...register('name')} placeholder={t('contact.form.name').toUpperCase()} className={inputClass} />
                 {errors.name && <p className="text-primary text-xs mt-1 font-semibold">{errors.name.message}</p>}
               </div>
               <div>
-                <label className={labelClass}>Email</label>
-                <input {...register('email')} type="email" placeholder="YOUR@EMAIL.COM" className={inputClass} />
+                <label className={labelClass}>{t('contact.form.email')}</label>
+                <input {...register('email')} type="email" placeholder={t('contact.form.email').toUpperCase()} className={inputClass} />
                 {errors.email && <p className="text-primary text-xs mt-1 font-semibold">{errors.email.message}</p>}
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className={labelClass}>Phone</label>
-                <input {...register('phone')} placeholder="CONTACT-FORM-PHONE" className={inputClass} />
+                <label className={labelClass}>{t('contact.info.phone')}</label>
+                <input {...register('phone')} placeholder={t('contact.info.phone').toUpperCase()} className={inputClass} />
               </div>
               <div>
-                <label className={labelClass}>Subject</label>
-                <input {...register('subject')} placeholder="STRATEGIC REQUEST" className={inputClass} />
+                <label className={labelClass}>{t('contact.form.subject')}</label>
+                <input {...register('subject')} placeholder={t('contact.form.subject').toUpperCase()} className={inputClass} />
                 {errors.subject && <p className="text-primary text-xs mt-1 font-semibold">{errors.subject.message}</p>}
               </div>
             </div>
 
             <div>
-              <label className={labelClass}>Message</label>
+              <label className={labelClass}>{t('contact.form.message')}</label>
               <textarea
                 {...register('message')}
                 rows={6}
-                placeholder="INITIATE CODE BRIEFING HERE..."
+                placeholder={t('contact.form.message').toUpperCase() + "..."}
                 className={inputClass + " resize-none"}
               />
               {errors.message && <p className="text-primary text-xs mt-1 font-semibold">{errors.message.message}</p>}
@@ -255,11 +257,11 @@ export default function Contact() {
               className="w-full py-4 font-black text-sm tracking-widest uppercase text-primary-foreground bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-200 flex items-center justify-center gap-2 rounded-xl shadow-lg shadow-primary/25"
             >
               {isSubmitting ? (
-                <><Loader2 className="w-4 h-4 animate-spin" /> TRANSMITTING...</>
+                <><Loader2 className="w-4 h-4 animate-spin" /> {t('contact.form.sending').toUpperCase()}...</>
               ) : isSuccess ? (
-                <><CheckCircle2 className="w-4 h-4" /> MESSAGE SENT</>
+                <><CheckCircle2 className="w-4 h-4" /> {t('contact.form.sent').toUpperCase()}</>
               ) : (
-                <><Send className="w-4 h-4" /> INITIATE CONNECTION</>
+                <><Send className="w-4 h-4" /> {t('contact.form.send').toUpperCase()}</>
               )}
             </button>
           </form>
@@ -270,8 +272,8 @@ export default function Contact() {
     </div>
 
     <SignatureSection
-      quote="Connection is the foundation of collaboration. Every great system begins with clear communication and a shared vision for what is possible — reach out and let us build together."
-      roleLabel="CONNECT.LEAD"
+      quote={t('signature.contact')}
+      roleLabel={t('signature.roleLabel.connect')}
     />
     </>
   );

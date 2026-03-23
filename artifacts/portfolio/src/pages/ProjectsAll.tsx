@@ -2,19 +2,20 @@ import { useState, useMemo } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Eye, Flame, Star, Zap, ChevronRight, Search } from 'lucide-react';
-import { PROJECTS } from '@/lib/mock-data';
+import { PROJECTS } from '@/data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
+import { useTranslation } from '@/hooks/use-translation';
 import FilterToolbar, { FilterOption } from '@/components/ui/FilterToolbar';
-import Pagination from '@/components/ui/Pagination';
+import Pagination from '@/components/ui/pagination';
 import PageHeader from '@/components/layout/PageHeader';
 
 const PER_PAGE = 9;
 
-const BADGE_CONFIG: Record<string, { label: string; icon: React.ReactNode; cls: string }> = {
-  Trending: { label: "Trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
-  Featured: { label: "Featured", icon: <Star className="w-3 h-3" />, cls: "bg-yellow-500/20 text-yellow-400 border-yellow-500/40" },
-  Latest:   { label: "Latest",   icon: <Zap className="w-3 h-3" />,  cls: "bg-blue-500/20 text-blue-400 border-blue-500/40" },
+const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: string }> = {
+  Trending: { key: "projects.badges.trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
+  Featured: { key: "projects.badges.featured", icon: <Star className="w-3 h-3" />, cls: "bg-yellow-500/20 text-yellow-400 border-yellow-500/40" },
+  Latest:   { key: "projects.badges.latest",   icon: <Zap className="w-3 h-3" />,  cls: "bg-blue-500/20 text-blue-400 border-blue-500/40" },
 };
 
 const PHASE_CONFIG: Record<string, string> = {
@@ -42,12 +43,20 @@ const SORT_OPTIONS: FilterOption[] = [
 export default function ProjectsAll() {
   const [, navigate] = useLocation();
   const { isDark } = useTheme();
+  const { t, getLocalized } = useTranslation();
 
   const [search,      setSearch]      = useState('');
   const [activeFilter, setActiveFilter] = useState('All');
   const [sort,        setSort]        = useState('latest');
   const [page,        setPage]        = useState(1);
   const [viewMode,    setViewMode]    = useState<'grid' | 'list'>('grid');
+
+  const SORT_OPTIONS: FilterOption[] = [
+    { value: 'latest',  label: t('projects.sort.latest') },
+    { value: 'oldest',  label: t('projects.sort.oldest') },
+    { value: 'views',   label: t('projects.sort.views') },
+    { value: 'likes',   label: t('projects.sort.likes') },
+  ];
 
   const resetPage = () => setPage(1);
 
@@ -77,7 +86,7 @@ export default function ProjectsAll() {
   const paginated  = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   const resultText = (search || activeFilter !== 'All')
-    ? `${filtered.length} project${filtered.length !== 1 ? 's' : ''} found${search ? ` for "${search}"` : ''}${activeFilter !== 'All' ? ` in ${activeFilter}` : ''}`
+    ? `${filtered.length} ${t('projects.search.resultsFound')}${filtered.length !== 1 ? 's' : ''}${search ? ` ${t('projects.search.resultsFor')} "${search}"` : ''}${activeFilter !== 'All' ? ` ${t('projects.search.resultsIn')} ${activeFilter}` : ''}`
     : undefined;
 
   return (
@@ -89,15 +98,15 @@ export default function ProjectsAll() {
         animate={{ opacity: 1, y: 0 }}
         className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground mb-8"
       >
-        <Link href="/projects" className="hover:text-primary transition-colors">Projects</Link>
+        <Link href="/projects" className="hover:text-primary transition-colors">{t('projects.title')}</Link>
         <ChevronRight className="w-3 h-3" />
-        <span className="text-foreground">All Projects</span>
+        <span className="text-foreground">{t('projects.allProjects')}</span>
       </motion.nav>
 
       <PageHeader
-        title="All Projects"
-        highlight="Projects"
-        subtitle={`${PROJECTS.length} projects — browse, filter, and explore`}
+        title={t('projects.allProjects')}
+        highlight={t('projects.title')}
+        subtitle={`${PROJECTS.length} ${t('projects.title').toLowerCase()} — browse, filter, and explore`}
         align="left"
       />
 
@@ -105,7 +114,7 @@ export default function ProjectsAll() {
       <FilterToolbar
         search={search}
         onSearch={v => { setSearch(v); resetPage(); }}
-        searchPlaceholder="Search projects…"
+        searchPlaceholder={t('projects.search.placeholder')}
         filterOptions={FILTER_OPTIONS}
         activeFilter={activeFilter}
         onFilter={v => { setActiveFilter(v); resetPage(); }}
@@ -147,7 +156,7 @@ export default function ProjectsAll() {
                     <div className="flex flex-col items-end gap-1">
                       {badge && (
                         <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
-                          {badge.icon} {badge.label.toUpperCase()}
+                          {badge.icon} {t(badge.key).toUpperCase()}
                         </span>
                       )}
                       <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
@@ -191,7 +200,7 @@ export default function ProjectsAll() {
                     <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{project.description}</p>
                     <div className="pt-1 flex items-center gap-3">
                       <span className="inline-flex items-center gap-1.5 text-xs font-black text-primary uppercase tracking-widest group-hover:gap-2.5 transition-all">
-                        Project Insights <ArrowRight className="w-3.5 h-3.5" />
+                        {t('projects.details.projectInsights')} <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                       <div className="ml-auto flex flex-wrap gap-1">
                         {project.tech.slice(0, 2).map(t => (
@@ -250,7 +259,7 @@ export default function ProjectsAll() {
                       </h3>
                       {badge && (
                         <span className={cn("hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black shrink-0", badge.cls)}>
-                          {badge.icon} {badge.label}
+                          {badge.icon} {t(badge.key)}
                         </span>
                       )}
                     </div>
@@ -286,12 +295,12 @@ export default function ProjectsAll() {
       {filtered.length === 0 && (
         <div className="text-center py-24">
           <Search className="w-10 h-10 mx-auto mb-3 text-muted-foreground opacity-30" />
-          <p className="text-muted-foreground text-sm font-semibold mb-3">No projects match your filters.</p>
+          <p className="text-muted-foreground text-sm font-semibold mb-3">{t('projects.search.noResults')}</p>
           <button
             onClick={() => { setSearch(''); setActiveFilter('All'); resetPage(); }}
             className="text-primary font-black text-sm uppercase tracking-widest hover:underline"
           >
-            Clear all filters
+            {t('projects.search.clearFilters')}
           </button>
         </div>
       )}

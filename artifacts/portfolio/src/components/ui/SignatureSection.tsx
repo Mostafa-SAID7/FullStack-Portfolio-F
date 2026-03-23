@@ -2,8 +2,10 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, X, ZoomIn } from 'lucide-react';
-import profilePhoto from '@assets/pixverse_i2i_ori_e90dac50-0d98-47a0-8177-6e7e92d6bcb1_1774132567056.png';
+const profilePhoto = '/attachments/signature.png';
 import { useTheme } from '@/App';
+import { useTranslation } from '@/hooks/use-translation';
+import { cn } from '@/lib/utils';
 
 interface SignatureSectionProps {
   quote: string;
@@ -69,6 +71,7 @@ export default function SignatureSection({
   roleLabel = 'STRATEGIC.LEAD',
 }: SignatureSectionProps) {
   const { isDark } = useTheme();
+  const { t, getLocalized, isRTL } = useTranslation();
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
@@ -88,12 +91,15 @@ export default function SignatureSection({
         }}
       >
         {/* ── Top row: photo + name/title ── */}
-        <div className="flex items-stretch gap-0 border-b border-primary/20">
+        <div className={cn("flex items-stretch gap-0 border-b border-primary/20", isRTL && "flex-row-reverse")}>
 
           {/* Photo — clickable */}
           <button
             onClick={() => setLightboxOpen(true)}
-            className="relative shrink-0 border-r border-primary/20 overflow-hidden w-28 sm:w-36 md:w-44 group cursor-zoom-in"
+            className={cn(
+              "relative shrink-0 overflow-hidden w-28 sm:w-36 md:w-44 group cursor-zoom-in border-primary/20",
+              isRTL ? "border-l" : "border-r"
+            )}
             style={{ backgroundColor: isDark ? 'hsl(0 0% 3%)' : 'hsl(0 0% 92%)' }}
             aria-label="View full size photo"
           >
@@ -107,17 +113,26 @@ export default function SignatureSection({
               <ZoomIn className="w-6 h-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 drop-shadow" />
             </div>
             {/* M.S badge */}
-            <div className="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-background border-2 border-primary/40 flex items-center justify-center shadow-lg shadow-primary/10">
+            <div className={cn(
+              "absolute bottom-3 z-10 w-8 h-8 rounded-full bg-background border-2 border-primary/40 flex items-center justify-center shadow-lg shadow-primary/10",
+              isRTL ? "left-3" : "right-3"
+            )}>
               <span className="text-[9px] font-black text-primary tracking-wider">M.S</span>
             </div>
           </button>
 
           {/* Name + title */}
-          <div className="flex flex-col justify-center gap-2 px-5 sm:px-7 py-5 flex-1 min-w-0">
+          <div className={cn(
+            "flex flex-col justify-center gap-2 px-5 sm:px-7 py-5 flex-1 min-w-0",
+            isRTL && "text-right"
+          )}>
             <h2 className="text-[10px] font-black tracking-widest text-primary/50 uppercase leading-none">
               Mostafa Samir Said
             </h2>
-            <div className="flex items-center gap-1.5">
+            <div className={cn(
+              "flex items-center gap-1.5",
+              isRTL && "flex-row-reverse justify-end"
+            )}>
               <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground select-none">
                 M.Said
               </span>
@@ -131,11 +146,20 @@ export default function SignatureSection({
         </div>
 
         {/* ── Bottom row: full-width role label + quote ── */}
-        <div className="px-6 sm:px-8 py-6 flex flex-col gap-3">
-          <p className="text-[11px] font-black tracking-[0.35em] text-primary/50 uppercase w-fit border-b border-dashed border-primary/25 pb-0.5">
+        <div className={cn(
+          "px-6 sm:px-8 py-6 flex flex-col gap-3",
+          isRTL && "text-right"
+        )}>
+          <p className={cn(
+            "text-[11px] font-black tracking-[0.35em] text-primary/50 uppercase w-fit border-b border-dashed border-primary/25 pb-0.5",
+            isRTL && "self-end"
+          )}>
             .{roleLabel}.
           </p>
-          <blockquote className="text-sm italic leading-relaxed text-muted-foreground border-l-2 border-primary/30 pl-4">
+          <blockquote className={cn(
+            "text-sm italic leading-relaxed text-muted-foreground border-primary/30",
+            isRTL ? "border-r-2 pr-4 text-right" : "border-l-2 pl-4"
+          )}>
             &ldquo;{quote}&rdquo;
           </blockquote>
         </div>
