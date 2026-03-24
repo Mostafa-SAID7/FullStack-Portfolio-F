@@ -352,4 +352,13 @@ export const en: TranslationKeys = {
     startingServer: '> starting server...',
     readyOnPort: '> ready on port 3000',
   },
+
+  notFound: {
+    title: '404',
+    subtitle: 'Page Not Found',
+    description: 'Looks like this page took a wrong turn. It might have been moved, deleted, or never existed.',
+    goHome: 'Go Home',
+    goBack: 'Go Back',
+    goProjects: 'View Projects',
+  },
 };

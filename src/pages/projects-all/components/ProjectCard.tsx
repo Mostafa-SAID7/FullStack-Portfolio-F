@@ -1,0 +1,184 @@
+import { motion } from 'framer-motion';
+import { ArrowRight, Eye, Flame, Star, Zap } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useTranslation } from '@/hooks/use-translation';
+
+const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: string }> = {
+  Trending: { key: "projects.badges.trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
+  Featured: { key: "projects.badges.featured", icon: <Star  className="w-3 h-3" />, cls: "bg-yellow-500/20 text-yellow-400 border-yellow-500/40" },
+  Latest:   { key: "projects.badges.latest",   icon: <Zap   className="w-3 h-3" />, cls: "bg-blue-500/20 text-blue-400 border-blue-500/40" },
+};
+
+const PHASE_CONFIG: Record<string, string> = {
+  Production: "border-green-500/40 text-green-400 bg-green-500/10",
+  Beta:       "border-yellow-500/40 text-yellow-400 bg-yellow-500/10",
+  Initial:    "border-border text-muted-foreground bg-secondary",
+};
+
+const STATUS_CONFIG: Record<string, string> = {
+  Completed:     "text-blue-400",
+  "In Progress": "text-yellow-400",
+};
+
+interface Project {
+  id: number; slug: string; year: string; image: string;
+  badge?: string;
+  title: { en: string; ar: string };
+  description: { en: string; ar: string };
+  categories: { en: string; ar: string }[];
+  phase: { en: string; ar: string } | string;
+  status: { en: string; ar: string } | string;
+  tech: string[];
+  views: number; likes: number;
+}
+
+interface Props {
+  project: Project;
+  index: number;
+  isDark: boolean;
+  onClick: () => void;
+}
+
+export function ProjectGridCard({ project, index, isDark, onClick }: Props) {
+  const { t, getLocalized } = useTranslation();
+  const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
+  const phaseEn   = typeof project.phase  === 'string' ? project.phase  : project.phase.en;
+  const statusEn  = typeof project.status === 'string' ? project.status : project.status.en;
+  const phaseCls  = PHASE_CONFIG[phaseEn]  ?? PHASE_CONFIG.Initial;
+  const statusCls = STATUS_CONFIG[statusEn] ?? 'text-muted-foreground';
+
+  return (
+    <motion.div
+      layout key={project.id}
+      initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ delay: index * 0.04 }}
+      className="group glass-panel overflow-hidden text-left card-hover cursor-pointer"
+      style={{
+        backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+        backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+        backgroundSize: '16px 16px',
+      }}
+      onClick={onClick}
+    >
+      <div className="flex items-start justify-between px-4 pt-4 pb-2">
+        <span className="text-xs font-black text-muted-foreground tracking-widest">{project.year}</span>
+        <div className="flex flex-col items-end gap-1">
+          {badge && (
+            <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
+              {badge.icon} {t(badge.key).toUpperCase()}
+            </span>
+          )}
+          <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
+            {phaseEn}
+          </span>
+        </div>
+      </div>
+
+      <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
+        <img src={`/${project.image}`} alt={getLocalized(project.title)}
+          className="absolute inset-0 w-full h-full object-cover"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span className="text-5xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
+        </div>
+        <div className="absolute top-2 right-2">
+          <span className="flex items-center gap-1 text-xs text-muted-foreground bg-background/60 backdrop-blur px-2 py-1 rounded-lg">
+            <Eye className="w-3.5 h-3.5" /> {project.views}
+          </span>
+        </div>
+      </div>
+
+      <div className="px-4 pt-4 pb-5 space-y-3">
+        <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight">
+          {getLocalized(project.title)}
+        </h3>
+        <div className="flex items-center gap-2">
+          <span className={cn("text-xs font-black", statusCls)}>● {statusEn}</span>
+          <span className="text-border">·</span>
+          <div className="flex flex-wrap gap-1">
+            {project.categories.slice(0, 2).map(cat => (
+              <span key={cat.en} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">
+                {getLocalized(cat)}
+              </span>
+            ))}
+          </div>
+        </div>
+        <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{getLocalized(project.description)}</p>
+        <div className="pt-1 flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 text-xs font-black text-primary uppercase tracking-widest group-hover:gap-2.5 transition-all">
+            {t('projects.details.projectInsights')} <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+          <div className="ml-auto flex flex-wrap gap-1">
+            {project.tech.slice(0, 2).map(tech => (
+              <span key={tech} className="px-2 py-0.5 text-[10px] font-semibold bg-secondary text-muted-foreground rounded-xl border border-border">{tech}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+export function ProjectListCard({ project, index, isDark, onClick }: Props) {
+  const { t, getLocalized } = useTranslation();
+  const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
+  const phaseEn   = typeof project.phase  === 'string' ? project.phase  : project.phase.en;
+  const statusEn  = typeof project.status === 'string' ? project.status : project.status.en;
+  const phaseCls  = PHASE_CONFIG[phaseEn]  ?? PHASE_CONFIG.Initial;
+  const statusCls = STATUS_CONFIG[statusEn] ?? 'text-muted-foreground';
+
+  return (
+    <motion.div
+      key={project.id}
+      initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
+      transition={{ delay: index * 0.04 }}
+      className="glass-panel px-5 py-4 flex items-center gap-5 card-hover group cursor-pointer"
+      style={{
+        backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
+        backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+        backgroundSize: '16px 16px',
+      }}
+      onClick={onClick}
+    >
+      <div className="hidden sm:block w-16 h-12 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 relative">
+        <img src={`/${project.image}`} alt={getLocalized(project.title)}
+          className="absolute inset-0 w-full h-full object-cover"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+          <span className="text-xs font-black text-primary/20">{project.id.toString().padStart(2, '0')}</span>
+        </div>
+      </div>
+
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1">
+          <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight line-clamp-1">
+            {getLocalized(project.title)}
+          </h3>
+          {badge && (
+            <span className={cn("hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black shrink-0", badge.cls)}>
+              {badge.icon} {t(badge.key)}
+            </span>
+          )}
+        </div>
+        <p className="text-muted-foreground text-xs line-clamp-1 leading-relaxed">{getLocalized(project.description)}</p>
+      </div>
+
+      <div className="hidden md:flex flex-wrap gap-1 shrink-0">
+        {project.categories.slice(0, 2).map(cat => (
+          <span key={cat.en} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">
+            {getLocalized(cat)}
+          </span>
+        ))}
+      </div>
+
+      <div className="flex items-center gap-3 shrink-0 text-xs text-muted-foreground">
+        <span className={cn("hidden sm:block font-black text-xs", statusCls)}>● {statusEn}</span>
+        <span className={cn("hidden sm:block px-2 py-0.5 text-[10px] font-black rounded-lg border tracking-widest uppercase", phaseCls)}>{phaseEn}</span>
+        <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {project.views}</span>
+        <span className="text-xs font-semibold text-muted-foreground">{project.year}</span>
+      </div>
+
+      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+    </motion.div>
+  );
+}

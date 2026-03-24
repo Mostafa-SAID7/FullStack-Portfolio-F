@@ -76,7 +76,7 @@ export default function SignatureSection({
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 flex justify-center">
+    <div className="px-4 sm:px-6 lg:px-8 pb-16 flex justify-center">
       <ImageLightbox open={lightboxOpen} onClose={() => setLightboxOpen(false)} />
 
       <motion.div

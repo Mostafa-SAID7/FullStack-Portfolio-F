@@ -352,4 +352,13 @@ export const ar: TranslationKeys = {
     startingServer: '> بدء الخادم...',
     readyOnPort: '> جاهز على المنفذ 3000',
   },
+
+  notFound: {
+    title: '404',
+    subtitle: 'الصفحة غير موجودة',
+    description: 'يبدو أن هذه الصفحة أخذت منعطفاً خاطئاً. ربما تم نقلها أو حذفها أو لم تكن موجودة أصلاً.',
+    goHome: 'الصفحة الرئيسية',
+    goBack: 'رجوع',
+    goProjects: 'عرض المشاريع',
+  },
 };

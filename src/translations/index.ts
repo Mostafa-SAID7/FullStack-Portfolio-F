@@ -369,6 +369,16 @@ export interface TranslationKeys {
     startingServer: string;
     readyOnPort: string;
   };
+
+  // 404 Not Found
+  notFound: {
+    title: string;
+    subtitle: string;
+    description: string;
+    goHome: string;
+    goBack: string;
+    goProjects: string;
+  };
 }
 
 import { en } from './en';

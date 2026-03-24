@@ -24,7 +24,8 @@ const PHASE_CONFIG: Record<string, string> = {
 };
 
 const ticker = [...BRANDS, ...BRANDS];
-const PREVIEW = 2;
+const WORK_PREVIEW = 3;
+const REF_PREVIEW = 2;
 
 export default function Projects() {
   const [, navigate] = useLocation();
@@ -50,7 +51,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {featured.map((project, i) => {
             const badge    = project.badge ? BADGE_CONFIG[project.badge] : null;
-            const phaseCls = PHASE_CONFIG[project.phase?.en ?? project.phase] ?? PHASE_CONFIG.Initial;
+            const phaseCls = PHASE_CONFIG[project.phase?.en ?? ''] ?? PHASE_CONFIG.Initial;
             return (
               <motion.div
                 key={project.id}
@@ -145,21 +146,21 @@ export default function Projects() {
 
       {/* Work History + References */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:items-stretch [&>*]:flex [&>*]:flex-col">
 
           <motion.section initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <div className="flex items-center gap-3 mb-8">
               <div className="w-1 h-7 rounded-full bg-primary" />
               <h2 className="text-2xl font-black uppercase tracking-widest">{t('projects.details.workHistory')}</h2>
             </div>
-            <div className="space-y-4 mb-4">
-              {EXPERIENCE.slice(0, PREVIEW).map((exp, i) => (
+            <div className="space-y-4 mb-4 flex-1">
+              {EXPERIENCE.slice(0, WORK_PREVIEW).map((exp, i) => (
                 <motion.div key={exp.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, type: "spring", stiffness: 100 }}>
                   <ExperienceCard exp={exp} />
                 </motion.div>
               ))}
             </div>
-            {EXPERIENCE.length > PREVIEW && (
+            {EXPERIENCE.length > WORK_PREVIEW && (
               <button onClick={() => setWorkModal(true)}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-border text-sm font-black text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200 group">
                 <Briefcase className="w-4 h-4" />
@@ -176,14 +177,14 @@ export default function Projects() {
               <div className="w-1 h-7 rounded-full bg-primary" />
               <h2 className="text-2xl font-black uppercase tracking-widest">{t('projects.details.references')}</h2>
             </div>
-            <div className="space-y-4 mb-4">
-              {REFERENCES.slice(0, PREVIEW).map((ref, i) => (
+            <div className="space-y-4 mb-4 flex-1">
+              {REFERENCES.slice(0, REF_PREVIEW).map((ref, i) => (
                 <motion.div key={ref.id} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, type: "spring", stiffness: 100 }}>
                   <ReferenceCard ref={ref} />
                 </motion.div>
               ))}
             </div>
-            {REFERENCES.length > PREVIEW && (
+            {REFERENCES.length > REF_PREVIEW && (
               <button onClick={() => setRefModal(true)}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-border text-sm font-black text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200 group">
                 <Users className="w-4 h-4" />
