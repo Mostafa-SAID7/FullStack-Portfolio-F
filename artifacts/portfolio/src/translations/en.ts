@@ -120,6 +120,7 @@ export const en: TranslationKeys = {
     subtitle: 'A collection of my work',
     allProjects: 'All Projects',
     featuredProjects: 'Featured Projects',
+    viewAll: 'View All Projects',
     categories: {
       all: 'All',
       frontend: 'Frontend',

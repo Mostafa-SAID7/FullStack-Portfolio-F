@@ -120,6 +120,7 @@ export const ar: TranslationKeys = {
     subtitle: 'مجموعة من أعمالي',
     allProjects: 'جميع المشاريع',
     featuredProjects: 'المشاريع المميزة',
+    viewAll: 'عرض جميع المشاريع',
     categories: {
       all: 'الكل',
       frontend: 'الواجهة الأمامية',

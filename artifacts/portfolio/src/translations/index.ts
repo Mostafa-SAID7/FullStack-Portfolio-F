@@ -124,6 +124,7 @@ export interface TranslationKeys {
     subtitle: string;
     allProjects: string;
     featuredProjects: string;
+    viewAll: string;
     categories: {
       all: string;
       frontend: string;

@@ -29,7 +29,7 @@ const STATUS_CONFIG: Record<string, string> = {
   "In Progress": "text-yellow-400",
 };
 
-const ALL_CATEGORIES = ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.categories))).sort()];
+const ALL_CATEGORIES = ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.categories.map(c => c.en)))).sort()];
 
 const FILTER_OPTIONS: FilterOption[] = ALL_CATEGORIES.map(c => ({ value: c, label: c }));
 
@@ -65,13 +65,14 @@ export default function ProjectsAll() {
     if (search.trim()) {
       const q = search.toLowerCase();
       list = list.filter(p =>
-        p.title.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
+        p.title.en.toLowerCase().includes(q) ||
+        p.title.ar.toLowerCase().includes(q) ||
+        p.description.en.toLowerCase().includes(q) ||
         p.tech.some(t => t.toLowerCase().includes(q))
       );
     }
     if (activeFilter !== 'All') {
-      list = list.filter(p => p.categories.includes(activeFilter));
+      list = list.filter(p => p.categories.some(c => c.en === activeFilter));
     }
     switch (sort) {
       case 'oldest': list.sort((a, b) => a.year.localeCompare(b.year)); break;

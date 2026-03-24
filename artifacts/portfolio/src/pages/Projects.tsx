@@ -168,7 +168,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
           {featured.map((project, i) => {
             const badge    = project.badge ? BADGE_CONFIG[project.badge] : null;
-            const phaseCls = PHASE_CONFIG[project.phase] ?? PHASE_CONFIG.Initial;
+            const phaseCls = PHASE_CONFIG[project.phase?.en ?? project.phase] ?? PHASE_CONFIG.Initial;
             return (
               <motion.div
                 key={project.id}
@@ -192,7 +192,7 @@ export default function Projects() {
                       </span>
                     )}
                     <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
-                      {project.phase}
+                      {getLocalized(project.phase)}
                     </span>
                   </div>
                 </div>
@@ -200,7 +200,7 @@ export default function Projects() {
                   <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent z-10" />
                   <img
                     src={`/${project.image}`}
-                    alt={project.title}
+                    alt={getLocalized(project.title)}
                     className="absolute inset-0 w-full h-full object-cover"
                     onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                   />
@@ -210,17 +210,17 @@ export default function Projects() {
                 </div>
                 <div className="px-4 pt-4 pb-5 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight">{project.title}</h3>
+                    <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight">{getLocalized(project.title)}</h3>
                     <span className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
                       <Eye className="w-3.5 h-3.5" /> {project.views}
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {project.categories.slice(0, 2).map(cat => (
-                      <span key={cat} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">{cat}</span>
+                      <span key={cat.en} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">{getLocalized(cat)}</span>
                     ))}
                   </div>
-                  <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{project.description}</p>
+                  <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{getLocalized(project.description)}</p>
                   <div className="pt-1">
                     <span className="inline-flex items-center gap-1.5 text-xs font-black text-primary uppercase tracking-widest group-hover:gap-2.5 transition-all">
                       {t('projects.details.projectInsights')} <ArrowRight className="w-3.5 h-3.5" />

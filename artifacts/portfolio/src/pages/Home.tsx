@@ -372,14 +372,14 @@ export default function Home() {
                         className="text-[10px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider"
                         style={{ backgroundColor: isDark ? 'hsl(0 0% 14%)' : 'hsl(0 0% 78%)', color: isDark ? '#aaa' : '#555' }}
                       >
-                        {project.phase}
+                        {getLocalized(project.phase)}
                       </motion.span>
                     </div>
 
                     {/* Project image */}
                     <img
                       src={`/${project.image}`}
-                      alt={project.title}
+                      alt={getLocalized(project.title)}
                       className="absolute inset-0 w-full h-full object-cover"
                       onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                     />
@@ -405,18 +405,18 @@ export default function Home() {
                     }}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <h3 className="font-black text-base group-hover:text-primary transition-colors duration-200">{project.title}</h3>
+                      <h3 className="font-black text-base group-hover:text-primary transition-colors duration-200">{getLocalized(project.title)}</h3>
                       <span className="text-[10px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider border border-border text-muted-foreground"
                         style={{ backgroundColor: isDark ? 'hsl(0 0% 12%)' : 'hsl(0 0% 82%)' }}>
                         {project.views} Views
                       </span>
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-2 flex-1">{project.description}</p>
+                    <p className="text-xs text-muted-foreground leading-relaxed mb-4 line-clamp-2 flex-1">{getLocalized(project.description)}</p>
                     <Link
                       href={`/projects/${project.slug}`}
                       className="flex items-center gap-1.5 text-[11px] font-bold text-primary uppercase tracking-widest hover:gap-3 transition-all duration-200"
                     >
-                      Project Insights <ArrowRight className="w-3.5 h-3.5" />
+                      {t('projects.details.projectInsights')} <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </motion.div>
