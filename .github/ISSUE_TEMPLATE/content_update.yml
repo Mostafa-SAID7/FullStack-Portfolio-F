@@ -1,0 +1,26 @@
+name: Content Update
+description: Request a change to portfolio content (projects, blog, experience, etc.)
+labels: [content]
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Projects
+        - Blog
+        - Experience
+        - Education
+        - Skills
+        - Contact info
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: change
+    attributes:
+      label: What needs to change?
+      placeholder: Describe the content update clearly.
+    validations:
+      required: true
