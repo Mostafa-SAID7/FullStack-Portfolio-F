@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'wouter';
+import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { Home, ArrowLeft, FolderOpen } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
@@ -43,11 +43,11 @@ export default function NotFound() {
   return (
     <div
       dir={isRTL ? 'rtl' : 'ltr'}
-      className="min-h-screen w-full flex items-center justify-center bg-background overflow-hidden relative"
+      className="min-h-screen w-full flex items-center justify-center  overflow-hidden relative"
     >
       {/* Animated grid background */}
       <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]"
-        style={{ backgroundImage: 'linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)', backgroundSize: '40px 40px' }}
+        
       />
 
       {/* Floating orbs */}
@@ -128,16 +128,15 @@ export default function NotFound() {
           transition={{ delay: 0.75 }}
           className="flex flex-wrap items-center justify-center gap-3"
         >
-          <Link href="/">
-            <motion.span
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm cursor-pointer shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
-            >
-              <Home className="w-4 h-4" />
-              {t('notFound.goHome')}
-            </motion.span>
-          </Link>
+          <motion.a
+            href="/"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
+          >
+            <Home className="w-4 h-4" />
+            {t('notFound.goHome')}
+          </motion.a>
 
           <motion.button
             whileHover={{ scale: 1.05 }}
@@ -149,16 +148,15 @@ export default function NotFound() {
             {t('notFound.goBack')}
           </motion.button>
 
-          <Link href="/projects">
-            <motion.span
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-background/80 backdrop-blur-sm font-semibold text-sm hover:border-primary/50 hover:text-primary transition-colors cursor-pointer"
-            >
-              <FolderOpen className="w-4 h-4" />
-              {t('notFound.goProjects')}
-            </motion.span>
-          </Link>
+          <motion.a
+            href="/projects"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-border bg-background/80 backdrop-blur-sm font-semibold text-sm hover:border-primary/50 hover:text-primary transition-colors"
+          >
+            <FolderOpen className="w-4 h-4" />
+            {t('notFound.goProjects')}
+          </motion.a>
         </motion.div>
       </div>
     </div>

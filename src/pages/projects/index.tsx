@@ -6,7 +6,7 @@ import { PROJECTS, EXPERIENCE, REFERENCES, BRANDS } from "@/data";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/App";
 import { useTranslation } from "@/hooks/use-translation";
-import SignatureSection from "@/components/ui/SignatureSection";
+import SignatureSection from "@/components/layout/SignatureSection";
 import PageHeader from "@/components/layout/PageHeader";
 import { ExperienceCard } from "./components/ExperienceCard";
 import { ReferenceCard } from "./components/ReferenceCard";

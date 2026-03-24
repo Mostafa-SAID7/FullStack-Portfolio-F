@@ -1,0 +1,15 @@
+export const educationEn = {
+  title: 'Education',
+  subtitle: 'My academic background',
+  journey: 'My Journey',
+  timelineSubtitle: 'A timeline of my academic and professional learning path.',
+  degree: 'Degree',
+  institution: 'Institution',
+  year: 'Year',
+  description: 'Description',
+  skills: 'Skills Learned',
+  keyFocusAreas: 'Key Focus Areas:',
+  achievements: 'Achievements',
+  gpa: 'GPA',
+  honors: 'Honors',
+};

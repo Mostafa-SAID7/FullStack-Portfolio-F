@@ -1,0 +1,62 @@
+export const homeEn = {
+  hero: {
+    greeting: "Hello, I'm",
+    title: 'Full Stack Developer',
+    subtitle: 'Building exceptional digital experiences',
+    description: 'I build exceptional and accessible digital experiences for the web. Currently focused on building accessible, human-centered products.',
+    cta: {
+      viewWork: 'View My Work',
+      contactMe: 'Contact Me',
+      downloadCV: 'Download CV',
+      hireMe: 'Hire Me',
+    },
+    availability: 'Available for new opportunities',
+  },
+  about: {
+    title: 'About Me',
+    description: 'Passionate about creating elegant solutions to complex problems.',
+    stats: {
+      experience: 'Years Experience',
+      projects: 'Projects Completed',
+      commits: 'Code Commits',
+      clients: 'Clients Happy',
+    },
+  },
+  skills: {
+    title: 'Skills & Technologies',
+    subtitle: 'Technologies I work with',
+    technicalArsenal: 'Technical Arsenal',
+    toolsDescription: 'Tools and technologies I use to bring ideas to life.',
+    educationalBackground: 'See my educational background',
+  },
+  services: {
+    title: 'Services',
+    subtitle: 'What I can do for you',
+  },
+  projects: {
+    title: 'Featured Projects',
+    subtitle: 'Some of my recent work',
+    description: 'Some of the works I am most proud of',
+    featured: 'Featured',
+    viewAll: 'View All Projects',
+    viewProject: 'View Project',
+    status: 'Status',
+    liveDemo: 'Live Demo',
+    sourceCode: 'Source Code',
+    trending: 'Trending',
+    latest: 'Latest',
+  },
+  experience: {
+    title: 'Experience',
+    subtitle: 'My professional journey',
+    current: 'Current',
+    years: 'years',
+    company: 'Company',
+    role: 'Role',
+  },
+  contact: {
+    title: 'Get In Touch',
+    subtitle: "Let's work together",
+    getInTouch: 'Contact Me',
+  },
+};

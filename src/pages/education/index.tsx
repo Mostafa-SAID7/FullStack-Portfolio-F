@@ -4,7 +4,7 @@ import { EDUCATION } from '@/data';
 import { useTranslation } from '@/hooks/use-translation';
 import { useTheme } from '@/App';
 import { cn } from '@/lib/utils';
-import SignatureSection from '@/components/ui/SignatureSection';
+import SignatureSection from '@/components/layout/SignatureSection';
 import PageHeader from '@/components/layout/PageHeader';
 
 const iconMap: Record<string, React.ReactNode> = {

@@ -11,6 +11,7 @@ import ProjectDetail from "@/pages/project-detail";
 import ProjectsAll from "@/pages/projects-all";
 import Blog from "@/pages/blog";
 import Contact from "@/pages/contact";
+import NotFoundPage from "@/pages/not-found";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 1000 * 60 * 5 } },
@@ -30,19 +31,6 @@ export const LangContext = createContext<{
 
 export const useLang = () => useContext(LangContext);
 
-function NotFound() {
-  return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center">
-      <h1 className="text-6xl font-black font-display text-primary mb-4">404</h1>
-      <h2 className="text-2xl font-semibold mb-6">Page Not Found</h2>
-      <p className="text-muted-foreground mb-8 max-w-md text-lg">
-        The page you're looking for doesn't exist or has been moved.
-      </p>
-      <a href="/" className="btn-primary">Return Home</a>
-    </div>
-  );
-}
-
 function Router() {
   return (
     <Layout>
@@ -54,7 +42,7 @@ function Router() {
         <Route path="/projects/:slug" component={ProjectDetail} />
         <Route path="/blog" component={Blog} />
         <Route path="/contact" component={Contact} />
-        <Route component={NotFound} />
+        <Route component={NotFoundPage} />
       </Switch>
     </Layout>
   );

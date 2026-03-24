@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import SignatureSection from '@/components/ui/SignatureSection';
+import SignatureSection from '@/components/layout/SignatureSection';
 import { useTranslation } from '@/hooks/use-translation';
 import PageHeader from '@/components/layout/PageHeader';
 import { ContactMap } from './components/ContactMap';

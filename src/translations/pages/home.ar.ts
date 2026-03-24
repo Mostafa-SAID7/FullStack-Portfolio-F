@@ -1,0 +1,62 @@
+export const homeAr = {
+  hero: {
+    greeting: 'مرحباً، أنا',
+    title: 'مطور ويب متكامل',
+    subtitle: 'أبني تجارب رقمية استثنائية',
+    description: 'أقوم ببناء تجارب رقمية استثنائية وسهلة الوصول للويب. أركز حالياً على بناء منتجات تتمحور حول الإنسان وسهلة الوصول.',
+    cta: {
+      viewWork: 'عرض أعمالي',
+      contactMe: 'تواصل معي',
+      downloadCV: 'تحميل السيرة الذاتية',
+      hireMe: 'وظفني',
+    },
+    availability: 'متاح لفرص عمل جديدة',
+  },
+  about: {
+    title: 'نبذة عني',
+    description: 'شغوف بإنشاء حلول أنيقة للمشاكل المعقدة.',
+    stats: {
+      experience: 'سنوات الخبرة',
+      projects: 'المشاريع المكتملة',
+      commits: 'مساهمات الكود',
+      clients: 'العملاء السعداء',
+    },
+  },
+  skills: {
+    title: 'المهارات والتقنيات',
+    subtitle: 'التقنيات التي أعمل بها',
+    technicalArsenal: 'الترسانة التقنية',
+    toolsDescription: 'الأدوات والتقنيات التي أستخدمها لتحويل الأفكار إلى واقع.',
+    educationalBackground: 'اطلع على خلفيتي التعليمية',
+  },
+  services: {
+    title: 'الخدمات',
+    subtitle: 'ما يمكنني فعله لك',
+  },
+  projects: {
+    title: 'المشاريع المميزة',
+    subtitle: 'بعض من أعمالي الحديثة',
+    description: 'بعض الأعمال التي أفتخر بها أكثر من غيرها',
+    featured: 'مميز',
+    viewAll: 'عرض جميع المشاريع',
+    viewProject: 'عرض المشروع',
+    status: 'الحالة',
+    liveDemo: 'عرض مباشر',
+    sourceCode: 'الكود المصدري',
+    trending: 'رائج',
+    latest: 'الأحدث',
+  },
+  experience: {
+    title: 'الخبرة',
+    subtitle: 'رحلتي المهنية',
+    current: 'حالي',
+    years: 'سنوات',
+    company: 'الشركة',
+    role: 'المنصب',
+  },
+  contact: {
+    title: 'تواصل معي',
+    subtitle: 'لنعمل معاً',
+    getInTouch: 'تواصل معي',
+  },
+};
