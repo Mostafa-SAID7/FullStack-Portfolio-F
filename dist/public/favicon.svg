@@ -1,0 +1,21 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .bg { fill: #0f0f0f; }
+    .letter { fill: #ffffff; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #ffffff; }
+      .letter { fill: #0f0f0f; }
+    }
+  </style>
+  <rect width="180" height="180" rx="36" class="bg"/>
+  <text
+    x="90"
+    y="133"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="108"
+    font-weight="700"
+    text-anchor="middle"
+    class="letter"
+    letter-spacing="-2"
+  >M</text>
+</svg>
