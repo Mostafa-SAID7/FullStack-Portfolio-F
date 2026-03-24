@@ -100,10 +100,10 @@ export function ChatWidget({ open, onClose }: ChatWidgetProps) {
           {/* Header */}
           <div className="flex items-center gap-3 px-4 py-3 bg-primary text-primary-foreground shrink-0">
             <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-white/30 shrink-0 bg-primary-foreground/20">
-              <img src={imgProfile} alt="M.Said" className="w-full h-full object-cover object-top" />
+              <img src={imgProfile} alt={PERSONAL_INFO.name} className="w-full h-full object-cover object-top" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-black text-sm leading-none truncate">{getLocalized(PERSONAL_INFO.name)}</p>
+              <p className="font-black text-sm leading-none truncate">{PERSONAL_INFO.name}</p>
               <p className="text-xs text-primary-foreground/70 mt-0.5 flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-300 inline-block" />
                 Online now

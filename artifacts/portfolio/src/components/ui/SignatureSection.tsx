@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, X, ZoomIn } from 'lucide-react';
 const profilePhoto = '/attachments/signature.png';
+import { NAME } from '@/data';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
@@ -134,7 +135,7 @@ export default function SignatureSection({
               isRTL && "flex-row-reverse justify-end"
             )}>
               <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-foreground select-none">
-                M.Said
+                {NAME}
               </span>
               <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" />
             </div>

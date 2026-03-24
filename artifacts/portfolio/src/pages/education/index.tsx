@@ -28,8 +28,8 @@ export default function Education() {
 
       <div className={cn(
         "relative space-y-16",
-        isRTL 
-          ? "border-r-2 border-primary/30 mr-6 md:mr-10 pr-10 md:pr-16" 
+        isRTL
+          ? "border-r-2 border-primary/30 mr-6 md:mr-10 pr-10 md:pr-16"
           : "border-l-2 border-primary/30 ml-6 md:ml-10 pl-10 md:pl-16"
       )}>
         {EDUCATION.map((item, index) => (
@@ -41,18 +41,15 @@ export default function Education() {
             transition={{ duration: 0.5, delay: index * 0.2 }}
             className="relative"
           >
-            {/* Timeline Dot */}
             <div className={cn(
               "absolute top-1 w-12 h-12 rounded-xl bg-card border-2 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/20",
-              isRTL 
-                ? "-right-[49px] md:-right-[65px]" 
-                : "-left-[49px] md:-left-[65px]"
+              isRTL ? "-right-[49px] md:-right-[65px]" : "-left-[49px] md:-left-[65px]"
             )}>
               {iconMap[item.icon] || <GraduationCap className="w-6 h-6" />}
             </div>
 
-            <div 
-              className="glass-panel p-6 md:p-8 card-hover" 
+            <div
+              className="glass-panel p-6 md:p-8 card-hover"
               dir={direction}
               style={{
                 backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
@@ -60,69 +57,34 @@ export default function Education() {
                 backgroundSize: '16px 16px',
               }}
             >
-              <div className={cn(
-                "flex flex-col gap-4 mb-6",
-                isRTL ? "items-end text-right" : "items-start text-left"
-              )}>
-                {/* Degree and Institution */}
+              <div className={cn("flex flex-col gap-4 mb-6", isRTL ? "items-end text-right" : "items-start text-left")}>
                 <div className="w-full">
-                  <h3 className={cn(
-                    "text-xl font-black text-foreground mb-2 leading-tight",
-                    isRTL ? "text-right" : "text-left"
-                  )} style={{ direction: direction }}>
+                  <h3 className={cn("text-xl font-black text-foreground mb-2 leading-tight", isRTL ? "text-right" : "text-left")} style={{ direction }}>
                     {getLocalized(item.degree)}
                   </h3>
-                  <h4 className={cn(
-                    "text-base font-semibold text-primary mb-3",
-                    isRTL ? "text-right" : "text-left"
-                  )} style={{ direction: direction }}>
+                  <h4 className={cn("text-base font-semibold text-primary mb-3", isRTL ? "text-right" : "text-left")} style={{ direction }}>
                     {getLocalized(item.institution)}
                   </h4>
                 </div>
-
-                {/* Year Badge */}
-                <div className={cn(
-                  "flex items-center gap-2 text-muted-foreground bg-secondary px-4 py-2 rounded-xl border border-border",
-                  isRTL ? "flex-row-reverse self-end" : "flex-row self-start"
-                )}>
+                <div className={cn("flex items-center gap-2 text-muted-foreground bg-secondary px-4 py-2 rounded-xl border border-border", isRTL ? "flex-row-reverse self-end" : "flex-row self-start")}>
                   <Calendar className="w-4 h-4 text-primary" />
                   <span className="text-sm font-semibold">{item.year}</span>
                 </div>
               </div>
 
-              {/* Description */}
-              <div className={cn(
-                "mb-6",
-                isRTL ? "text-right" : "text-left"
-              )}>
-                <p className={cn(
-                  "text-muted-foreground leading-relaxed text-sm",
-                  isRTL ? "text-right" : "text-left"
-                )} style={{ direction: direction }}>
+              <div className={cn("mb-6", isRTL ? "text-right" : "text-left")}>
+                <p className={cn("text-muted-foreground leading-relaxed text-sm", isRTL ? "text-right" : "text-left")} style={{ direction }}>
                   {getLocalized(item.description)}
                 </p>
               </div>
 
-              {/* Skills Section */}
-              <div className={cn(
-                isRTL ? "text-right" : "text-left"
-              )}>
-                <h5 className={cn(
-                  "text-sm font-bold text-foreground mb-3 uppercase tracking-wider",
-                  isRTL ? "text-right" : "text-left"
-                )} style={{ direction: direction }}>
+              <div className={cn(isRTL ? "text-right" : "text-left")}>
+                <h5 className={cn("text-sm font-bold text-foreground mb-3 uppercase tracking-wider", isRTL ? "text-right" : "text-left")} style={{ direction }}>
                   {t('education.keyFocusAreas')}
                 </h5>
-                <div className={cn(
-                  "flex flex-wrap gap-2",
-                  isRTL ? "justify-end" : "justify-start"
-                )}>
+                <div className={cn("flex flex-wrap gap-2", isRTL ? "justify-end" : "justify-start")}>
                   {getLocalized(item.skills).map(skill => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1.5 text-xs font-semibold bg-primary/10 text-primary rounded-xl border border-primary/20"
-                      style={{ direction: direction }}
-                    >
+                    <span key={skill} className="px-3 py-1.5 text-xs font-semibold bg-primary/10 text-primary rounded-xl border border-primary/20" style={{ direction }}>
                       {skill}
                     </span>
                   ))}
@@ -132,12 +94,9 @@ export default function Education() {
           </motion.div>
         ))}
       </div>
-
     </div>
 
-    <SignatureSection
-      quote={t('signature.education')}
-    />
+    <SignatureSection quote={t('signature.education')} />
     </>
   );
 }

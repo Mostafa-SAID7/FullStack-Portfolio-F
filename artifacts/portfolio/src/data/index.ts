@@ -1,5 +1,5 @@
 // Personal Information
-export { PERSONAL_INFO } from './personal';
+export { PERSONAL_INFO, NAME, FULL_NAME } from './personal';
 
 // Skills and Services
 export { SKILLS } from './skills';

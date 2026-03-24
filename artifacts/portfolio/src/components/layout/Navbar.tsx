@@ -6,7 +6,7 @@ import {
   Bell, Heart, Eye, MessageCircle, Star, Info, CheckCheck
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { PERSONAL_INFO, NOTIFICATIONS } from '@/data';
+import { PERSONAL_INFO, NAME, NOTIFICATIONS } from '@/data';
 import { useTheme, useLang } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import { toast } from 'sonner';
@@ -94,7 +94,7 @@ export function Navbar() {
               <Code2 className="w-5 h-5" />
             </div>
             <span className="font-display font-black text-xl tracking-tight text-foreground">
-              M.Said<span className="text-primary">.</span>
+              {NAME}
             </span>
           </Link>
 

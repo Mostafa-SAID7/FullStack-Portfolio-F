@@ -1,8 +1,8 @@
+export const NAME = "M.Said";
+export const FULL_NAME = "Mostafa Samir Said";
+
 export const PERSONAL_INFO = {
-  name: {
-    en: "M.Said",
-    ar: "م.سعيد"
-  },
+  name: NAME,
   titles: {
     en: [
       "Full Stack Developer",
@@ -27,9 +27,10 @@ export const PERSONAL_INFO = {
   },
   email: "hello@alexdev.io",
   socials: {
-    github: "https://github.com",
+    github: "https://github.com/Mostafa-SAID7",
     linkedin: "https://linkedin.com",
     twitter: "https://twitter.com",
+    whatsapp: "https://wa.me/201000000000",
   },
   stats: [
     { 

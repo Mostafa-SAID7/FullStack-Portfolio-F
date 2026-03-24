@@ -1,3 +1,5 @@
+import { NAME } from './personal';
+
 export const REFERENCES = [
   {
     id: 1,
@@ -10,8 +12,8 @@ export const REFERENCES = [
       ar: "المدير التقني في إيرا سوفت"
     },
     text: {
-      en: "M.Said is one of the most dedicated developers I've had the pleasure of working with. His ability to architect scalable solutions while maintaining clean, readable code is exceptional.",
-      ar: "م.سعيد هو واحد من أكثر المطورين تفانياً الذين سعدت بالعمل معهم. قدرته على تصميم حلول قابلة للتوسع مع الحفاظ على كود نظيف وقابل للقراءة استثنائية."
+      en: `${NAME} is one of the most dedicated developers I've had the pleasure of working with. His ability to architect scalable solutions while maintaining clean, readable code is exceptional.`,
+      ar: `${NAME} هو واحد من أكثر المطورين تفانياً الذين سعدت بالعمل معهم. قدرته على تصميم حلول قابلة للتوسع مع الحفاظ على كود نظيف وقابل للقراءة استثنائية.`
     },
     avatar: "AK",
   },

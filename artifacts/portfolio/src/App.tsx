@@ -4,13 +4,13 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { Toaster } from "sonner";
 
 import { Layout } from "@/components/layout/Layout";
-import Home from "@/pages/Home";
-import Education from "@/pages/Education";
-import Projects from "@/pages/Projects";
-import ProjectDetail from "@/pages/ProjectDetail";
-import ProjectsAll from "@/pages/ProjectsAll";
-import Blog from "@/pages/Blog";
-import Contact from "@/pages/Contact";
+import Home from "@/pages/home";
+import Education from "@/pages/education";
+import Projects from "@/pages/projects";
+import ProjectDetail from "@/pages/project-detail";
+import ProjectsAll from "@/pages/projects-all";
+import Blog from "@/pages/blog";
+import Contact from "@/pages/contact";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 1000 * 60 * 5 } },

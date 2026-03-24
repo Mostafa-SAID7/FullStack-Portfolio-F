@@ -14,7 +14,7 @@ export function Footer() {
 
           <div className="flex flex-col items-center md:items-start gap-2">
             <span className="font-display font-bold text-xl tracking-tight text-foreground">
-              {getLocalized(PERSONAL_INFO.name)}<span className="text-primary">.</span>
+              {PERSONAL_INFO.name}
             </span>
             <p className="text-sm text-muted-foreground">
               &copy; {yearRange} All rights reserved.

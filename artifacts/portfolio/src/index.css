@@ -289,3 +289,7 @@ html {
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.9); }
 ::-webkit-scrollbar-corner { background: transparent; }
 * { scrollbar-width: thin; scrollbar-color: hsl(var(--primary) / 0.6) transparent; }
+
+/* Hide scrollbar but keep scroll functionality */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
