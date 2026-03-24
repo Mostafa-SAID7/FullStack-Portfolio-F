@@ -1,17 +1,19 @@
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, lazy, Suspense } from "react";
 import { Toaster } from "sonner";
 
 import { Layout } from "@/components/layout/Layout";
-import Home from "@/pages/home";
-import Education from "@/pages/education";
-import Projects from "@/pages/projects";
-import ProjectDetail from "@/pages/project-detail";
-import ProjectsAll from "@/pages/projects-all";
-import Blog from "@/pages/blog";
-import Contact from "@/pages/contact";
-import NotFoundPage from "@/pages/not-found";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const Home         = lazy(() => import("@/pages/home"));
+const Education    = lazy(() => import("@/pages/education"));
+const Projects     = lazy(() => import("@/pages/projects"));
+const ProjectDetail = lazy(() => import("@/pages/project-detail"));
+const ProjectsAll  = lazy(() => import("@/pages/projects-all"));
+const Blog         = lazy(() => import("@/pages/blog"));
+const Contact      = lazy(() => import("@/pages/contact"));
+const NotFoundPage = lazy(() => import("@/pages/not-found"));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 1000 * 60 * 5 } },
@@ -31,19 +33,35 @@ export const LangContext = createContext<{
 
 export const useLang = () => useContext(LangContext);
 
+function PageFallback() {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-6">
+      <Skeleton className="h-10 w-1/3" />
+      <Skeleton className="h-4 w-2/3" />
+      <Skeleton className="h-4 w-1/2" />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+        <Skeleton className="h-48 rounded-2xl" />
+        <Skeleton className="h-48 rounded-2xl" />
+      </div>
+    </div>
+  );
+}
+
 function Router() {
   return (
     <Layout>
-      <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/education" component={Education} />
-        <Route path="/projects" component={Projects} />
-        <Route path="/projects/all" component={ProjectsAll} />
-        <Route path="/projects/:slug" component={ProjectDetail} />
-        <Route path="/blog" component={Blog} />
-        <Route path="/contact" component={Contact} />
-        <Route component={NotFoundPage} />
-      </Switch>
+      <Suspense fallback={<PageFallback />}>
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/education" component={Education} />
+          <Route path="/projects" component={Projects} />
+          <Route path="/projects/all" component={ProjectsAll} />
+          <Route path="/projects/:slug" component={ProjectDetail} />
+          <Route path="/blog" component={Blog} />
+          <Route path="/contact" component={Contact} />
+          <Route component={NotFoundPage} />
+        </Switch>
+      </Suspense>
     </Layout>
   );
 }

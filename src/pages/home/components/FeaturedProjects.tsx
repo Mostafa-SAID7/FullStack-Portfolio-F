@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { Code2, ArrowRight, ArrowUpRight, Flame, ExternalLink } from 'lucide-react';
@@ -5,7 +6,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { PROJECTS } from '@/data';
 import { useTheme } from '@/App';
 
-export function FeaturedProjects() {
+export const FeaturedProjects = memo(function FeaturedProjects() {
   const { t, getLocalized } = useTranslation();
   const { isDark } = useTheme();
 
@@ -118,6 +119,7 @@ export function FeaturedProjects() {
                 src={`/${project.image}`}
                 alt={getLocalized(project.title)}
                 className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
                 onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
               />
               <div className="absolute inset-0 flex items-center justify-center -z-0">
@@ -178,4 +180,4 @@ export function FeaturedProjects() {
       </motion.div>
     </section>
   );
-}
+});

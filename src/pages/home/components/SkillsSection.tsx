@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'wouter';
 import { ChevronRight } from 'lucide-react';
@@ -13,7 +14,7 @@ const SKILL_ICONS: Record<string, string> = {
   css: '/icons/css.png',
 };
 
-export function SkillsSection() {
+export const SkillsSection = memo(function SkillsSection() {
   const { t, getLocalized } = useTranslation();
 
   return (
@@ -38,7 +39,7 @@ export function SkillsSection() {
             className="flex flex-col items-center gap-2 cursor-default"
           >
             <div className="w-16 h-16 flex items-center justify-center rounded-2xl bg-secondary/60 border border-border p-2 shadow-sm">
-              <img src={SKILL_ICONS[skill.iconKey]} alt={getLocalized(skill.name)} className="w-full h-full object-contain drop-shadow-sm" />
+              <img src={SKILL_ICONS[skill.iconKey]} alt={getLocalized(skill.name)} className="w-full h-full object-contain drop-shadow-sm" loading="lazy" />
             </div>
             <span className="text-[11px] font-semibold text-muted-foreground text-center leading-tight">{getLocalized(skill.name)}</span>
           </motion.div>
@@ -52,4 +53,4 @@ export function SkillsSection() {
       </div>
     </section>
   );
-}
+});

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { MessageCircle, Eye, Github, Linkedin, Mail } from 'lucide-react';
 import { useTypewriter } from '@/hooks/use-typewriter';
@@ -32,7 +33,7 @@ interface HeroSectionProps {
   onCvClick: () => void;
 }
 
-export function HeroSection({ onContactClick, onCvClick }: HeroSectionProps) {
+export const HeroSection = memo(function HeroSection({ onContactClick, onCvClick }: HeroSectionProps) {
   const { t, getLocalized } = useTranslation();
   const typedText = useTypewriter(getLocalized(PERSONAL_INFO.titles));
 
@@ -81,4 +82,4 @@ export function HeroSection({ onContactClick, onCvClick }: HeroSectionProps) {
       </motion.div>
     </section>
   );
-}
+});

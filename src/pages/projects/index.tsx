@@ -6,6 +6,7 @@ import { PROJECTS, EXPERIENCE, REFERENCES, BRANDS } from "@/data";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/App";
 import { useTranslation } from "@/hooks/use-translation";
+import { useSEO } from "@/hooks/use-seo";
 import SignatureSection from "@/components/layout/SignatureSection";
 import PageHeader from "@/components/layout/PageHeader";
 import { ExperienceCard } from "./components/ExperienceCard";
@@ -35,6 +36,12 @@ export default function Projects() {
 
   const [workModal, setWorkModal] = useState(false);
   const [refModal,  setRefModal]  = useState(false);
+
+  useSEO({
+    title: 'Projects',
+    description: 'Explore my portfolio of full-stack projects built with React, Next.js, Angular, and .NET — from e-commerce platforms to SaaS dashboards.',
+    canonical: '/projects',
+  });
 
   return (
     <div className="relative min-h-screen">

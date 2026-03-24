@@ -4,6 +4,7 @@ import { EDUCATION } from '@/data';
 import { useTranslation } from '@/hooks/use-translation';
 import { useTheme } from '@/App';
 import { cn } from '@/lib/utils';
+import { useSEO } from '@/hooks/use-seo';
 import SignatureSection from '@/components/layout/SignatureSection';
 import PageHeader from '@/components/layout/PageHeader';
 
@@ -16,6 +17,12 @@ const iconMap: Record<string, React.ReactNode> = {
 export default function Education() {
   const { isDark } = useTheme();
   const { getLocalized, t, isRTL, direction } = useTranslation();
+
+  useSEO({
+    title: 'Education',
+    description: 'My academic background and educational journey in computer science, software engineering, and modern web development.',
+    canonical: '/education',
+  });
   return (
     <>
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20" dir={direction}>

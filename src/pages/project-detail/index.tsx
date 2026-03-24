@@ -4,12 +4,13 @@ import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
-  Github, ChevronRight, ChevronLeft, ArrowLeft, ChevronDown,
+  Github, ChevronRight, ArrowLeft, ChevronDown,
 } from 'lucide-react';
 import { PROJECTS, PROJECT_COMMENTS, WIREFRAME_DATA, getOverviewData } from '@/data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
+import { useSEO } from '@/hooks/use-seo';
 import { TabNav } from '@/components/ui/tab-nav';
 
 import { WireframePanel } from './components/WireframePanel';
@@ -71,6 +72,13 @@ export default function ProjectDetail() {
   }, [lightboxOpen]);
 
   const wireframe = WIREFRAME_DATA[project?.slug ?? ''] ?? { tools: ['Figma'], pages: ['Home', 'Settings'] };
+
+  useSEO({
+    title: project ? getLocalized(project.title) : 'Project',
+    description: project ? getLocalized(project.description) : undefined,
+    canonical: project ? `/projects/${project.slug}` : undefined,
+    ogImage: project?.image ? `/${project.image}` : undefined,
+  });
   const [activeSketchSection, setActiveSketchSection] = useState(0);
   const sketchSections = getSections(wireframe.pages[0] ?? 'Dashboard');
 
@@ -176,7 +184,8 @@ export default function ProjectDetail() {
                     {project.gallery[activeGalleryIdx] ? (
                       <img src={`/${project.gallery[activeGalleryIdx]}`}
                         alt={`${getLocalized(project.title)} screenshot ${activeGalleryIdx + 1}`}
-                        className="w-full h-full object-cover" />
+                        className="w-full h-full object-cover"
+                        loading="lazy" />
                     ) : (
                       <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
                     )}
@@ -236,7 +245,7 @@ export default function ProjectDetail() {
                     style={{ backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`, backgroundSize: '10px 10px', backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 90%)' }}>
                     {available && project.gallery[galleryIdx] ? (
                       <img src={`/${project.gallery[galleryIdx]}`} alt={`${getLocalized(project.title)} ${galleryIdx + 1}`}
-                        className="absolute inset-0 w-full h-full object-cover" />
+                        className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span className="text-2xl font-black text-primary/25">{(offset + 1).toString().padStart(2, '0')}</span>

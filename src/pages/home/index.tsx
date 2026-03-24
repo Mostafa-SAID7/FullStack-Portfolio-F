@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSEO } from '@/hooks/use-seo';
 import { ChatWidget } from './components/ChatWidget';
 import { Lightbox } from '@/components/ui/lightbox';
 import { ProfileSidebar } from './components/ProfileSidebar';
@@ -12,6 +13,12 @@ import { ExperienceSection } from './components/ExperienceSection';
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+
+  useSEO({
+    title: 'Full Stack Developer Portfolio',
+    description: 'Full Stack Developer specializing in React, Next.js, Angular, and .NET. Building exceptional, accessible digital experiences. Available for freelance and full-time roles.',
+    canonical: '/',
+  });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

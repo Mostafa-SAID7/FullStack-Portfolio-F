@@ -7,6 +7,7 @@ import { BLOG_POSTS } from '@/data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
+import { useSEO } from '@/hooks/use-seo';
 import SignatureSection from '@/components/layout/SignatureSection';
 import PageHeader from '@/components/layout/PageHeader';
 import { ArticleModal } from './components/ArticleModal';
@@ -25,6 +26,12 @@ function parseMinutes(readTime: string) { return parseInt(readTime) || 0; }
 export default function Blog() {
   const { isDark } = useTheme();
   const { t, getLocalized } = useTranslation();
+
+  useSEO({
+    title: 'Blog',
+    description: 'Articles and insights on web development, React, TypeScript, system design, and modern engineering practices.',
+    canonical: '/blog',
+  });
   const [search, setSearch]       = useState('');
   const [activeTag, setActiveTag] = useState('All');
   const [sort, setSort]           = useState('newest');

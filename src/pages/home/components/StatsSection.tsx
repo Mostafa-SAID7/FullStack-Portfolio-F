@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from '@/hooks/use-translation';
 import { PERSONAL_INFO } from '@/data';
 import { useTheme } from '@/App';
 
-export function StatsSection() {
+export const StatsSection = memo(function StatsSection() {
   const { getLocalized } = useTranslation();
   const { isDark } = useTheme();
 
@@ -32,4 +33,4 @@ export function StatsSection() {
       </div>
     </section>
   );
-}
+});

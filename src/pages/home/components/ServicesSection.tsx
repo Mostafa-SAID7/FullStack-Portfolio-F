@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from '@/hooks/use-translation';
 import { SERVICES } from '@/data';
 import { useTheme } from '@/App';
 
-export function ServicesSection() {
+export const ServicesSection = memo(function ServicesSection() {
   const { t, getLocalized } = useTranslation();
   const { isDark } = useTheme();
 
@@ -55,4 +56,4 @@ export function ServicesSection() {
       </div>
     </section>
   );
-}
+});

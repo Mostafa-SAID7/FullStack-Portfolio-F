@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Eye, Flame, Star, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -39,7 +40,7 @@ interface Props {
   onClick: () => void;
 }
 
-export function ProjectGridCard({ project, index, isDark, onClick }: Props) {
+export const ProjectGridCard = memo(function ProjectGridCard({ project, index, isDark, onClick }: Props) {
   const { t, getLocalized } = useTranslation();
   const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
   const phaseEn   = typeof project.phase  === 'string' ? project.phase  : project.phase.en;
@@ -77,6 +78,7 @@ export function ProjectGridCard({ project, index, isDark, onClick }: Props) {
       <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
         <img src={`/${project.image}`} alt={getLocalized(project.title)}
           className="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <span className="text-5xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
@@ -117,9 +119,9 @@ export function ProjectGridCard({ project, index, isDark, onClick }: Props) {
       </div>
     </motion.div>
   );
-}
+});
 
-export function ProjectListCard({ project, index, isDark, onClick }: Props) {
+export const ProjectListCard = memo(function ProjectListCard({ project, index, isDark, onClick }: Props) {
   const { t, getLocalized } = useTranslation();
   const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
   const phaseEn   = typeof project.phase  === 'string' ? project.phase  : project.phase.en;
@@ -143,6 +145,7 @@ export function ProjectListCard({ project, index, isDark, onClick }: Props) {
       <div className="hidden sm:block w-16 h-12 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 relative">
         <img src={`/${project.image}`} alt={getLocalized(project.title)}
           className="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <span className="text-xs font-black text-primary/20">{project.id.toString().padStart(2, '0')}</span>
@@ -181,4 +184,4 @@ export function ProjectListCard({ project, index, isDark, onClick }: Props) {
       <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
     </motion.div>
   );
-}
+});

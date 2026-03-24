@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, memo } from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle, Terminal, Eye, Github, Linkedin, Mail } from 'lucide-react';
 import { PERSONAL_INFO, FULL_NAME } from '@/data';
@@ -67,7 +67,7 @@ interface ProfileSidebarProps {
   onCvClick: () => void;
 }
 
-export function ProfileSidebar({ onContactClick, onCvClick }: ProfileSidebarProps) {
+export const ProfileSidebar = memo(function ProfileSidebar({ onContactClick, onCvClick }: ProfileSidebarProps) {
   const { t, isRTL } = useTranslation();
   const { isDark } = useTheme();
   const [maxHeight, setMaxHeight] = useState('calc(100vh - 96px - 16px)');
@@ -135,13 +135,20 @@ export function ProfileSidebar({ onContactClick, onCvClick }: ProfileSidebarProp
           initial="idle"
           whileHover="hovered"
         >
-          <motion.img
-            src={imgProfile}
-            alt={PERSONAL_INFO.name}
-            className="w-full h-full object-cover object-center"
+          <motion.div
+            className="w-full h-full"
             variants={{ idle: { scale: 1 }, hovered: { scale: 1.09 } }}
             transition={{ type: 'spring', stiffness: 180, damping: 22 }}
-          />
+          >
+            <img
+              src={imgProfile}
+              alt={PERSONAL_INFO.name}
+              className="w-full h-full object-cover object-center"
+              loading="lazy"
+              width={384}
+              height={216}
+            />
+          </motion.div>
           <motion.div
             className="absolute inset-0"
             variants={{ idle: { opacity: 0 }, hovered: { opacity: 1 } }}
@@ -244,4 +251,4 @@ export function ProfileSidebar({ onContactClick, onCvClick }: ProfileSidebarProp
       </motion.div>
     </>
   );
-}
+});

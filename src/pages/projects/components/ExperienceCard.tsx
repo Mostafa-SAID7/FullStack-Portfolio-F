@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { Calendar, MapPin } from 'lucide-react';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import { EXPERIENCE } from '@/data';
 
-export function ExperienceCard({ exp }: { exp: typeof EXPERIENCE[0] }) {
+export const ExperienceCard = memo(function ExperienceCard({ exp }: { exp: typeof EXPERIENCE[0] }) {
   const { isDark } = useTheme();
   const { getLocalized } = useTranslation();
   return (
@@ -40,4 +41,4 @@ export function ExperienceCard({ exp }: { exp: typeof EXPERIENCE[0] }) {
       </div>
     </div>
   );
-}
+});

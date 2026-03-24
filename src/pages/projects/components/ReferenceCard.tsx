@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Quote } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
@@ -8,7 +9,7 @@ const AVATAR_COLORS: Record<string, string> = {
   AK: "bg-purple-600", OH: "bg-blue-600", NM: "bg-pink-600", YI: "bg-cyan-600",
 };
 
-export function ReferenceCard({ ref }: { ref: typeof REFERENCES[0] }) {
+export const ReferenceCard = memo(function ReferenceCard({ ref }: { ref: typeof REFERENCES[0] }) {
   const { isDark } = useTheme();
   const { getLocalized } = useTranslation();
   return (
@@ -35,4 +36,4 @@ export function ReferenceCard({ ref }: { ref: typeof REFERENCES[0] }) {
       </div>
     </div>
   );
-}
+});

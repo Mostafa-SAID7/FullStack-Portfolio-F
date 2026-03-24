@@ -1,8 +1,7 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Minimize2 } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data';
-import { useTranslation } from '@/hooks/use-translation';
 const imgProfile = '/attachments/profile.jpg';
 
 interface Message {
@@ -43,8 +42,7 @@ interface ChatWidgetProps {
   onClose: () => void;
 }
 
-export function ChatWidget({ open, onClose }: ChatWidgetProps) {
-  const { getLocalized } = useTranslation();
+export const ChatWidget = memo(function ChatWidget({ open, onClose }: ChatWidgetProps) {
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
@@ -100,7 +98,7 @@ export function ChatWidget({ open, onClose }: ChatWidgetProps) {
           {/* Header */}
           <div className="flex items-center gap-3 px-4 py-3 bg-primary text-primary-foreground shrink-0">
             <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-white/30 shrink-0 bg-primary-foreground/20">
-              <img src={imgProfile} alt={PERSONAL_INFO.name} className="w-full h-full object-cover object-top" />
+              <img src={imgProfile} alt={PERSONAL_INFO.name} className="w-full h-full object-cover object-top" loading="lazy" width={36} height={36} />
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-black text-sm leading-none truncate">{PERSONAL_INFO.name}</p>
@@ -149,7 +147,7 @@ export function ChatWidget({ open, onClose }: ChatWidgetProps) {
                     >
                       {msg.from === 'me' && (
                         <div className="w-6 h-6 rounded-full overflow-hidden shrink-0 mb-0.5">
-                          <img src={imgProfile} alt="" className="w-full h-full object-cover object-top" />
+                          <img src={imgProfile} alt="" className="w-full h-full object-cover object-top" loading="lazy" width={24} height={24} aria-hidden="true" />
                         </div>
                       )}
                       <div className="max-w-[75%]">
@@ -180,7 +178,7 @@ export function ChatWidget({ open, onClose }: ChatWidgetProps) {
                         className="flex items-end gap-2"
                       >
                         <div className="w-6 h-6 rounded-full overflow-hidden shrink-0">
-                          <img src={imgProfile} alt="" className="w-full h-full object-cover object-top" />
+                          <img src={imgProfile} alt="" className="w-full h-full object-cover object-top" loading="lazy" width={24} height={24} aria-hidden="true" />
                         </div>
                         <div className="bg-secondary rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-1">
                           {[0, 1, 2].map((i) => (
@@ -226,4 +224,4 @@ export function ChatWidget({ open, onClose }: ChatWidgetProps) {
       )}
     </AnimatePresence>
   );
-}
+});

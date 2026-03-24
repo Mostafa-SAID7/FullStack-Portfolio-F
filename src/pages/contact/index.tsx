@@ -4,9 +4,16 @@ import { useTranslation } from '@/hooks/use-translation';
 import PageHeader from '@/components/layout/PageHeader';
 import { ContactMap } from './components/ContactMap';
 import { ContactForm } from './components/ContactForm';
+import { useSEO } from '@/hooks/use-seo';
 
 export default function Contact() {
   const { t } = useTranslation();
+
+  useSEO({
+    title: 'Contact',
+    description: 'Get in touch with Mostafa Samir Said. Available for freelance projects, full-time roles, and collaborations.',
+    canonical: '/contact',
+  });
 
   return (
     <>

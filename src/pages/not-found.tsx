@@ -3,6 +3,7 @@ import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
 import { Home, ArrowLeft, FolderOpen } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
+import { useSEO } from '@/hooks/use-seo';
 
 const GLITCH_CHARS = '!<>-_\\/[]{}—=+*^?#@$%&';
 
@@ -31,6 +32,8 @@ export default function NotFound() {
   const { t, isRTL } = useTranslation();
   const [location] = useLocation();
   const [glitching, setGlitching] = useState(false);
+
+  useSEO({ title: '404 — Page Not Found', noIndex: true });
 
   const subtitle = t('notFound.subtitle');
   const glitchedSubtitle = useGlitch(subtitle, glitching);
