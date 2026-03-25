@@ -144,23 +144,6 @@ export default function ProjectDetail() {
         </span>
       </motion.div>
 
-      {/* Meta badges: Status, Sub-niche, Architecture, Work */}
-      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}
-        className="flex flex-wrap items-center gap-2 mb-6">
-        <span className="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-xl border border-blue-500/30 text-blue-400 bg-blue-500/10">
-          {project.status}
-        </span>
-        <span className="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-xl border border-primary/30 text-primary bg-primary/10">
-          {project.subNiche}
-        </span>
-        <span className="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-xl border border-border text-muted-foreground bg-secondary">
-          {project.architecture}
-        </span>
-        <span className="px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-xl border border-border text-muted-foreground bg-secondary">
-          {project.context}
-        </span>
-      </motion.div>
-
       {/* Image section */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="mb-8">
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 mb-3">
@@ -172,6 +155,15 @@ export default function ProjectDetail() {
                 {cat}
               </button>
             ))}
+            <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
+              {project.subNiche}
+            </span>
+            <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
+              {project.architecture}
+            </span>
+            <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
+              {project.context}
+            </span>
           </div>
           <div className="flex items-center gap-2 overflow-x-auto">
             <TabNav tabs={IMAGE_TABS} active={activeImageTab} onChange={setActiveImageTab} />
