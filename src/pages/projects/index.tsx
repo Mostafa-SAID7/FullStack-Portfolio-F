@@ -73,15 +73,15 @@ export default function Projects() {
                 }}
                 onClick={() => navigate(`/projects/${project.slug}`)}
               >
-                <div className="flex items-start justify-between px-4 pt-4 pb-2">
+                <div className="flex items-center justify-between px-4 pt-4 pb-2">
                   <span className="text-xs font-black text-muted-foreground tracking-widest">{project.year}</span>
-                  <div className="flex flex-col items-end gap-1">
+                  <div className="flex items-center gap-1.5">
                     {badge && (
                       <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
                         {badge.icon} {t(badge.key).toUpperCase()}
                       </span>
                     )}
-                    <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
+                    <span className={cn("px-2.5 py-1 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
                       {getLocalized(project.phase)}
                     </span>
                   </div>
