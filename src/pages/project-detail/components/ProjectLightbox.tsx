@@ -44,13 +44,16 @@ export function ProjectLightbox({ open, onClose, gallery, activeIdx, onPrev, onN
             <motion.div key={activeIdx} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.18 }}
               onClick={e => e.stopPropagation()}
-              className="relative z-10 w-[85vw] max-w-5xl aspect-video rounded-2xl overflow-hidden border border-white/10"
-              style={{ backgroundImage: `radial-gradient(circle, hsl(0 84% 47% / 0.22) 1px, transparent 1px)`, backgroundSize: '24px 24px', backgroundColor: 'hsl(0 0% 8%)' }}>
+              className="relative z-10 max-w-5xl w-[90vw] max-h-[85vh] rounded-2xl overflow-hidden border border-white/10 flex items-center justify-center"
+              style={{ backgroundColor: 'hsl(0 0% 6%)' }}>
               {gallery[activeIdx] ? (
-                <img src={`/${gallery[activeIdx]}`} alt={`${projectTitle} screenshot ${activeIdx + 1}`}
-                  className="absolute inset-0 w-full h-full object-contain" />
+                <img
+                  src={`/${gallery[activeIdx]}`}
+                  alt={`${projectTitle} screenshot ${activeIdx + 1}`}
+                  className="block w-full h-auto max-h-[85vh] object-contain"
+                />
               ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                <div className="w-full aspect-video flex flex-col items-center justify-center gap-3">
                   <span className="text-[10rem] font-black leading-none text-primary/10 select-none">
                     {(activeIdx + 1).toString().padStart(2, '0')}
                   </span>
@@ -59,7 +62,6 @@ export function ProjectLightbox({ open, onClose, gallery, activeIdx, onPrev, onN
                   </span>
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
             </motion.div>
           </AnimatePresence>
           <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2">
