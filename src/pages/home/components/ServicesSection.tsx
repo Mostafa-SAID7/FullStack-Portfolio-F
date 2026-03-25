@@ -9,19 +9,19 @@ export const ServicesSection = memo(function ServicesSection() {
   const { isDark } = useTheme();
 
   return (
-    <section className="py-8">
+    <section className="py-10">
       <motion.div
         initial={{ opacity: 0, x: -30 }}
         whileInView={{ opacity: 1, x: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="flex items-center gap-3 mb-10"
+        className="flex items-center gap-3 mb-8"
       >
         <div className="w-1 h-7 rounded-full bg-primary" />
         <h2 className="text-2xl md:text-3xl font-black">{t('home.services.title')}</h2>
       </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {SERVICES.map((service, i) => {
           const directions = [{ x: -40 }, { x: 40 }, { x: -40 }, { x: 40 }];
           return (

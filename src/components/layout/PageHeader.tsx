@@ -46,7 +46,7 @@ export default function PageHeader({
   return (
     <div className={cn(
       isCenter ? 'text-center' : isRTL ? 'text-right' : 'text-left', 
-      'mb-16', 
+      'mb-12', 
       className
     )}>
       {badge && (
@@ -81,7 +81,7 @@ export default function PageHeader({
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: badge ? 0.1 : 0.05 }}
           className={cn(
-            'text-muted-foreground text-lg leading-relaxed',
+            'text-muted-foreground text-base sm:text-lg leading-relaxed',
             isCenter && 'max-w-2xl mx-auto',
             !isCenter && isRTL && 'text-right',
             !isCenter && !isRTL && 'text-left'

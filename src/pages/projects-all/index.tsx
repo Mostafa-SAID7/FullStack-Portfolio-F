@@ -68,7 +68,7 @@ export default function ProjectsAll() {
   const clearFilters = () => { setSearch(''); setActiveFilter('All'); resetPage(); };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pt-24">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10">
 
       <motion.nav initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
         className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground mb-8">

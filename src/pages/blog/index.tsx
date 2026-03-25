@@ -79,7 +79,7 @@ export default function Blog() {
 
   return (
     <>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
       <PageHeader
         title={t('blog.title')}
         highlight={t('blog.title')}
@@ -91,7 +91,7 @@ export default function Blog() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-14 rounded-xl overflow-hidden glass-panel group card-hover cursor-pointer"
+          className="mb-10 rounded-xl overflow-hidden glass-panel group card-hover cursor-pointer"
           onClick={() => setModal(featured)}
         >
           <div className="grid grid-cols-1 md:grid-cols-2">
@@ -112,10 +112,10 @@ export default function Blog() {
                   {featured.source}
                 </span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 leading-tight group-hover:text-primary transition-colors">
+              <h2 className="text-2xl md:text-3xl font-black text-foreground mb-4 leading-tight group-hover:text-primary transition-colors">
                 {getLocalized(featured.title)}
               </h2>
-              <p className="text-muted-foreground text-lg mb-8 leading-relaxed">{getLocalized(featured.excerpt)}</p>
+              <p className="text-muted-foreground text-sm sm:text-base mb-6 leading-relaxed">{getLocalized(featured.excerpt)}</p>
               <div className="mt-auto flex items-center justify-between">
                 <div className="flex gap-2 flex-wrap">
                   {featured.tags.map(tag => (
@@ -159,7 +159,7 @@ export default function Blog() {
 
       {/* Posts Grid / List */}
       {gridPosts.length > 0 ? (
-        <div className={cn('mb-10', viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7' : 'flex flex-col gap-4')}>
+        <div className={cn('mb-10', viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' : 'flex flex-col gap-4')}>
           {gridPosts.map((post, i) => (
             viewMode === 'grid' ? (
               <motion.article key={post.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}

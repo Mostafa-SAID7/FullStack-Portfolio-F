@@ -9,7 +9,7 @@ export const ExperienceSection = memo(function ExperienceSection() {
   const { isDark } = useTheme();
 
   return (
-    <section className="py-8">
+    <section className="py-10">
       <motion.div
         initial={{ opacity: 0, x: -30 }}
         whileInView={{ opacity: 1, x: 0 }}

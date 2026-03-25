@@ -85,7 +85,7 @@ export default function SignatureSection({
   const [hovered, setHovered] = useState(false);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 pb-16 flex justify-center">
+    <div className="px-4 sm:px-6 lg:px-8 pb-12 flex justify-center">
       <ImageLightbox open={lightboxOpen} onClose={() => setLightboxOpen(false)} />
 
       <motion.div

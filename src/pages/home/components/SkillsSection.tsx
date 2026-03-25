@@ -20,11 +20,11 @@ export const SkillsSection = memo(function SkillsSection() {
   return (
     <section className="py-10">
       <div className="text-center mb-8">
-        <h2 className="text-3xl md:text-4xl font-black mb-4">
+        <h2 className="text-2xl md:text-3xl font-black mb-3">
           {t('home.skills.technicalArsenal').split(' ')[0]}{' '}
           <span className="text-gradient">{t('home.skills.technicalArsenal').split(' ')[1]}</span>
         </h2>
-        <p className="text-muted-foreground text-lg max-w-2xl mx-auto">{t('home.skills.toolsDescription')}</p>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">{t('home.skills.toolsDescription')}</p>
       </div>
 
       <div className="grid grid-cols-3 md:grid-cols-6 gap-4 max-w-3xl mx-auto">

@@ -11,7 +11,7 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
   const { isDark } = useTheme();
 
   return (
-    <section className="py-8">
+    <section className="py-10">
       <div className="flex items-start justify-between mb-2">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -29,12 +29,12 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ delay: 0.15 }}
-        className="text-sm text-muted-foreground mb-10 pl-4"
+        className="text-sm text-muted-foreground mb-8 pl-4"
       >
         {t('home.projects.description')}
       </motion.p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {PROJECTS.filter(p => p.featured).slice(0, 2).map((project, i) => (
           <motion.div
             key={project.id}

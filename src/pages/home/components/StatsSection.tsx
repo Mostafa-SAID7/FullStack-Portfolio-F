@@ -9,7 +9,7 @@ export const StatsSection = memo(function StatsSection() {
   const { isDark } = useTheme();
 
   return (
-    <section className="pb-5 pt-1">
+    <section className="py-10">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {PERSONAL_INFO.stats.map((stat, i) => (
           <motion.div

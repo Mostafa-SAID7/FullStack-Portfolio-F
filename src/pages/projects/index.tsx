@@ -47,7 +47,7 @@ export default function Projects() {
     <div className="relative min-h-screen">
 
       {/* Hero */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <PageHeader
           title={t('projects.title')}
           highlight={t('projects.title')}
@@ -137,7 +137,7 @@ export default function Projects() {
       </div>
 
       {/* Brands Ticker */}
-      <div className="border-y border-border overflow-hidden py-5 mb-20">
+      <div className="border-y border-border overflow-hidden py-5 mb-16">
         <div className="flex animate-[marquee_28s_linear_infinite] w-max gap-10">
           {ticker.map((brand, i) => (
             <div key={i} className="flex items-center gap-3 shrink-0">
@@ -152,13 +152,13 @@ export default function Projects() {
       </div>
 
       {/* Work History + References */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:items-stretch [&>*]:flex [&>*]:flex-col">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:items-stretch [&>*]:flex [&>*]:flex-col">
 
           <motion.section initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <div className="flex items-center gap-3 mb-8">
               <div className="w-1 h-7 rounded-full bg-primary" />
-              <h2 className="text-2xl font-black uppercase tracking-widest">{t('projects.details.workHistory')}</h2>
+              <h2 className="text-2xl md:text-3xl font-black">{t('projects.details.workHistory')}</h2>
             </div>
             <div className="space-y-4 mb-4 flex-1">
               {EXPERIENCE.slice(0, WORK_PREVIEW).map((exp, i) => (
@@ -182,7 +182,7 @@ export default function Projects() {
           <motion.section initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
             <div className="flex items-center gap-3 mb-8">
               <div className="w-1 h-7 rounded-full bg-primary" />
-              <h2 className="text-2xl font-black uppercase tracking-widest">{t('projects.details.references')}</h2>
+              <h2 className="text-2xl md:text-3xl font-black">{t('projects.details.references')}</h2>
             </div>
             <div className="space-y-4 mb-4 flex-1">
               {REFERENCES.slice(0, REF_PREVIEW).map((ref, i) => (

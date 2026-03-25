@@ -25,7 +25,7 @@ export default function Education() {
   });
   return (
     <>
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20" dir={direction}>
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20" dir={direction}>
       <PageHeader
         title={t('education.journey')}
         highlight={t('education.journey')}
@@ -34,7 +34,7 @@ export default function Education() {
       />
 
       <div className={cn(
-        "relative space-y-16",
+        "relative space-y-12",
         isRTL
           ? "border-r-2 border-primary/30 mr-8 sm:mr-10 pr-8 sm:pr-16"
           : "border-l-2 border-primary/30 ml-8 sm:ml-10 pl-8 sm:pl-16"
@@ -66,10 +66,10 @@ export default function Education() {
             >
               <div className={cn("flex flex-col gap-4 mb-6", isRTL ? "items-end text-right" : "items-start text-left")}>
                 <div className="w-full">
-                  <h3 className={cn("text-xl font-black text-foreground mb-2 leading-tight", isRTL ? "text-right" : "text-left")} style={{ direction }}>
+                  <h3 className={cn("text-base font-black text-foreground mb-2 leading-tight", isRTL ? "text-right" : "text-left")} style={{ direction }}>
                     {getLocalized(item.degree)}
                   </h3>
-                  <h4 className={cn("text-base font-semibold text-primary mb-3", isRTL ? "text-right" : "text-left")} style={{ direction }}>
+                  <h4 className={cn("text-sm font-semibold text-primary mb-3", isRTL ? "text-right" : "text-left")} style={{ direction }}>
                     {getLocalized(item.institution)}
                   </h4>
                 </div>

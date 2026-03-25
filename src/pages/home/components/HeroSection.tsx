@@ -38,7 +38,7 @@ export const HeroSection = memo(function HeroSection({ onContactClick, onCvClick
   const typedText = useTypewriter(getLocalized(PERSONAL_INFO.titles));
 
   return (
-    <section className="flex flex-col justify-center pt-8 pb-3">
+    <section className="py-10">
       <motion.div className="space-y-5" variants={containerVariants} initial="hidden" animate="visible">
         <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-primary/10 border border-primary/30 text-sm font-semibold text-primary">
           <span className="relative flex h-2 w-2">
