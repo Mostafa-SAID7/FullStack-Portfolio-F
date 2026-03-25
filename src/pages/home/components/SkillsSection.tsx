@@ -32,7 +32,7 @@ export const SkillsSection = memo(function SkillsSection() {
   const { t, isRTL } = useTranslation();
 
   return (
-    <section className="overflow-visible max-w-7xl mx-auto pt-24 pb-32 px-6 relative">
+    <section className="overflow-visible py-10 relative">
       {/* Styles for enhanced local animations */}
       <style>{`
         @keyframes flow-custom {
@@ -116,7 +116,7 @@ export const SkillsSection = memo(function SkillsSection() {
       </div>
 
       {/* Header Content */}
-      <div className="relative z-10 text-center mb-20">
+      <div className="relative z-10 text-center mb-10">
         <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
           {t('home.skills.technicalArsenal').split(' ')[0]}{' '}
           <span className="text-gradient">{t('home.skills.technicalArsenal').split(' ')[1]}</span>
@@ -150,7 +150,7 @@ export const SkillsSection = memo(function SkillsSection() {
             return (
               <g key={`desk-flow-${i}`}>
                 <path d={`M ${x},${y} C ${x},${y + 100} 490,750 500,880`} fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
-                <path className="animate-flow-custom" stroke-dasharray="20, 600" d={`M ${x},${y} C ${x},${y + 100} 490,750 500,880`} fill="none" stroke="#f87171" strokeWidth="2.5" filter="url(#glowRed)"
+                <path className="animate-flow-custom" strokeDasharray="20, 600" d={`M ${x},${y} C ${x},${y + 100} 490,750 500,880`} fill="none" stroke="#f87171" strokeWidth="2.5" filter="url(#glowRed)"
                   style={{ animationDuration: `${4 + i * 0.5}s`, opacity: 0.8, strokeLinecap: 'round' }} />
               </g>
             );
@@ -168,7 +168,7 @@ export const SkillsSection = memo(function SkillsSection() {
             return (
               <g key={`mob-flow-${i}`}>
                 <path d={`M ${x},${y} C ${x},${y + 60} 490,820 500,940`} fill="none" stroke="rgba(255,255,255,0.02)" strokeWidth="1" />
-                <path className="animate-flow-custom" stroke-dasharray="15, 400" d={`M ${x},${y} C ${x},${y + 60} 490,820 500,940`} fill="none" stroke="#f87171" strokeWidth="1.5" filter="url(#glowRed)"
+                <path className="animate-flow-custom" strokeDasharray="15, 400" d={`M ${x},${y} C ${x},${y + 60} 490,820 500,940`} fill="none" stroke="#f87171" strokeWidth="1.5" filter="url(#glowRed)"
                   style={{ animationDuration: `${4 + i * 0.4}s`, opacity: 0.6, strokeLinecap: 'round' }} />
               </g>
             );
@@ -194,7 +194,7 @@ export const SkillsSection = memo(function SkillsSection() {
         </div>
 
         {/* Central Convergence Hub */}
-        <div className="flex mt-20 z-20 relative justify-center">
+        <div className="flex mt-10 z-20 relative justify-center">
           <div className="flex relative items-center justify-center">
             {/* Connection Tip & Beam */}
             <div className="absolute -top-32 h-32 w-[2px] bg-gradient-to-b from-transparent via-primary/50 to-primary shadow-[0_0_20px_#ef4444] overflow-hidden">

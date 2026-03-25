@@ -8,7 +8,6 @@ import { StatsSection } from './components/StatsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ServicesSection } from './components/ServicesSection';
 import { FeaturedProjects } from './components/FeaturedProjects';
-import { ExperienceSection } from './components/ExperienceSection';
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
@@ -31,7 +30,6 @@ export default function Home() {
           <SkillsSection />
           <ServicesSection />
           <FeaturedProjects />
-          <ExperienceSection />
         </div>
 
         {/* ── RIGHT: Sidebar ── */}

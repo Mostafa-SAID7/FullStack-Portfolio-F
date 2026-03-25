@@ -18,22 +18,33 @@ function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: numb
       style={{
         height,
         borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-        background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
       }}
     >
-      {/* Dot pattern background */}
-      <div className="absolute inset-0"
-        style={{
-          backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1.5px, transparent 1.5px)`,
-          backgroundSize: '20px 20px',
-        }}
-      />
+      {/* Real client photo */}
+      {refItem.image && (
+        <img
+          src={refItem.image}
+          alt={getLocalized(refItem.name)}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      )}
+
+      {/* Fallback dot pattern when no image */}
+      {!refItem.image && (
+        <div className="absolute inset-0"
+          style={{
+            background: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 94%)',
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1.5px, transparent 1.5px)`,
+            backgroundSize: '20px 20px',
+          }}
+        />
+      )}
 
       {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent" />
 
-      {/* Avatar circle */}
-      <div className="absolute top-5 start-5 w-12 h-12 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-black text-sm z-10">
+      {/* Avatar initials (top corner) */}
+      <div className="absolute top-5 start-5 w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-black text-xs z-10">
         {refItem.avatar}
       </div>
 
@@ -77,20 +88,8 @@ export function TestimonialsWall() {
   const { isDark } = useTheme();
 
   return (
-    <section className="relative overflow-hidden py-24">
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0"
-          style={{
-            background: isDark
-              ? 'radial-gradient(circle at top, rgba(220,38,38,0.06), transparent 40%)'
-              : 'radial-gradient(circle at top, rgba(220,38,38,0.04), transparent 40%)',
-          }}
-        />
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[700px] h-[300px] rounded-full blur-[120px]"
-          style={{ background: isDark ? 'hsl(0 84% 47% / 0.08)' : 'hsl(0 84% 47% / 0.05)' }}
-        />
-      </div>
+    <section className="relative overflow-hidden py-10">
+      {/* Background removed */}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
