@@ -55,7 +55,7 @@ export default function Projects() {
         />
 
         {/* Cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-16">
           {featured.map((project, i) => {
             const badge    = project.badge ? BADGE_CONFIG[project.badge] : null;
             const phaseCls = PHASE_CONFIG[project.phase?.en ?? ''] ?? PHASE_CONFIG.Initial;

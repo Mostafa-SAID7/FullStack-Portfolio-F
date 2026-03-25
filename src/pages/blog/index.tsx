@@ -94,8 +94,8 @@ export default function Blog() {
           className="mb-14 rounded-xl overflow-hidden glass-panel group card-hover cursor-pointer"
           onClick={() => setModal(featured)}
         >
-          <div className="grid md:grid-cols-2">
-            <div className="p-8 md:p-12 flex flex-col justify-center" style={{
+          <div className="grid grid-cols-1 md:grid-cols-2">
+          <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center min-h-[280px]" style={{
               backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
               backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
               backgroundSize: '16px 16px',

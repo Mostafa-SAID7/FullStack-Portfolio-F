@@ -36,8 +36,8 @@ export default function Education() {
       <div className={cn(
         "relative space-y-16",
         isRTL
-          ? "border-r-2 border-primary/30 mr-6 md:mr-10 pr-10 md:pr-16"
-          : "border-l-2 border-primary/30 ml-6 md:ml-10 pl-10 md:pl-16"
+          ? "border-r-2 border-primary/30 mr-8 sm:mr-10 pr-8 sm:pr-16"
+          : "border-l-2 border-primary/30 ml-8 sm:ml-10 pl-8 sm:pl-16"
       )}>
         {EDUCATION.map((item, index) => (
           <motion.div
@@ -49,8 +49,8 @@ export default function Education() {
             className="relative"
           >
             <div className={cn(
-              "absolute top-1 w-12 h-12 rounded-xl bg-card border-2 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/20",
-              isRTL ? "-right-[49px] md:-right-[65px]" : "-left-[49px] md:-left-[65px]"
+              "absolute top-1 w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-card border-2 border-primary flex items-center justify-center text-primary shadow-lg shadow-primary/20",
+              isRTL ? "-right-[45px] sm:-right-[65px]" : "-left-[45px] sm:-left-[65px]"
             )}>
               {iconMap[item.icon] || <GraduationCap className="w-6 h-6" />}
             </div>

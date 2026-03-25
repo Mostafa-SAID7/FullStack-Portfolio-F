@@ -14,8 +14,8 @@ interface PageHeaderProps {
 
 const sizeMap = {
   md: 'text-4xl md:text-5xl font-black mb-4',
-  lg: 'text-5xl md:text-7xl font-black uppercase tracking-tight mb-6',
-  xl: 'text-6xl md:text-7xl lg:text-8xl font-black tracking-tight uppercase leading-none mb-6',
+  lg: 'text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight mb-6',
+  xl: 'text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight uppercase leading-none mb-6',
 };
 
 function renderTitle(title: string, highlight?: string) {

@@ -120,13 +120,13 @@ export default function ProjectDetail() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pt-24">
 
       {/* Breadcrumb + Back */}
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-between mb-6">
-        <nav className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground">
-          <Link href="/projects" className="hover:text-primary transition-colors">{t('projects.title')}</Link>
-          <ChevronRight className="w-3 h-3" />
-          <span className="text-foreground">{getLocalized(project.title)}</span>
+      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+        <nav className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground min-w-0">
+          <Link href="/projects" className="hover:text-primary transition-colors shrink-0">{t('projects.title')}</Link>
+          <ChevronRight className="w-3 h-3 shrink-0" />
+          <span className="text-foreground truncate">{getLocalized(project.title)}</span>
         </nav>
-        <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest">
+        <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest shrink-0">
           <ArrowLeft className="w-4 h-4" /> {t('common.back')} {t('projects.allProjects')}
         </Link>
       </motion.div>
@@ -146,7 +146,7 @@ export default function ProjectDetail() {
 
       {/* Image section */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="mb-8">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-2">
             {project.categories.map((cat, i) => (
               <button key={cat.en} onClick={() => setActiveCategory(i)}
@@ -156,17 +156,17 @@ export default function ProjectDetail() {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto">
             <TabNav tabs={IMAGE_TABS} active={activeImageTab} onChange={setActiveImageTab} />
-            <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50">
+            <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50 shrink-0">
               {activeGalleryIdx + 1} / {project.gallery.length}
             </span>
           </div>
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           {/* Main image */}
-          <div className={cn("relative flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 min-w-0",
+          <div className={cn("relative sm:flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 w-full",
               activeImageTab === 0 && "cursor-pointer")}
             style={{ backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`, backgroundSize: '20px 20px' }}
             onClick={() => { if (activeImageTab === 0) { setLightboxIdx(activeGalleryIdx); setLightboxOpen(true); } }}>
@@ -198,10 +198,10 @@ export default function ProjectDetail() {
 
           {/* Sub-tab nav for wireframe/base/sketch */}
           {activeImageTab === 1 && (
-            <div className="flex-[1] flex flex-col gap-2 min-w-0">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
               {wireframe.pages.slice(0, 3).map((page, i) => (
                 <button key={page} onClick={() => setActiveWireframePage(i)}
-                  className={cn("flex-1 min-h-0 rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-xs font-black tracking-widest uppercase",
+                  className={cn("shrink-0 sm:flex-1 min-h-[2.5rem] rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-xs font-black tracking-widest uppercase px-3",
                     i === activeWireframePage ? "border-primary text-primary bg-primary/10" : "border-border text-muted-foreground hover:border-primary/40")}>
                   {page}
                 </button>
@@ -209,10 +209,10 @@ export default function ProjectDetail() {
             </div>
           )}
           {activeImageTab === 2 && (
-            <div className="flex-[1] flex flex-col gap-2 min-w-0">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
               {BASE_TABS.map((tab, i) => (
                 <button key={tab} onClick={() => setActiveBaseTab(i)}
-                  className={cn("flex-1 min-h-0 rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-xs font-black tracking-widest uppercase",
+                  className={cn("shrink-0 sm:flex-1 min-h-[2.5rem] rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-xs font-black tracking-widest uppercase px-3",
                     i === activeBaseTab ? "border-primary text-primary bg-primary/10" : "border-border text-muted-foreground hover:border-primary/40")}>
                   {tab}
                 </button>
@@ -220,10 +220,10 @@ export default function ProjectDetail() {
             </div>
           )}
           {activeImageTab === 3 && (
-            <div className="flex-[1] flex flex-col gap-2 min-w-0 overflow-y-auto max-h-[calc(aspect-video)]">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
               {sketchSections.map((sec, i) => (
                 <button key={sec} onClick={() => setActiveSketchSection(i)}
-                  className={cn("shrink-0 rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-[10px] font-black tracking-widest uppercase py-2",
+                  className={cn("shrink-0 rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-[10px] font-black tracking-widest uppercase py-2 px-3",
                     i === activeSketchSection ? "border-primary text-primary bg-primary/10" : "border-border text-muted-foreground hover:border-primary/40")}>
                   {sec}
                 </button>
@@ -231,14 +231,14 @@ export default function ProjectDetail() {
             </div>
           )}
           {activeImageTab === 0 && (
-            <div className="flex-[1] flex flex-col gap-2 min-w-0">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
               {[1, 2, 3].map((offset) => {
                 const galleryIdx = offset;
                 const available = galleryIdx < project.gallery.length;
                 const isActive  = activeImageTab === 0 && galleryIdx === activeGalleryIdx;
                 return (
                   <button key={offset} onClick={() => { if (available) { setActiveGalleryIdx(galleryIdx); setActiveImageTab(0); } }}
-                    className={cn("flex-1 min-h-0 rounded-xl overflow-hidden border-2 transition-all duration-200 relative",
+                    className={cn("shrink-0 sm:flex-1 h-12 sm:h-auto rounded-xl overflow-hidden border-2 transition-all duration-200 relative aspect-video",
                       isActive ? "border-primary shadow-sm shadow-primary/30"
                         : available ? "border-border opacity-60 hover:opacity-100 hover:border-primary/40 cursor-pointer"
                         : "border-border/30 opacity-20 cursor-default")}
@@ -293,7 +293,7 @@ export default function ProjectDetail() {
         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <MessageCircle className="w-4 h-4" /> {comments.length} {t('projects.details.comments')}
         </span>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:ml-auto w-full sm:w-auto">
           <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-xs font-black text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-xl border border-border hover:border-foreground/30">
             <Github className="w-4 h-4" /> {t('projects.details.source')}
@@ -307,7 +307,7 @@ export default function ProjectDetail() {
 
       {/* Overview + Sidebar */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}
-        className="grid md:grid-cols-3 gap-8 mb-16">
+        className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
         <OverviewCard
           isDark={isDark}
           longDescription={project.longDescription}
