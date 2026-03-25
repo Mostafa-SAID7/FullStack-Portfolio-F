@@ -2,15 +2,14 @@ import { cn } from '@/lib/utils';
 import { useTranslation } from '@/hooks/use-translation';
 import type { LocalizedString } from '@/data';
 import type {
-  ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack, ProjectPhase,
+  ArchitectureType, ProjectStatus,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
 } from '@/types/project';
 
 interface Project {
   status: ProjectStatus;
   year: string;
   phase: LocalizedString;
-  workType: ProjectWorkType;
   architecture: ArchitectureType;
   context: ProjectContext;
   categories: ProjectCategory[];
@@ -36,15 +35,13 @@ export function ProjectSidebar({ project, isDark }: { project: Project; isDark: 
   };
 
   const rows = [
-    { label: t('projects.details.status'),       value: project.status,        cls: STATUS_COLOR[project.status] ?? 'text-foreground' },
-    { label: t('projects.details.year'),          value: project.year,          cls: 'text-foreground' },
-    { label: t('projects.details.phase'),         value: getLocalized(project.phase), cls: 'text-foreground' },
-    { label: 'Work Type',                         value: project.workType,      cls: 'text-primary' },
-    { label: 'Architecture',                      value: project.architecture,  cls: 'text-primary' },
-    { label: 'Context',                           value: project.context,       cls: 'text-muted-foreground' },
-    { label: 'Category',                          value: project.categories.join(', '), cls: 'text-foreground' },
-    { label: 'Niche',                             value: project.niche,         cls: 'text-foreground' },
-    { label: 'Sub-niche',                         value: project.subNiche,      cls: 'text-muted-foreground' },
+    { label: 'Status',        value: project.status,                    cls: STATUS_COLOR[project.status] ?? 'text-foreground' },
+    { label: 'Year',          value: project.year,                      cls: 'text-foreground' },
+    { label: 'Phase',         value: getLocalized(project.phase),       cls: 'text-foreground' },
+    { label: 'Category',      value: project.categories.join(', '),     cls: 'text-foreground' },
+    { label: 'Sub-niche',     value: project.subNiche,                  cls: 'text-foreground' },
+    { label: 'Architecture',  value: project.architecture,              cls: 'text-primary' },
+    { label: 'Work',          value: project.context,                   cls: 'text-muted-foreground' },
   ];
 
   return (
