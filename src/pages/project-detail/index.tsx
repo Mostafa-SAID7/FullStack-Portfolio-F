@@ -193,7 +193,7 @@ export default function ProjectDetail() {
                     {project.gallery[activeGalleryIdx] ? (
                       <img src={`/${project.gallery[activeGalleryIdx]}`}
                         alt={`${getLocalized(project.title)} screenshot ${activeGalleryIdx + 1}`}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain"
                         loading="lazy" />
                     ) : (
                       <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
