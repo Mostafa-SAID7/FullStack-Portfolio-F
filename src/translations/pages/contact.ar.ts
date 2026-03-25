@@ -1,6 +1,6 @@
 export const contactAr = {
   title: 'تواصل',
-  subtitle: 'لنبدأ محادثة',
+  subtitle: 'متاح للمشاريع الحرة والوظائف الدوامة والتعاون المثمر.',
   form: {
     name: 'الاسم',
     email: 'البريد الإلكتروني',

@@ -1,6 +1,6 @@
 export const contactEn = {
   title: 'Contact',
-  subtitle: "Let's start a conversation",
+  subtitle: "Open to freelance projects, full-time roles, and meaningful collaborations.",
   form: {
     name: 'Name',
     email: 'Email',

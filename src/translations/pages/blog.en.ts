@@ -1,6 +1,6 @@
 export const blogEn = {
   title: 'Blog',
-  subtitle: 'Thoughts, tutorials, and insights',
+  subtitle: 'Technical writing on web development, architecture, and engineering craft.',
   readTime: 'min read',
   publishedOn: 'Published on',
   author: 'Author',

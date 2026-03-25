@@ -1,8 +1,8 @@
 export const educationEn = {
   title: 'Education',
   subtitle: 'My academic background',
-  journey: 'My Journey',
-  timelineSubtitle: 'A timeline of my academic and professional learning path.',
+  journey: 'Education',
+  timelineSubtitle: 'Degrees, certifications, training and achievements that shaped my career.',
   degree: 'Degree',
   institution: 'Institution',
   year: 'Year',

@@ -71,7 +71,7 @@ export const HeroSection = memo(function HeroSection({ onContactClick, onCvClick
 
         {/* Mobile only socials */}
         <motion.div variants={itemVariants} className="flex items-center gap-3 lg:hidden">
-          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mr-1">{t('contact.social.followMe')}</span>
+          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest me-1">{t('contact.social.followMe')}</span>
           {SOCIAL_ICONS.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
               className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">

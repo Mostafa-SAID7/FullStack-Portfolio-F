@@ -173,9 +173,9 @@ export default function ProjectDetail() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3">
+        <div className="flex flex-col sm:flex-row gap-3 h-[320px] sm:h-[480px]">
           {/* Main image */}
-          <div className={cn("relative sm:flex-[2] aspect-video rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 w-full",
+          <div className={cn("relative sm:flex-[2] rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 w-full h-full",
               activeImageTab === 0 && "cursor-pointer")}
             style={{ backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`, backgroundSize: '20px 20px' }}
             onClick={() => { if (activeImageTab === 0) { setLightboxIdx(activeGalleryIdx); setLightboxOpen(true); } }}>
@@ -193,7 +193,7 @@ export default function ProjectDetail() {
                     {project.gallery[activeGalleryIdx] ? (
                       <img src={`/${project.gallery[activeGalleryIdx]}`}
                         alt={`${getLocalized(project.title)} screenshot ${activeGalleryIdx + 1}`}
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover"
                         loading="lazy" />
                     ) : (
                       <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
@@ -207,7 +207,7 @@ export default function ProjectDetail() {
 
           {/* Sub-tab nav for wireframe/base/sketch */}
           {activeImageTab === 1 && (
-            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] h-full min-w-0 overflow-x-auto sm:overflow-x-visible">
               {wireframe.pages.slice(0, 3).map((page, i) => (
                 <button key={page} onClick={() => setActiveWireframePage(i)}
                   className={cn("shrink-0 sm:flex-1 min-h-[2.5rem] rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-xs font-black tracking-widest uppercase px-3",
@@ -218,7 +218,7 @@ export default function ProjectDetail() {
             </div>
           )}
           {activeImageTab === 2 && (
-            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] h-full min-w-0 overflow-x-auto sm:overflow-x-visible">
               {BASE_TABS.map((tab, i) => (
                 <button key={tab} onClick={() => setActiveBaseTab(i)}
                   className={cn("shrink-0 sm:flex-1 min-h-[2.5rem] rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-xs font-black tracking-widest uppercase px-3",
@@ -229,10 +229,10 @@ export default function ProjectDetail() {
             </div>
           )}
           {activeImageTab === 3 && (
-            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] h-full min-w-0 overflow-x-auto sm:overflow-x-visible">
               {sketchSections.map((sec, i) => (
                 <button key={sec} onClick={() => setActiveSketchSection(i)}
-                  className={cn("shrink-0 rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-[10px] font-black tracking-widest uppercase py-2 px-3",
+                  className={cn("shrink-0 sm:flex-1 rounded-xl border-2 transition-all duration-200 flex items-center justify-center text-[10px] font-black tracking-widest uppercase py-2 px-3",
                     i === activeSketchSection ? "border-primary text-primary bg-primary/10" : "border-border text-muted-foreground hover:border-primary/40")}>
                   {sec}
                 </button>
@@ -240,7 +240,7 @@ export default function ProjectDetail() {
             </div>
           )}
           {activeImageTab === 0 && (
-            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
+            <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] h-full min-w-0 overflow-x-auto sm:overflow-x-visible">
               {project.gallery
                 .map((_, idx) => idx)
                 .filter(idx => idx !== activeGalleryIdx)
@@ -249,7 +249,7 @@ export default function ProjectDetail() {
                   <button key={galleryIdx}
                     onClick={() => { setActiveGalleryIdx(galleryIdx); setActiveImageTab(0); }}
                     className={cn(
-                      "shrink-0 sm:flex-1 h-12 sm:h-auto rounded-xl overflow-hidden border-2 transition-all duration-200 relative aspect-video cursor-pointer",
+                      "shrink-0 sm:flex-1 rounded-xl overflow-hidden border-2 transition-all duration-200 relative cursor-pointer",
                       "border-border opacity-60 hover:opacity-100 hover:border-primary/40"
                     )}
                     style={{

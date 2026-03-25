@@ -1,6 +1,6 @@
 export const projectsEn = {
   title: 'Projects',
-  subtitle: 'A collection of my work',
+  subtitle: 'Real-world applications built with modern stacks — from concept to production.',
   allProjects: 'All Projects',
   featuredProjects: 'Featured Projects',
   viewAll: 'View All Projects',

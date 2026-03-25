@@ -1,6 +1,6 @@
 export const projectsAr = {
   title: 'المشاريع',
-  subtitle: 'مجموعة من أعمالي',
+  subtitle: 'تطبيقات حقيقية مبنية بتقنيات حديثة — من الفكرة حتى الإنتاج.',
   allProjects: 'جميع المشاريع',
   featuredProjects: 'المشاريع المميزة',
   viewAll: 'عرض جميع المشاريع',

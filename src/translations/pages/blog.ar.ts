@@ -1,6 +1,6 @@
 export const blogAr = {
   title: 'المدونة',
-  subtitle: 'أفكار ودروس ورؤى',
+  subtitle: 'كتابة تقنية في تطوير الويب والبنية البرمجية وأساليب الهندسة الحديثة.',
   readTime: 'دقيقة قراءة',
   publishedOn: 'نُشر في',
   author: 'الكاتب',

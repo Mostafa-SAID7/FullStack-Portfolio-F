@@ -12,6 +12,7 @@ import PageHeader from "@/components/layout/PageHeader";
 import { ExperienceCard } from "./components/ExperienceCard";
 import { ReferenceCard } from "./components/ReferenceCard";
 import { ProjectsModal } from "./components/ProjectsModal";
+import { TestimonialsWall } from "./components/TestimonialsWall";
 
 const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: string }> = {
   Trending: { key: "projects.badges.trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
@@ -205,6 +206,8 @@ export default function Projects() {
 
         </div>
       </div>
+
+      <TestimonialsWall />
 
       <SignatureSection quote={t('signature.projects')} />
 

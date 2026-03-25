@@ -146,8 +146,7 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                   />
                 </section>
 
-                {/* Skills */}
-                <section>
+                {/* Skills */}                <section>
                   <SectionTitle>Key Skills</SectionTitle>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {[
@@ -176,7 +175,6 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                     <li><span className="text-foreground font-semibold">UI / Frontend Developer Certificate</span> — Senior Steps | 2021</li>
                   </ul>
                 </section>
-
                 {/* Languages */}
                 <section>
                   <SectionTitle>Languages</SectionTitle>

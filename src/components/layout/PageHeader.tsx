@@ -70,7 +70,7 @@ export default function PageHeader({
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: badge ? 0.05 : 0 }}
-        className={sizeMap[size]}
+        className={cn(sizeMap[size], isCenter && 'text-center')}
       >
         {renderTitle(title, highlight)}
       </motion.h1>
@@ -82,7 +82,7 @@ export default function PageHeader({
           transition={{ delay: badge ? 0.1 : 0.05 }}
           className={cn(
             'text-muted-foreground text-base sm:text-lg leading-relaxed',
-            isCenter && 'max-w-2xl mx-auto',
+            isCenter && 'text-center max-w-2xl mx-auto',
             !isCenter && isRTL && 'text-right',
             !isCenter && !isRTL && 'text-left'
           )}

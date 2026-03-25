@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 import { ArrowRight, Github, ExternalLink } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 
@@ -16,6 +16,7 @@ interface RelatedProject {
 
 export function RelatedProjects({ related, isDark }: { related: RelatedProject[]; isDark: boolean }) {
   const { t, getLocalized } = useTranslation();
+  const [, navigate] = useLocation();
   if (!related.length) return null;
 
   return (
@@ -31,7 +32,8 @@ export function RelatedProjects({ related, isDark }: { related: RelatedProject[]
             initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
             transition={{ delay: i * 0.12, type: 'spring', stiffness: 110, damping: 16 }}
             whileHover={{ y: -4, transition: { type: 'spring', stiffness: 280, damping: 18 } }}
-            className="group relative rounded-2xl border border-border overflow-hidden flex flex-col"
+            onClick={() => navigate(`/projects/${rel.slug}`)}
+            className="group relative rounded-2xl border border-border overflow-hidden flex flex-col cursor-pointer"
             style={{
               backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
               backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,

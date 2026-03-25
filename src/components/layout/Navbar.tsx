@@ -165,7 +165,7 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 8, scale: 0.96 }}
                     transition={{ duration: 0.18 }}
-                    className="absolute right-0 top-12 w-[min(320px,calc(100vw-2rem))] rounded-2xl border border-border shadow-2xl overflow-hidden z-50 bg-background"
+                    className="absolute end-0 top-12 w-[min(320px,calc(100vw-2rem))] rounded-2xl border border-border shadow-2xl overflow-hidden z-50 bg-background"
                   >
                     <div className="flex items-center justify-between px-4 py-3 border-b border-border">
                       <span className="text-sm font-black text-foreground">Notifications</span>
@@ -195,7 +195,7 @@ export function Navbar() {
                           {!notif.read && (
                             <span className="shrink-0 w-2 h-2 rounded-full bg-primary mt-1" />
                           )}
-                          <p className="absolute bottom-1.5 left-11 text-[10px] text-muted-foreground">{notif.time}</p>
+                          <p className="absolute bottom-1.5 start-11 text-[10px] text-muted-foreground">{notif.time}</p>
                         </div>
                       ))}
                     </div>

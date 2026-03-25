@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const Home         = lazy(() => import("@/pages/home"));
 const Education    = lazy(() => import("@/pages/education"));
+const EducationCat = lazy(() => import("@/pages/education/category"));
 const Projects     = lazy(() => import("@/pages/projects"));
 const ProjectDetail = lazy(() => import("@/pages/project-detail"));
 const ProjectsAll  = lazy(() => import("@/pages/projects-all"));
@@ -54,6 +55,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/education" component={Education} />
+          <Route path="/education/:category" component={EducationCat} />
           <Route path="/projects" component={Projects} />
           <Route path="/projects/all" component={ProjectsAll} />
           <Route path="/projects/:slug" component={ProjectDetail} />

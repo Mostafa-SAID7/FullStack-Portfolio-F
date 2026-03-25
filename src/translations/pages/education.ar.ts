@@ -1,8 +1,8 @@
 export const educationAr = {
   title: 'التعليم',
   subtitle: 'خلفيتي الأكاديمية',
-  journey: 'رحلتي',
-  timelineSubtitle: 'جدول زمني لمسيرتي الأكاديمية والتعليمية المهنية.',
+  journey: 'التعليم',
+  timelineSubtitle: 'الدرجات العلمية والشهادات والتدريب والإنجازات التي شكّلت مسيرتي المهنية.',
   degree: 'الدرجة',
   institution: 'المؤسسة',
   year: 'السنة',

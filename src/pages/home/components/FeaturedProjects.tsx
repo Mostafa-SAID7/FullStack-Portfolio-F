@@ -29,7 +29,7 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ delay: 0.15 }}
-        className="text-sm text-muted-foreground mb-8 pl-4"
+        className="text-sm text-muted-foreground mb-8 ps-4"
       >
         {t('home.projects.description')}
       </motion.p>
@@ -80,13 +80,13 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15 + 0.25, type: 'spring' }}
-                className="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-lg"
+                className="absolute top-3 start-3 text-[11px] font-bold px-2.5 py-1 rounded-lg"
                 style={{ backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 80%)', color: isDark ? '#fff' : '#333' }}
               >
                 {project.year}
               </motion.span>
 
-              <div className="absolute top-3 right-3 flex flex-col gap-1.5 items-end">
+              <div className="absolute top-3 end-3 flex flex-col gap-1.5 items-end">
                 {project.badge === 'Trending' && (
                   <motion.span
                     initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
