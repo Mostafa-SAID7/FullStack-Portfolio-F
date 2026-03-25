@@ -12,7 +12,7 @@ import { ProjectGridCard, ProjectListCard } from './components/ProjectCard';
 import { EmptyState } from './components/EmptyState';
 
 const PER_PAGE = 9;
-const ALL_CATEGORIES = ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.categories.map(c => c.en)))).sort()];
+const ALL_CATEGORIES = ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.categories))).sort()];
 const FILTER_OPTIONS: FilterOption[] = ALL_CATEGORIES.map(c => ({ value: c, label: c }));
 
 export default function ProjectsAll() {
@@ -43,7 +43,7 @@ export default function ProjectsAll() {
         p.title.en.toLowerCase().includes(q) ||
         p.title.ar.toLowerCase().includes(q) ||
         p.description.en.toLowerCase().includes(q) ||
-        p.tech.some(tech => tech.toLowerCase().includes(q))
+        [...p.techStack.frontend, ...p.techStack.backend, ...p.techStack.devops].some(tech => tech.toLowerCase().includes(q))
       );
     }
     if (activeFilter !== 'All') {

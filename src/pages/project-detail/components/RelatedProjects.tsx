@@ -10,8 +10,8 @@ interface RelatedProject {
   liveUrl: string;
   title: { en: string; ar: string };
   description: { en: string; ar: string };
-  categories: { en: string; ar: string }[];
-  tech: string[];
+  categories: string[];
+  techStack: { frontend: string[]; backend: string[]; devops: string[]; database?: string[]; testing?: string[]; mobile?: string[] };
 }
 
 export function RelatedProjects({ related, isDark }: { related: RelatedProject[]; isDark: boolean }) {
@@ -92,11 +92,11 @@ export function RelatedProjects({ related, isDark }: { related: RelatedProject[]
 
             {/* Content */}
             <div className="flex-1 p-4 flex flex-col gap-2 min-w-0">
-              <span className="text-[10px] font-black tracking-widest uppercase text-primary">{getLocalized(rel.categories[0])}</span>
+              <span className="text-[10px] font-black tracking-widest uppercase text-primary">{rel.categories[0]}</span>
               <h3 className="font-black text-base group-hover:text-primary transition-colors duration-200 leading-tight">{getLocalized(rel.title)}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 flex-1">{getLocalized(rel.description)}</p>
               <div className="flex flex-wrap gap-1.5">
-                {rel.tech.slice(0, 3).map(tech => (
+                {[...rel.techStack.frontend, ...rel.techStack.backend].slice(0, 3).map(tech => (
                   <span key={tech} className="px-2 py-0.5 text-[10px] font-bold bg-primary/10 text-primary rounded-lg border border-primary/20">{tech}</span>
                 ))}
               </div>

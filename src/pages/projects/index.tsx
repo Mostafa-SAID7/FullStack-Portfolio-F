@@ -107,7 +107,7 @@ export default function Projects() {
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {project.categories.slice(0, 2).map(cat => (
-                      <span key={cat.en} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">{getLocalized(cat)}</span>
+                      <span key={cat} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">{cat}</span>
                     ))}
                   </div>
                   <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{getLocalized(project.description)}</p>

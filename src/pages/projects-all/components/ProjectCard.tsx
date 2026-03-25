@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Eye, Flame, Star, Zap } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/hooks/use-translation';
+import type { ProjectCategory, ProjectStatus, ProjectNiche } from '@/types/project';
 
 const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: string }> = {
   Trending: { key: "projects.badges.trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
@@ -16,9 +17,12 @@ const PHASE_CONFIG: Record<string, string> = {
   Initial:    "border-border text-muted-foreground bg-secondary",
 };
 
-const STATUS_CONFIG: Record<string, string> = {
-  Completed:     "text-blue-400",
-  "In Progress": "text-yellow-400",
+const STATUS_COLOR: Record<string, string> = {
+  Completed:  'text-blue-400',
+  InProgress: 'text-yellow-400',
+  Planning:   'text-purple-400',
+  OnHold:     'text-orange-400',
+  Archived:   'text-muted-foreground',
 };
 
 interface Project {
@@ -26,27 +30,23 @@ interface Project {
   badge?: string;
   title: { en: string; ar: string };
   description: { en: string; ar: string };
-  categories: { en: string; ar: string }[];
-  phase: { en: string; ar: string } | string;
-  status: { en: string; ar: string } | string;
-  tech: string[];
+  categories: ProjectCategory[];
+  phase: { en: string; ar: string };
+  status: ProjectStatus;
+  niche: ProjectNiche;
+  techStack: { frontend: string[]; backend: string[]; devops: string[]; database?: string[]; testing?: string[]; mobile?: string[] };
   views: number; likes: number;
 }
 
-interface Props {
-  project: Project;
-  index: number;
-  isDark: boolean;
-  onClick: () => void;
-}
+interface Props { project: Project; index: number; isDark: boolean; onClick: () => void; }
 
 export const ProjectGridCard = memo(function ProjectGridCard({ project, index, isDark, onClick }: Props) {
   const { t, getLocalized } = useTranslation();
-  const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
-  const phaseEn   = typeof project.phase  === 'string' ? project.phase  : project.phase.en;
-  const statusEn  = typeof project.status === 'string' ? project.status : project.status.en;
-  const phaseCls  = PHASE_CONFIG[phaseEn]  ?? PHASE_CONFIG.Initial;
-  const statusCls = STATUS_CONFIG[statusEn] ?? 'text-muted-foreground';
+  const badge    = project.badge ? BADGE_CONFIG[project.badge] : null;
+  const phaseEn  = project.phase.en;
+  const phaseCls = PHASE_CONFIG[phaseEn] ?? PHASE_CONFIG.Initial;
+  const statusCls = STATUS_COLOR[project.status] ?? 'text-muted-foreground';
+  const allTech = [...project.techStack.frontend, ...project.techStack.backend].slice(0, 2);
 
   return (
     <motion.div
@@ -61,15 +61,15 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
       }}
       onClick={onClick}
     >
-      <div className="flex items-start justify-between px-4 pt-4 pb-2">
+      <div className="flex items-center justify-between px-4 pt-4 pb-2">
         <span className="text-xs font-black text-muted-foreground tracking-widest">{project.year}</span>
-        <div className="flex flex-col items-end gap-1">
+        <div className="flex items-center gap-1.5">
           {badge && (
             <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
               {badge.icon} {t(badge.key).toUpperCase()}
             </span>
           )}
-          <span className={cn("px-2.5 py-0.5 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
+          <span className={cn("px-2.5 py-1 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
             {phaseEn}
           </span>
         </div>
@@ -77,8 +77,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
 
       <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
         <img src={`/${project.image}`} alt={getLocalized(project.title)}
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover" loading="lazy"
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <span className="text-5xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
@@ -94,16 +93,12 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
         <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight">
           {getLocalized(project.title)}
         </h3>
-        <div className="flex items-center gap-2">
-          <span className={cn("text-xs font-black", statusCls)}>● {statusEn}</span>
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className={cn("text-xs font-black", statusCls)}>● {project.status}</span>
           <span className="text-border">·</span>
-          <div className="flex flex-wrap gap-1">
-            {project.categories.slice(0, 2).map(cat => (
-              <span key={cat.en} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">
-                {getLocalized(cat)}
-              </span>
-            ))}
-          </div>
+          {project.categories.slice(0, 2).map(cat => (
+            <span key={cat} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">{cat}</span>
+          ))}
         </div>
         <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{getLocalized(project.description)}</p>
         <div className="pt-1 flex items-center gap-3">
@@ -111,7 +106,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
             {t('projects.details.projectInsights')} <ArrowRight className="w-3.5 h-3.5" />
           </span>
           <div className="ml-auto flex flex-wrap gap-1">
-            {project.tech.slice(0, 2).map(tech => (
+            {allTech.map(tech => (
               <span key={tech} className="px-2 py-0.5 text-[10px] font-semibold bg-secondary text-muted-foreground rounded-xl border border-border">{tech}</span>
             ))}
           </div>
@@ -123,11 +118,10 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
 
 export const ProjectListCard = memo(function ProjectListCard({ project, index, isDark, onClick }: Props) {
   const { t, getLocalized } = useTranslation();
-  const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
-  const phaseEn   = typeof project.phase  === 'string' ? project.phase  : project.phase.en;
-  const statusEn  = typeof project.status === 'string' ? project.status : project.status.en;
-  const phaseCls  = PHASE_CONFIG[phaseEn]  ?? PHASE_CONFIG.Initial;
-  const statusCls = STATUS_CONFIG[statusEn] ?? 'text-muted-foreground';
+  const badge    = project.badge ? BADGE_CONFIG[project.badge] : null;
+  const phaseEn  = project.phase.en;
+  const phaseCls = PHASE_CONFIG[phaseEn] ?? PHASE_CONFIG.Initial;
+  const statusCls = STATUS_COLOR[project.status] ?? 'text-muted-foreground';
 
   return (
     <motion.div
@@ -144,8 +138,7 @@ export const ProjectListCard = memo(function ProjectListCard({ project, index, i
     >
       <div className="hidden sm:block w-16 h-12 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 relative">
         <img src={`/${project.image}`} alt={getLocalized(project.title)}
-          className="absolute inset-0 w-full h-full object-cover"
-          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover" loading="lazy"
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <span className="text-xs font-black text-primary/20">{project.id.toString().padStart(2, '0')}</span>
@@ -168,14 +161,12 @@ export const ProjectListCard = memo(function ProjectListCard({ project, index, i
 
       <div className="hidden md:flex flex-wrap gap-1 shrink-0">
         {project.categories.slice(0, 2).map(cat => (
-          <span key={cat.en} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">
-            {getLocalized(cat)}
-          </span>
+          <span key={cat} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">{cat}</span>
         ))}
       </div>
 
       <div className="flex items-center gap-3 shrink-0 text-xs text-muted-foreground">
-        <span className={cn("hidden sm:block font-black text-xs", statusCls)}>● {statusEn}</span>
+        <span className={cn("hidden sm:block font-black text-xs", statusCls)}>● {project.status}</span>
         <span className={cn("hidden sm:block px-2 py-0.5 text-[10px] font-black rounded-lg border tracking-widest uppercase", phaseCls)}>{phaseEn}</span>
         <span className="flex items-center gap-1"><Eye className="w-3 h-3" /> {project.views}</span>
         <span className="text-xs font-semibold text-muted-foreground">{project.year}</span>

@@ -95,7 +95,7 @@ export default function ProjectDetail() {
   }
 
   const comments = PROJECT_COMMENTS[project.id] ?? [];
-  const related = PROJECTS.filter(p => p.id !== project.id && p.categories.some(c => project.categories.some(pc => pc.en === c.en))).slice(0, 2);
+  const related = PROJECTS.filter(p => p.id !== project.id && p.categories.some(c => project.categories.includes(c))).slice(0, 2);
   const { features, changelog, updates } = getOverviewData(project.slug);
 
   const handleLike = () => {
@@ -137,10 +137,10 @@ export default function ProjectDetail() {
         <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight">{getLocalized(project.title)}</h1>
         <span className={cn(
           "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold tracking-wider rounded-xl border shrink-0",
-          project.status.en === "Completed" ? "border-blue-500/40 text-blue-400 bg-blue-500/10" : "border-yellow-500/40 text-yellow-400 bg-yellow-500/10"
+          project.status === "Completed" ? "border-blue-500/40 text-blue-400 bg-blue-500/10" : "border-yellow-500/40 text-yellow-400 bg-yellow-500/10"
         )}>
-          <span className={cn("w-1.5 h-1.5 rounded-full", project.status.en === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
-          {project.status.en === 'Completed' ? t('projects.details.statusCompleted') : t('projects.details.statusInProgress')}
+          <span className={cn("w-1.5 h-1.5 rounded-full", project.status === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
+          {project.status === 'Completed' ? t('projects.details.statusCompleted') : t('projects.details.statusInProgress')}
         </span>
       </motion.div>
 
@@ -149,10 +149,10 @@ export default function ProjectDetail() {
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 mb-3">
           <div className="flex flex-wrap items-center gap-2">
             {project.categories.map((cat, i) => (
-              <button key={cat.en} onClick={() => setActiveCategory(i)}
+              <button key={cat} onClick={() => setActiveCategory(i)}
                 className={cn("px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
                   i === activeCategory ? "bg-primary text-primary-foreground border-primary" : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground")}>
-                {getLocalized(cat)}
+                {cat}
               </button>
             ))}
           </div>
