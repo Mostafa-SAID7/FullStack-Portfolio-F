@@ -23,4 +23,12 @@ export const SKILLS = [
     name: { en: "CSS3", ar: "CSS3" }, 
     iconKey: "css" 
   },
+  { 
+    name: { en: "AWS", ar: "AWS" }, 
+    iconKey: "aws" 
+  },
+  { 
+    name: { en: "Docker", ar: "Docker" }, 
+    iconKey: "docker" 
+  },
 ];

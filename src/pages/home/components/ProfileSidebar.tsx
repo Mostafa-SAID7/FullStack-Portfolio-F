@@ -177,8 +177,8 @@ export const ProfileSidebar = memo(function ProfileSidebar({ onContactClick, onC
 
         {/* Name & Title */}
         <div className="flex flex-col items-center gap-0.5 text-center -mt-1">
-          <span className="text-base font-black text-foreground tracking-tight">{FULL_NAME}</span>
-          <span className="text-xs font-semibold text-primary tracking-widest uppercase">Full Stack Developer</span>
+          <span className="text-lg font-black text-foreground tracking-tight">{FULL_NAME}</span>
+          <span className="text-xs font-bold text-primary tracking-[0.2em] uppercase">Full Stack Developer</span>
         </div>
 
         {/* Terminal Card */}

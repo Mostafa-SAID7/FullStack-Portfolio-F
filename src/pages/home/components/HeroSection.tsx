@@ -48,11 +48,40 @@ export const HeroSection = memo(function HeroSection({ onContactClick, onCvClick
           {t('home.hero.availability')}
         </motion.div>
 
-        <motion.h1 variants={itemVariants} className="text-4xl md:text-6xl font-black leading-tight">
-          {t('home.hero.greeting')} <span className="text-foreground">{PERSONAL_INFO.name}</span>
-          <br />
-          <span className="text-gradient min-h-[1.2em] inline-block">{typedText}</span>
-          <span className="animate-pulse text-primary">_</span>
+        <motion.h1 
+          variants={itemVariants} 
+          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.15] tracking-tight flex flex-col items-start"
+        >
+          <div className="mb-1">
+            {t('home.hero.greeting')} <span className="text-foreground">{PERSONAL_INFO.name}</span>
+          </div>
+          
+          <div className="relative h-[1.2em] sm:h-[1.1em] flex items-center overflow-hidden">
+            <motion.div
+              key={typedText}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="text-gradient whitespace-nowrap flex items-center"
+            >
+              {(typedText || "").split('').map((char, i) => (
+                <motion.span
+                  key={`${char}-${i}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.05, delay: i * 0.03 }}
+                >
+                  {char}
+                </motion.span>
+              ))}
+              <motion.span 
+                animate={{ opacity: [1, 0] }}
+                transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
+                className="text-primary ms-1 inline-block h-[0.8em] w-[2px] bg-primary"
+              />
+            </motion.div>
+          </div>
         </motion.h1>
 
         <motion.p variants={itemVariants} className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
