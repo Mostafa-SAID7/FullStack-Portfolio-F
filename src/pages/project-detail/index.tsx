@@ -241,28 +241,36 @@ export default function ProjectDetail() {
           )}
           {activeImageTab === 0 && (
             <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] min-w-0 overflow-x-auto sm:overflow-x-visible">
-              {[1, 2, 3].map((offset) => {
-                const galleryIdx = offset;
-                const available = galleryIdx < project.gallery.length;
-                const isActive  = activeImageTab === 0 && galleryIdx === activeGalleryIdx;
-                return (
-                  <button key={offset} onClick={() => { if (available) { setActiveGalleryIdx(galleryIdx); setActiveImageTab(0); } }}
-                    className={cn("shrink-0 sm:flex-1 h-12 sm:h-auto rounded-xl overflow-hidden border-2 transition-all duration-200 relative aspect-video",
-                      isActive ? "border-primary shadow-sm shadow-primary/30"
-                        : available ? "border-border opacity-60 hover:opacity-100 hover:border-primary/40 cursor-pointer"
-                        : "border-border/30 opacity-20 cursor-default")}
-                    style={{ backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`, backgroundSize: '10px 10px', backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 90%)' }}>
-                    {available && project.gallery[galleryIdx] ? (
-                      <img src={`/${project.gallery[galleryIdx]}`} alt={`${getLocalized(project.title)} ${galleryIdx + 1}`}
-                        className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              {project.gallery
+                .map((_, idx) => idx)
+                .filter(idx => idx !== activeGalleryIdx)
+                .slice(0, 3)
+                .map((galleryIdx) => (
+                  <button key={galleryIdx}
+                    onClick={() => { setActiveGalleryIdx(galleryIdx); setActiveImageTab(0); }}
+                    className={cn(
+                      "shrink-0 sm:flex-1 h-12 sm:h-auto rounded-xl overflow-hidden border-2 transition-all duration-200 relative aspect-video cursor-pointer",
+                      "border-border opacity-60 hover:opacity-100 hover:border-primary/40"
+                    )}
+                    style={{
+                      backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
+                      backgroundSize: '10px 10px',
+                      backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 90%)',
+                    }}>
+                    {project.gallery[galleryIdx] ? (
+                      <img
+                        src={`/${project.gallery[galleryIdx]}`}
+                        alt={`${getLocalized(project.title)} ${galleryIdx + 1}`}
+                        className="absolute inset-0 w-full h-full object-cover"
+                        loading="lazy"
+                      />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-2xl font-black text-primary/25">{(offset + 1).toString().padStart(2, '0')}</span>
+                        <span className="text-2xl font-black text-primary/25">{(galleryIdx + 1).toString().padStart(2, '0')}</span>
                       </div>
                     )}
                   </button>
-                );
-              })}
+                ))}
             </div>
           )}
         </div>
