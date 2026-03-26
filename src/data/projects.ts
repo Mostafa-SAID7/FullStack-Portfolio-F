@@ -15,6 +15,9 @@ import vingoRoll,     { features as f22, changelog as cl22, updates as u22, wire
 import communityCar,  { features as f23, changelog as cl23, updates as u23, wireframe as w23 } from './projects/23-community-car';
 import naseemSchoolHub, { features as f24, changelog as cl24, updates as u24, wireframe as w24 } from './projects/24-naseem-school-hub';
 import fernDashboardHub, { features as f25, changelog as cl25, updates as u25, wireframe as w25 } from './projects/25-fern-dashboard-hub';
+import pharmacaConnect, { features as f27, changelog as cl27, updates as u27, wireframe as w27 } from './projects/27-pharmaca-connect';
+import erpCompany, { features as f28, changelog as cl28, updates as u28, wireframe as w28 } from './projects/28-erp-company';
+import voxtics, { features as f29, changelog as cl29, updates as u29, wireframe as w29 } from './projects/29-voxtics';
 
 // ─── Shared types ─────────────────────────────────────────────────────────────
 export type LocalizedString = { en: string; ar: string };
@@ -34,6 +37,9 @@ export const PROJECTS = [
   communityCar,
   naseemSchoolHub,
   fernDashboardHub,
+  pharmacaConnect,
+  erpCompany,
+  voxtics,
 ];
 
 export const ALL_TECH_TAGS = Array.from(
@@ -55,6 +61,9 @@ export const KEY_FEATURES: Record<string, LocalizedString[]> = {
   'community-car': f23,
   'naseem-school-hub': f24,
   'fern-dashboard-hub': f25,
+  'pharmaca-connect': f27,
+  'erp-company': f28,
+  'voxtics': f29,
 };
 
 export const CHANGELOG: Record<string, { version: string; date: string; changes: LocalizedString[] }[]> = {
@@ -71,6 +80,9 @@ export const CHANGELOG: Record<string, { version: string; date: string; changes:
   'community-car': cl23,
   'naseem-school-hub': cl24,
   'fern-dashboard-hub': cl25,
+  'pharmaca-connect': cl27,
+  'erp-company': cl28,
+  'voxtics': cl29,
 };
 
 export const UPDATES: Record<string, { date: string; title: LocalizedString; body: LocalizedString }[]> = {
@@ -87,6 +99,9 @@ export const UPDATES: Record<string, { date: string; title: LocalizedString; bod
   'community-car': u23,
   'naseem-school-hub': u24,
   'fern-dashboard-hub': u25,
+  'pharmaca-connect': u27,
+  'erp-company': u28,
+  'voxtics': u29,
 };
 
 export const WIREFRAME_DATA: Record<string, { tools: string[]; pages: string[] }> = {
@@ -103,6 +118,9 @@ export const WIREFRAME_DATA: Record<string, { tools: string[]; pages: string[] }
   'community-car': w23,
   'naseem-school-hub': w24,
   'fern-dashboard-hub': w25,
+  'pharmaca-connect': w27,
+  'erp-company': w28,
+  'voxtics': w29,
 };
 
 // ─── Lookup helper ────────────────────────────────────────────────────────────
