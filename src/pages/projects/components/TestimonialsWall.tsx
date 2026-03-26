@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import { REFERENCES } from '@/data';
@@ -8,7 +9,7 @@ const COL2 = [1, 2, 3];
 const COL3 = [2, 3, 0];
 const COL4 = [3, 0, 1];
 
-function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: number }) {
+const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: number }) {
   const { isDark } = useTheme();
   const { getLocalized } = useTranslation();
 
@@ -25,6 +26,7 @@ function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: numb
         <img
           src={refItem.image}
           alt={getLocalized(refItem.name)}
+          loading="lazy"
           className="absolute inset-0 w-full h-full object-cover"
         />
       )}
@@ -62,9 +64,9 @@ function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: numb
       </div>
     </article>
   );
-}
+});
 
-function Column({ indices, direction, heights }: {
+const Column = memo(function Column({ indices, direction, heights }: {
   indices: number[];
   direction: 'up' | 'down';
   heights: number[];
@@ -82,7 +84,7 @@ function Column({ indices, direction, heights }: {
       </div>
     </div>
   );
-}
+});
 
 export function TestimonialsWall() {
   const { isDark } = useTheme();

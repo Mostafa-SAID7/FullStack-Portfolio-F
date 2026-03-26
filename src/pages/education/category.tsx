@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useParams } from 'wouter';
 import { GraduationCap, ArrowLeft, ArrowRight, X, ZoomIn, ChevronRight, ChevronLeft, ImageOff } from 'lucide-react';
@@ -163,25 +164,52 @@ export default function EducationCategory() {
 
       </div>
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxImg && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
-            onClick={() => setLightboxImg(null)}>
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-              className="relative max-w-3xl w-full rounded-2xl overflow-hidden border border-border shadow-2xl"
-              onClick={e => e.stopPropagation()}>
-              <img src={lightboxImg} alt="Certificate" className="w-full h-auto" />
-              <button onClick={() => setLightboxImg(null)}
-                className="absolute top-3 end-3 w-9 h-9 rounded-full bg-background/80 backdrop-blur border border-border flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
-                <X className="w-4 h-4" />
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Lightbox — rendered via portal above everything */}
+      {typeof document !== 'undefined' && lightboxImg && createPortal(
+        <AnimatePresence>
+          {lightboxImg && (
+            <>
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="fixed inset-0 z-[9998] bg-black/90 backdrop-blur-md"
+                onClick={() => setLightboxImg(null)}
+              />
+              {/* Image container */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.75, y: 40 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.85, y: 20 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 22, mass: 0.8 }}
+                className="fixed inset-0 z-[9999] flex items-center justify-center p-4 pointer-events-none"
+              >
+                <div className="relative pointer-events-auto">
+                  <img
+                    src={lightboxImg}
+                    alt="Certificate"
+                    className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded-2xl shadow-[0_32px_80px_rgba(0,0,0,0.6)] border border-white/10"
+                  />
+                  {/* Close button */}
+                  <motion.button
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.5 }}
+                    transition={{ delay: 0.15, type: 'spring', stiffness: 300, damping: 20 }}
+                    onClick={() => setLightboxImg(null)}
+                    className="absolute -top-3 -end-3 w-9 h-9 rounded-full bg-background border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:scale-110 transition-all shadow-lg"
+                  >
+                    <X className="w-4 h-4" />
+                  </motion.button>
+                </div>
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       <SignatureSection quote={t('signature.education')} />
     </>

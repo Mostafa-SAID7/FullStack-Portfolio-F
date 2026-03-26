@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import { Heart, Send, ChevronDown, ChevronUp } from 'lucide-react';
@@ -12,7 +12,7 @@ export type Comment = {
   likes: number; replies: Reply[];
 };
 
-function ReplyCard({ reply, isDark }: { reply: Reply; isDark: boolean }) {
+const ReplyCard = memo(function ReplyCard({ reply, isDark }: { reply: Reply; isDark: boolean }) {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(reply.likes);
   return (
@@ -37,7 +37,7 @@ function ReplyCard({ reply, isDark }: { reply: Reply; isDark: boolean }) {
       </div>
     </div>
   );
-}
+});
 
 export function CommentCard({ comment, isDark }: { comment: Comment; isDark: boolean }) {
   const [liked, setLiked] = useState(false);

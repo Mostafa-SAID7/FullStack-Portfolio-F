@@ -43,7 +43,7 @@ const project = {
     "projects/bella/reservation.png",
   ],
   featured: true,
-  badge: "Latest",
+  badge: "Trending",
   likes: 0,
   views: 0,
   comments: 0,

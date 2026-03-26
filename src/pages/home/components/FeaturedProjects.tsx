@@ -12,7 +12,7 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
 
   return (
     <section className="py-10">
-      <div className="flex items-start justify-between mb-2">
+      <div className="flex items-center justify-between mb-2">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -23,6 +23,10 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
           <div className="w-1 h-7 rounded-full bg-primary" />
           <h2 className="text-2xl md:text-3xl font-black">{t('home.projects.title')}</h2>
         </motion.div>
+        <Link href="/projects/all"
+          className="flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors">
+          {t('projects.viewAll')} <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
       </div>
       <motion.p
         initial={{ opacity: 0 }}

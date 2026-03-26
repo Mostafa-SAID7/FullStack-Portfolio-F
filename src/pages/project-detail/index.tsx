@@ -195,9 +195,7 @@ export default function ProjectDetail() {
                         alt={`${getLocalized(project.title)} screenshot ${activeGalleryIdx + 1}`}
                         className="w-full h-full object-cover"
                         loading="lazy" />
-                    ) : (
-                      <span className="text-9xl font-black text-primary/10">{project.id.toString().padStart(2, '0')}</span>
-                    )}
+                    ) : null}
                   </div>
                 )}
               </motion.div>
@@ -266,7 +264,7 @@ export default function ProjectDetail() {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-2xl font-black text-primary/25">{(galleryIdx + 1).toString().padStart(2, '0')}</span>
+                        <span className="text-2xl font-black text-primary/10">—</span>
                       </div>
                     )}
                   </button>

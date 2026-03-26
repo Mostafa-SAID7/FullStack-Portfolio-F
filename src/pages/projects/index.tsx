@@ -1,15 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Eye, Flame, Star, Zap, ChevronLeft, ChevronRight } from "lucide-react";
-import { PROJECTS, EXPERIENCE } from "@/data";
+import { ArrowRight, Eye, Flame, Star, Zap, ChevronLeft, ChevronRight, Github, ExternalLink } from "lucide-react";
+import { PROJECTS, EXPERIENCE, PERSONAL_INFO } from "@/data";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/App";
 import { useTranslation } from "@/hooks/use-translation";
 import { useSEO } from "@/hooks/use-seo";
 import SignatureSection from "@/components/layout/SignatureSection";
 import PageHeader from "@/components/layout/PageHeader";
-import { ExperienceCard } from "./components/ExperienceCard";
 import { TestimonialsWall } from "./components/TestimonialsWall";
 
 const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: string }> = {
@@ -17,13 +16,12 @@ const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: st
   Featured: { key: "projects.badges.featured", icon: <Star  className="w-3 h-3" />, cls: "bg-yellow-500/20 text-yellow-400 border-yellow-500/40" },
   Latest:   { key: "projects.badges.latest",   icon: <Zap   className="w-3 h-3" />, cls: "bg-blue-500/20 text-blue-400 border-blue-500/40"   },
 };
-const PHASE_CONFIG: Record<string, string> = {
-  Production: "border-green-500/40 text-green-400 bg-green-500/10",
-  Beta:       "border-yellow-500/40 text-yellow-400 bg-yellow-500/10",
-  Initial:    "border-border text-muted-foreground bg-secondary",
+const STATUS_CONFIG: Record<string, string> = {
+  Completed:    "border-green-500/40 text-green-400 bg-green-500/10",
+  "In Progress": "border-yellow-500/40 text-yellow-400 bg-yellow-500/10",
+  Planning:     "border-blue-500/40 text-blue-400 bg-blue-500/10",
+  Paused:       "border-border text-muted-foreground bg-secondary",
 };
-
-const WORK_PREVIEW = 3;
 
 function ExperienceSlider() {
   const rest = EXPERIENCE.slice(1);
@@ -101,29 +99,36 @@ function ExperienceSlider() {
 
       {/* Controls + progress */}
       <div className="flex items-center justify-between gap-4">
-        {/* Progress dots */}
-        <div className="flex gap-2 flex-1">
+        {/* Progress bars - active has fixed larger width, others are small */}
+        <div className="flex gap-2 items-center">
           {rest.map((_, i) => (
-            <button key={i} onClick={() => setIdx(i)}
-              className="relative h-1.5 rounded-full overflow-hidden flex-1 bg-border">
+            <button 
+              key={i} 
+              onClick={() => setIdx(i)}
+              className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 ${
+                i === idx 
+                  ? 'w-32 bg-border' 
+                  : 'w-8 bg-border/50 hover:bg-border'
+              }`}
+            >
               {i === idx && (
                 <motion.div
-                  className="absolute inset-y-0 start-0 bg-primary rounded-full"
+                  className="absolute inset-y-0 start-0 bg-primary rounded-full shadow-[0_0_8px_hsl(var(--primary)/0.6)]"
                   style={{ width: `${progress}%` }}
                 />
               )}
-              {i < idx && <div className="absolute inset-0 bg-primary/40 rounded-full" />}
+              {i < idx && <div className="absolute inset-0 bg-primary/50 rounded-full" />}
             </button>
           ))}
         </div>
         {/* Prev / Next */}
         <div className="flex gap-2 shrink-0">
           <button onClick={prev}
-            className="w-8 h-8 rounded-xl border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
+            className="w-9 h-9 rounded-xl border border-border bg-secondary/30 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all">
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button onClick={next}
-            className="w-8 h-8 rounded-xl border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors">
+            className="w-9 h-9 rounded-xl border border-border bg-secondary/30 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all">
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
@@ -156,8 +161,8 @@ export default function Projects() {
         {/* Cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-16">
           {featured.map((project, i) => {
-            const badge    = project.badge ? BADGE_CONFIG[project.badge] : null;
-            const phaseCls = PHASE_CONFIG[project.phase?.en ?? ''] ?? PHASE_CONFIG.Initial;
+            const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
+            const statusCls = STATUS_CONFIG[project.status] ?? STATUS_CONFIG.Planning;
             return (
               <motion.div
                 key={project.id}
@@ -180,21 +185,44 @@ export default function Projects() {
                         {badge.icon} {t(badge.key).toUpperCase()}
                       </span>
                     )}
-                    <span className={cn("px-2.5 py-1 text-[10px] font-black rounded-xl border tracking-widest uppercase", phaseCls)}>
-                      {getLocalized(project.phase)}
+                    <span className={cn("px-2.5 py-1 text-[10px] font-black rounded-xl border tracking-widest uppercase", statusCls)}>
+                      {project.status}
                     </span>
                   </div>
                 </div>
-                <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5">
+                <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5 group/img">
                   <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent z-10" />
                   <img
                     src={`/${project.image}`}
                     alt={getLocalized(project.title)}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-105"
                     onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
                   />
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="text-5xl font-black text-primary/20">{project.id.toString().padStart(2, '0')}</span>
+                  
+                  {/* Hover overlay with icons */}
+                  <div className="absolute inset-0 bg-background/90 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center gap-4">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-12 h-12 rounded-xl bg-foreground/10 border border-border hover:border-primary/50 hover:bg-primary/10 flex items-center justify-center text-foreground hover:text-primary transition-all"
+                      >
+                        <Github className="w-5 h-5" />
+                      </a>
+                    )}
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/30 hover:bg-primary/20 flex items-center justify-center text-primary transition-all"
+                      >
+                        <ExternalLink className="w-5 h-5" />
+                      </a>
+                    )}
                   </div>
                 </div>
                 <div className="px-4 pt-4 pb-5 space-y-3">
@@ -249,39 +277,67 @@ export default function Projects() {
               <h2 className="text-2xl md:text-3xl font-black">{t('projects.details.workHistory')}</h2>
             </div>
 
-            {/* Latest job hero */}
-            {(() => {
-              const latest = EXPERIENCE[0];
-              return (
-                <div>
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-4xl sm:text-5xl font-black tracking-tight text-foreground leading-none">
-                      {getLocalized(latest.title)}
-                    </span>
-                    {latest.isNew && (
-                      <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-lg bg-primary/15 text-primary border border-primary/30 self-start mt-1">New</span>
-                    )}
-                  </div>
-                  <p className="text-lg text-primary font-bold mt-1">@ {getLocalized(latest.company)}</p>
-                  <p className="text-sm text-muted-foreground mt-3 leading-relaxed max-w-lg">
-                    Full-stack development building scalable web applications with Angular, ASP.NET Core, and modern cloud-ready architecture.
-                  </p>
+            {/* Latest job hero with project count */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Job title and description - 2 columns */}
+              <div className="sm:col-span-2">
+                {(() => {
+                  const latest = EXPERIENCE[0];
+                  return (
+                    <>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-4xl sm:text-5xl font-black tracking-tight text-foreground leading-none">
+                          {getLocalized(latest.title)}
+                        </span>
+                        {latest.isNew && (
+                          <span className="px-2 py-0.5 text-[10px] font-black uppercase tracking-wider rounded-lg bg-primary/15 text-primary border border-primary/30 self-start mt-1">New</span>
+                        )}
+                      </div>
+                      <p className="text-lg text-primary font-bold mt-1">@ {getLocalized(latest.company)}</p>
+                      <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
+                        {getLocalized(PERSONAL_INFO.bio)}
+                      </p>
+                      <div className="mt-2 flex items-center gap-2">
+                        <div className="inline-flex items-center px-3 py-1 rounded-lg bg-secondary/50 border border-border">
+                          <span className="text-xs font-bold text-muted-foreground">7/2025</span>
+                        </div>
+                        <span className="text-xs text-muted-foreground">-</span>
+                        <div className="inline-flex items-center px-3 py-1 rounded-lg bg-secondary/50 border border-border">
+                          <span className="text-xs font-bold text-muted-foreground">3/2026</span>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+              </div>
+
+              {/* Project count card - 1 column */}
+              <div className="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border border-border bg-secondary/30">
+                <div className="text-5xl font-black text-primary">6</div>
+                <div className="text-xs text-muted-foreground uppercase tracking-wider text-center">Projects Done</div>
+                <div className="mt-1 px-2 py-1 rounded-md bg-primary/10 border border-primary/20">
+                  <span className="text-[10px] font-bold text-primary tracking-wider">LAST WORKING</span>
                 </div>
-              );
-            })()}
+              </div>
+            </div>
 
             {/* Meta grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
               {[
                 { value: 'Tanta, Egypt', sub: 'Open to remote' },
                 { value: 'Angular & .NET', sub: 'Full Stack' },
-                { value: 'Available', sub: 'Open to offers' },
               ].map(item => (
                 <div key={item.value} className="flex flex-col gap-1 border-t border-border pt-4">
                   <p className="text-sm font-black text-foreground tracking-tight">{item.value}</p>
                   <p className="text-xs text-muted-foreground">{item.sub}</p>
                 </div>
               ))}
+              
+              {/* Available - styled as btn-primary */}
+              <div className="flex flex-col items-center justify-center gap-1 bg-primary text-primary-foreground font-bold rounded-xl px-6 py-3 shadow-lg" style={{ boxShadow: '0 4px 20px hsl(var(--primary) / 0.2)' }}>
+                <p className="text-sm font-black tracking-tight">Available</p>
+                <p className="text-xs opacity-90">Open to offers</p>
+              </div>
             </div>
           </div>
 

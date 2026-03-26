@@ -42,7 +42,6 @@ export function ProjectSidebar({ project, isDark }: { project: Project; isDark: 
   const rows = [
     { label: 'Status',       value: project.status,               cls: STATUS_COLOR[project.status] ?? 'text-foreground' },
     { label: 'Year',         value: project.year,                  cls: 'text-foreground' },
-    { label: 'Phase',        value: getLocalized(project.phase),   cls: 'text-foreground' },
     { label: 'Category',     value: project.categories.join(', '), cls: 'text-foreground' },
     { label: 'Niche',        value: project.niche,                 cls: 'text-foreground' },
     { label: 'Sub-niche',    value: project.subNiche,              cls: 'text-foreground' },
