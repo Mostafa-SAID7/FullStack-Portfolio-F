@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import SignatureSection from '@/components/layout/SignatureSection';
 import { useTranslation } from '@/hooks/use-translation';
 import PageHeader from '@/components/layout/PageHeader';
-import { ContactMap } from './components/ContactMap';
+import { FeaturesGrid } from './components/FeaturesGrid';
 import { ContactForm } from './components/ContactForm';
 import { useSEO } from '@/hooks/use-seo';
 
@@ -24,15 +24,9 @@ export default function Contact() {
         subtitle={t('contact.subtitle')}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-          <ContactMap />
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-          <ContactForm />
-        </motion.div>
-      </div>
+      <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+        <FeaturesGrid formComponent={<ContactForm />} />
+      </motion.div>
     </div>
 
     <SignatureSection

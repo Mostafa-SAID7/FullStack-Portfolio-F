@@ -2,12 +2,13 @@ import { memo } from 'react';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import { REFERENCES } from '@/data';
+import { Linkedin, Facebook, Globe, Mail, Phone } from 'lucide-react';
 
 // Each column gets 3 cards (duplicated for infinite scroll)
-const COL1 = [0, 1, 2];
-const COL2 = [1, 2, 3];
-const COL3 = [2, 3, 0];
-const COL4 = [3, 0, 1];
+const COL1 = [0, 4, 1];
+const COL2 = [2, 5, 6];
+const COL3 = [3, 0, 4];
+const COL4 = [1, 2, 5];
 
 const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: number }) {
   const { isDark } = useTheme();
@@ -27,7 +28,7 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
           src={refItem.image}
           alt={getLocalized(refItem.name)}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-top"
         />
       )}
 
@@ -45,9 +46,14 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
       {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent" />
 
-      {/* Avatar initials (top corner) */}
-      <div className="absolute top-5 start-5 w-10 h-10 rounded-xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-black text-xs z-10">
-        {refItem.avatar}
+      {/* Avatar and Role (top center) */}
+      <div className="absolute top-5 inset-x-0 flex justify-center items-center gap-2 z-10 px-4">
+        <div className="btn-primary flex items-center justify-center text-xs font-bold px-4 py-1.5 shadow-lg rounded-full shrink-0">
+          {refItem.avatar}
+        </div>
+        <div className="bg-background/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-border/50 text-[10px] uppercase tracking-[0.2em] text-foreground font-semibold shadow-sm truncate">
+          {getLocalized(refItem.title)}
+        </div>
       </div>
 
       {/* Content */}
@@ -55,11 +61,39 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
         <p className="text-sm text-foreground/80 leading-relaxed font-light mb-4 line-clamp-4">
           "{getLocalized(refItem.text)}"
         </p>
-        <div>
-          <div className="font-black text-sm text-foreground">{getLocalized(refItem.name)}</div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mt-0.5">
-            {getLocalized(refItem.title)}
+        <div className="flex items-end justify-between gap-2">
+          <div>
+            <div className="font-black text-sm text-foreground">{getLocalized(refItem.name)}</div>
           </div>
+          {/* Social Links */}
+          {refItem.links && refItem.links.length > 0 && (
+            <div className="flex items-center gap-1.5 shrink-0 hover:[&>a]:scale-110">
+              {refItem.links.map((link, idx) => {
+                let Icon = null;
+                switch (link.type) {
+                  case 'linkedin': Icon = Linkedin; break;
+                  case 'facebook': Icon = Facebook; break;
+                  case 'whatsapp': Icon = Phone; break;
+                  case 'website': Icon = Globe; break;
+                  case 'email': Icon = Mail; break;
+                }
+                if (!Icon) return null;
+                return (
+                  <a
+                    key={idx}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-7 h-7 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                    title={`Contact via ${link.type}`}
+                    onClick={(e) => e.stopPropagation()} // Prevent triggering parent click if any
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                  </a>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </article>
