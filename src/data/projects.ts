@@ -10,6 +10,11 @@ import shofTv,        { features as f17, changelog as cl17, updates as u17, wire
 import drMedicare,    { features as f18, changelog as cl18, updates as u18, wireframe as w18 } from './projects/18-dr-medicare';
 import littleBoys,    { features as f19, changelog as cl19, updates as u19, wireframe as w19 } from './projects/19-little-boys';
 import wayfera,       { features as f20, changelog as cl20, updates as u20, wireframe as w20 } from './projects/20-wayfera';
+import velocity,      { features as f21, changelog as cl21, updates as u21, wireframe as w21 } from './projects/21-velocity';
+import vingoRoll,     { features as f22, changelog as cl22, updates as u22, wireframe as w22 } from './projects/22-vingo-roll';
+import communityCar,  { features as f23, changelog as cl23, updates as u23, wireframe as w23 } from './projects/23-community-car';
+import naseemSchoolHub, { features as f24, changelog as cl24, updates as u24, wireframe as w24 } from './projects/24-naseem-school-hub';
+import fernDashboardHub, { features as f25, changelog as cl25, updates as u25, wireframe as w25 } from './projects/25-fern-dashboard-hub';
 
 // ─── Shared types ─────────────────────────────────────────────────────────────
 export type LocalizedString = { en: string; ar: string };
@@ -24,6 +29,11 @@ export const PROJECTS = [
   drMedicare,
   littleBoys,
   wayfera,
+  velocity,
+  vingoRoll,
+  communityCar,
+  naseemSchoolHub,
+  fernDashboardHub,
 ];
 
 export const ALL_TECH_TAGS = Array.from(
@@ -40,6 +50,11 @@ export const KEY_FEATURES: Record<string, LocalizedString[]> = {
   'dr-medicare':   f18,
   'little-boys':   f19,
   'wayfera':       f20,
+  'velocity':      f21,
+  'vingo-roll':    f22,
+  'community-car': f23,
+  'naseem-school-hub': f24,
+  'fern-dashboard-hub': f25,
 };
 
 export const CHANGELOG: Record<string, { version: string; date: string; changes: LocalizedString[] }[]> = {
@@ -51,6 +66,11 @@ export const CHANGELOG: Record<string, { version: string; date: string; changes:
   'dr-medicare':   cl18,
   'little-boys':   cl19,
   'wayfera':       cl20,
+  'velocity':      cl21,
+  'vingo-roll':    cl22,
+  'community-car': cl23,
+  'naseem-school-hub': cl24,
+  'fern-dashboard-hub': cl25,
 };
 
 export const UPDATES: Record<string, { date: string; title: LocalizedString; body: LocalizedString }[]> = {
@@ -62,6 +82,11 @@ export const UPDATES: Record<string, { date: string; title: LocalizedString; bod
   'dr-medicare':   u18,
   'little-boys':   u19,
   'wayfera':       u20,
+  'velocity':      u21,
+  'vingo-roll':    u22,
+  'community-car': u23,
+  'naseem-school-hub': u24,
+  'fern-dashboard-hub': u25,
 };
 
 export const WIREFRAME_DATA: Record<string, { tools: string[]; pages: string[] }> = {
@@ -73,6 +98,11 @@ export const WIREFRAME_DATA: Record<string, { tools: string[]; pages: string[] }
   'dr-medicare':   w18,
   'little-boys':   w19,
   'wayfera':       w20,
+  'velocity':      w21,
+  'vingo-roll':    w22,
+  'community-car': w23,
+  'naseem-school-hub': w24,
+  'fern-dashboard-hub': w25,
 };
 
 // ─── Lookup helper ────────────────────────────────────────────────────────────

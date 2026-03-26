@@ -42,7 +42,8 @@ export type ProjectContext =
   | 'We3ds'
   | 'OpenSource'
   | 'Contract'
-  | 'Agency';
+  | 'Agency'
+  | 'ErraSoft';
 
 // ─── Technical discipline ─────────────────────────────────────────────────────
 export type ProjectCategory =
