@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 14,
@@ -30,8 +29,7 @@ const project = {
   architecture: "Layered" as ArchitectureType,
   niche: "SaaS" as ProjectNiche,
   subNiche: "Inventory",
-  year: "2025",
-  phase: { en: "Production", ar: "إنتاج" },
+  year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/E-Inventory",
   liveUrl: "https://e-inventory73.netlify.app/login",
   image: "projects/e-inventory/main.png",

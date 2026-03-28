@@ -1,4 +1,5 @@
 import { Github, Linkedin, Twitter, Mail } from 'lucide-react';
+import { SiDevdotto, SiStackoverflow } from 'react-icons/si';
 import { PERSONAL_INFO } from '@/data';
 import { useTranslation } from '@/hooks/use-translation';
 
@@ -48,6 +49,24 @@ export function Footer() {
               aria-label="Twitter Profile"
             >
               <Twitter className="w-4 h-4" />
+            </a>
+            <a
+              href={PERSONAL_INFO.socials.devto}
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-xl border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200"
+              aria-label="Dev.to Profile"
+            >
+              <SiDevdotto className="w-4 h-4" />
+            </a>
+            <a
+              href={PERSONAL_INFO.socials.stackoverflow}
+              target="_blank"
+              rel="noreferrer"
+              className="w-9 h-9 rounded-xl border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200"
+              aria-label="StackOverflow Profile"
+            >
+              <SiStackoverflow className="w-4 h-4" />
             </a>
             <a
               href={`mailto:${PERSONAL_INFO.email}`}

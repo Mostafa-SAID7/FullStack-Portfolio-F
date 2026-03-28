@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 18,
@@ -30,9 +29,8 @@ const project = {
   architecture: "Monolithic" as ArchitectureType,
   niche: "Healthcare" as ProjectNiche,
   subNiche: "Telemedicine",
-  year: "2025",
-  phase: { en: "Production", ar: "إنتاج" },
-  githubUrl: "https://github.com/Mostafa-SAID7/Dr-MediCare",
+  year: "2024",
+  githubUrl: "https://github.com/Mostafa-SAID7/DrMedicare",
   liveUrl: "https://dr-medicare.vercel.app",
   image: "projects/dr-medicare/home.png",
   gallery: [

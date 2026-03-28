@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 17,
@@ -30,9 +29,8 @@ const project = {
   architecture: "Monolithic" as ArchitectureType,
   niche: "Streaming" as ProjectNiche,
   subNiche: "LiveTV",
-  year: "2026",
-  phase: { en: "Development", ar: "تطوير" },
-  githubUrl: "https://github.com/Mostafa-SAID7/ShofTV",
+  year: "2024",
+  githubUrl: "https://github.com/Mostafa-SAID7/SHOF-TV",
   liveUrl: "https://shof-tv.vercel.app/",
   image: "projects/shof-tv/home.png",
   gallery: [

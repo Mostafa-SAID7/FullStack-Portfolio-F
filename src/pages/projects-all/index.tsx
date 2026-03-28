@@ -47,7 +47,7 @@ export default function ProjectsAll() {
       );
     }
     if (activeFilter !== 'All') {
-      list = list.filter(p => p.categories.some(c => c.en === activeFilter));
+      list = list.filter(p => p.categories.includes(activeFilter as any));
     }
     switch (sort) {
       case 'oldest': list.sort((a, b) => a.year.localeCompare(b.year)); break;

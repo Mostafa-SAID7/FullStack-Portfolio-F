@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 16,
@@ -31,7 +30,6 @@ const project = {
   niche: "ECommerce" as ProjectNiche,
   subNiche: "Sports",
   year: "2026",
-  phase: { en: "Production", ar: "إنتاج" },
   githubUrl: "https://github.com/Mostafa-SAID7/UNDER-ARMOUR",
   liveUrl: "https://under-armour73.vercel.app/",
   image: "projects/under-armour/home.png",

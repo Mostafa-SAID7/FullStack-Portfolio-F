@@ -8,8 +8,9 @@ interface SEOProps {
   noIndex?: boolean;
 }
 
-const BASE_TITLE = 'Mostafa Samir Said';
-const BASE_URL = 'https://mostafa-said.dev';
+import { FULL_NAME, BASE_URL } from '@/data/personal';
+
+const BASE_TITLE = FULL_NAME;
 
 export function useSEO({ title, description, canonical, ogImage, noIndex }: SEOProps = {}) {
   useEffect(() => {

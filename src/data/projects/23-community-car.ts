@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 23,
@@ -30,8 +29,7 @@ const project = {
   architecture: "CleanArchitecture" as ArchitectureType,
   niche: "Social" as ProjectNiche,
   subNiche: "Community",
-  year: "2026",
-  phase: { en: "Development", ar: "قيد التطوير" },
+  year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Community-Car",
   liveUrl: "", // No live URL mentioned for this
   image: "projects/community-car/main.png",

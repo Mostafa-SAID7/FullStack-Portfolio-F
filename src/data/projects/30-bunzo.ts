@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 30,
@@ -31,7 +30,6 @@ const project = {
   niche: "FoodAndBeverage" as ProjectNiche,
   subNiche: "Restaurant",
   year: "2024",
-  phase: { en: "Production", ar: "إنتاج" },
   githubUrl: "https://github.com/Mostafa-SAID7/Bunzo",
   liveUrl: "https://bunzo-vert.vercel.app", 
   image: "projects/bunzo/home.png",

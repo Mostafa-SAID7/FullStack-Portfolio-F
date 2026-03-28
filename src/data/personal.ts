@@ -1,8 +1,13 @@
 export const NAME = "M.Said";
 export const FULL_NAME = "Mostafa Samir Said";
+export const DOMAIN = "mostafa-said.dev";
+export const BASE_URL = `https://${DOMAIN}`;
 
 export const PERSONAL_INFO = {
   name: NAME,
+  fullName: FULL_NAME,
+  email: "m.ssaid356@gmail.com",
+  phone: "+201067358073",
   titles: {
     en: [
       "Full Stack Developer",
@@ -25,12 +30,13 @@ export const PERSONAL_INFO = {
     en: "Passionate about creating elegant solutions to complex problems.",
     ar: "شغوف بإنشاء حلول أنيقة للمشاكل المعقدة."
   },
-  email: "hello@alexdev.io",
   socials: {
     github: "https://github.com/Mostafa-SAID7",
-    linkedin: "https://linkedin.com",
-    twitter: "https://twitter.com",
-    whatsapp: "https://wa.me/201000000000",
+    linkedin: "https://www.linkedin.com/in/mostafasamirsaid/",
+    twitter: "https://x.com/mostafa41226132",
+    devto: "https://dev.to/mostafa_samir",
+    stackoverflow: "https://stackoverflow.com/users/21488881/mostafa-said",
+    whatsapp: "https://wa.me/201067358073",
   },
   stats: [
     { 

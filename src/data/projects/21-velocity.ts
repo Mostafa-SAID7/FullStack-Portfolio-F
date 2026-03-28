@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 21,
@@ -30,9 +29,8 @@ const project = {
   architecture: "Layered" as ArchitectureType,
   niche: "E-Commerce" as ProjectNiche,
   subNiche: "Sports Apparel",
-  year: "2026",
-  phase: { en: "Production", ar: "إنتاج" },
-  githubUrl: "https://github.com/Mostafa-SAID7/VELOCITY",
+  year: "2024",
+  githubUrl: "https://github.com/Mostafa-SAID7/Velocity",
   liveUrl: "https://velocity73.netlify.app",
   image: "projects/velocity/main.png",
   gallery: [

@@ -11,7 +11,8 @@ export type ArchitectureType =
   | 'Mvc'
   | 'Mvvm'
   | 'ClientServer'
-  | 'PeerToPeer';
+  | 'PeerToPeer'
+  | 'SinglePage';
 
 // ─── Project lifecycle status ─────────────────────────────────────────────────
 export type ProjectStatus =
@@ -109,5 +110,33 @@ export interface TechStack {
   devops:    string[];
 }
 
-// ─── Phase of deployment ──────────────────────────────────────────────────────
-export type ProjectPhase = 'Initial' | 'Beta' | 'Production' | 'Deprecated';
+
+// ─── Localization ─────────────────────────────────────────────────────────────
+export type LocalizedString = { en: string; ar: string };
+
+// ─── Full Project Definition ──────────────────────────────────────────────────
+export interface Project {
+  id: number;
+  slug: string;
+  title: LocalizedString;
+  description: LocalizedString;
+  longDescription: LocalizedString;
+  image: string;
+  gallery: string[];
+  techStack: TechStack;
+  categories: ProjectCategory[];
+  context: ProjectContext;
+  status: ProjectStatus;
+  workType: ProjectWorkType;
+  architecture: ArchitectureType;
+  niche: ProjectNiche;
+  subNiche: string;
+  year: string;
+  githubUrl: string;
+  liveUrl: string;
+  featured?: boolean;
+  badge?: string;
+  likes: number;
+  views: number;
+  comments: number;
+}

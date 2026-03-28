@@ -179,7 +179,6 @@ export interface TranslationKeys {
       beFirst: string;
       description: string;
       year: string;
-      phase: string;
       type: string;
       frontend: string;
       backend: string;

@@ -67,9 +67,14 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
         </div>
       </div>
 
-      <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5 group/img">
+      <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-foreground/5 group/img overflow-hidden">
+        {/* Animated Skeleton Placeholder */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-foreground/5 to-transparent -translate-x-full group-hover/img:translate-x-full transition-transform duration-1000 animate-[shimmer_2s_infinite]" 
+          style={{ backgroundSize: '200% 100%' }} />
+        
         <img src={`/${project.image}`} alt={getLocalized(project.title)}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-105" loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-105 z-10" loading="lazy"
+          onLoad={(e) => { (e.currentTarget as HTMLImageElement).classList.add('opacity-100'); }}
           onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
         
         {/* Hover overlay with icons */}

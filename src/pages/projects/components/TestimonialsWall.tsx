@@ -46,11 +46,8 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
       {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent" />
 
-      {/* Avatar and Role (top center) */}
-      <div className="absolute top-5 inset-x-0 flex justify-center items-center gap-2 z-10 px-4">
-        <div className="btn-primary flex items-center justify-center text-xs font-bold px-4 py-1.5 shadow-lg rounded-full shrink-0">
-          {refItem.avatar}
-        </div>
+      {/* Role (top center) */}
+      <div className="absolute top-5 inset-x-0 flex justify-center items-center z-10 px-4">
         <div className="bg-background/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-border/50 text-[10px] uppercase tracking-[0.2em] text-foreground font-semibold shadow-sm truncate">
           {getLocalized(refItem.title)}
         </div>

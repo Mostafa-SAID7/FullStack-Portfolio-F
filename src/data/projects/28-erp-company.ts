@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 28,
@@ -30,8 +29,7 @@ const project = {
   architecture: "Layered" as ArchitectureType,
   niche: "Tools" as ProjectNiche,
   subNiche: "ERP",
-  year: "2026",
-  phase: { en: "Production", ar: "إنتاج" },
+  year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/ERP-Company",
   liveUrl: "https://titan-flow-desk.lovable.app", // Inferring from screenshot URLs
   image: "projects/erp-company/main.png",

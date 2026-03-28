@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 25,
@@ -30,9 +29,8 @@ const project = {
   architecture: "Layered" as ArchitectureType,
   niche: "Education" as ProjectNiche,
   subNiche: "Dashboard",
-  year: "2026",
-  phase: { en: "Production", ar: "إنتاج" },
-  githubUrl: "https://github.com/Mostafa-SAID7/fern-dashboard-hub",
+  year: "2024",
+  githubUrl: "https://github.com/Mostafa-SAID7/Fern-Dashboard-Hub",
   liveUrl: "https://fern-dashboard-hub.lovable.app", // Inferring from screenshot URLs
   image: "projects/fern-dashboard-hub/main.png",
   gallery: [

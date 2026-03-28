@@ -5,13 +5,14 @@ import PageHeader from '@/components/layout/PageHeader';
 import { FeaturesGrid } from './components/FeaturesGrid';
 import { ContactForm } from './components/ContactForm';
 import { useSEO } from '@/hooks/use-seo';
+import { FULL_NAME } from '@/data/personal';
 
 export default function Contact() {
   const { t } = useTranslation();
 
   useSEO({
     title: 'Contact',
-    description: 'Get in touch with Mostafa Samir Said. Available for freelance projects, full-time roles, and collaborations.',
+    description: `Get in touch with ${FULL_NAME}. Available for freelance projects, full-time roles, and collaborations.`,
     canonical: '/contact',
   });
 

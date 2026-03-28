@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack, ProjectPhase
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 31,
@@ -31,7 +30,6 @@ const project = {
   niche: "Travel" as ProjectNiche,
   subNiche: "Booking",
   year: "2024",
-  phase: "Production" as ProjectPhase,
   githubUrl: "https://github.com/Mostafa-SAID7/TUXIMO",
   liveUrl: "https://tuximo73.vercel.app", 
   image: "projects/tuximo/home.png",

@@ -15,6 +15,7 @@ interface Props {
   features: LocalizedString[];
   changelog: ChangelogEntry[];
   updates: UpdateEntry[];
+  isLoading?: boolean;
   onShowFeatures: () => void;
   onShowChangelog: () => void;
   onShowUpdates: () => void;
@@ -23,7 +24,7 @@ interface Props {
 const FEATURES_LIMIT = 7;
 const TIMELINE_LIMIT = 2;
 
-export function OverviewCard({ isDark, longDescription, features, changelog, updates, onShowFeatures, onShowChangelog, onShowUpdates }: Props) {
+export function OverviewCard({ isDark, isLoading, longDescription, features, changelog, updates, onShowFeatures, onShowChangelog, onShowUpdates }: Props) {
   const { t, getLocalized } = useTranslation();
   const [activeTab, setActiveTab] = useState(0);
 
@@ -45,7 +46,21 @@ export function OverviewCard({ isDark, longDescription, features, changelog, upd
       </div>
       <div className="px-6 md:px-8 py-6 min-h-[200px]">
         <AnimatePresence mode="wait">
-          {activeTab === 0 && (
+          {isLoading ? (
+            <motion.div key="skeleton" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
+              <div className="h-4 bg-foreground/10 rounded-xl w-3/4 animate-pulse" />
+              <div className="h-4 bg-foreground/10 rounded-xl w-1/2 animate-pulse" />
+              <div className="h-4 bg-foreground/10 rounded-xl w-2/3 animate-pulse" />
+              <div className="pt-4 space-y-2">
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="flex gap-3 items-center">
+                    <div className="w-4 h-4 rounded-full bg-primary/20 animate-pulse" />
+                    <div className="h-3 bg-foreground/10 rounded-xl flex-1 animate-pulse" />
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ) : activeTab === 0 && (
             <motion.div key="desc" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
               <p className="text-foreground leading-relaxed text-base">{getLocalized(longDescription)}</p>

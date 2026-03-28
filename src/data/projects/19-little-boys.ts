@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 19,
@@ -30,9 +29,8 @@ const project = {
   architecture: "Layered" as ArchitectureType,
   niche: "E-Commerce" as ProjectNiche,
   subNiche: "Children Products",
-  year: "2025",
-  phase: { en: "Production", ar: "إنتاج" },
-  githubUrl: "https://github.com/Mostafa-SAID7/little-boys",
+  year: "2024",
+  githubUrl: "https://github.com/Mostafa-SAID7/Little-Boys",
   liveUrl: "https://little-boys.vercel.app",
   image: "projects/little-boys/main.png",
   gallery: [

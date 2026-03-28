@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 29,
@@ -30,9 +29,8 @@ const project = {
   architecture: "MVC" as ArchitectureType,
   niche: "Tools" as ProjectNiche, // Maybe eCommerce or Booking
   subNiche: "Booking",
-  year: "2026",
-  phase: { en: "Production", ar: "إنتاج" },
-  githubUrl: "https://github.com/Mostafa-SAID7/VoxTics",
+  year: "2024",
+  githubUrl: "https://github.com/Mostafa-SAID7/Voxtics",
   liveUrl: "", 
   image: "projects/voxtics/main.png",
   gallery: [],

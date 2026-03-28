@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link, useParams } from 'wouter';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -6,7 +6,9 @@ import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
   Github, ChevronRight, ArrowLeft, ChevronDown,
 } from 'lucide-react';
-import { PROJECTS, PROJECT_COMMENTS, WIREFRAME_DATA, getOverviewData } from '@/data';
+import { PROJECTS, getProjectDetails, type ProjectDetails } from '@/data/projects';
+import { PROJECT_COMMENTS } from '@/data/comments';
+import { getRelatedProjects } from '@/lib/project-utils';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
@@ -47,6 +49,19 @@ export default function ProjectDetail() {
   const [shareOpen, setShareOpen] = useState(false);
   const shareRef = useRef<HTMLDivElement>(null);
 
+  // New state for lazy-loaded details
+  const [details, setDetails] = useState<ProjectDetails | null>(null);
+  const [isDetailsLoading, setIsDetailsLoading] = useState(true);
+
+  useEffect(() => {
+    if (!slug) return;
+    setIsDetailsLoading(true);
+    getProjectDetails(slug).then(data => {
+      setDetails(data);
+      setIsDetailsLoading(false);
+    });
+  }, [slug]);
+
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (shareRef.current && !shareRef.current.contains(e.target as Node)) setShareOpen(false);
@@ -71,7 +86,7 @@ export default function ProjectDetail() {
     return () => { document.body.style.overflow = ''; };
   }, [lightboxOpen]);
 
-  const wireframe = WIREFRAME_DATA[project?.slug ?? ''] ?? { tools: ['Figma'], pages: ['Home', 'Settings'] };
+  const wireframe = details?.wireframe ?? { tools: ['Figma'], pages: ['Home', 'Settings'] };
 
   useSEO({
     title: project ? getLocalized(project.title) : 'Project',
@@ -95,8 +110,8 @@ export default function ProjectDetail() {
   }
 
   const comments = PROJECT_COMMENTS[project.id] ?? [];
-  const related = PROJECTS.filter(p => p.id !== project.id && p.categories.some(c => project.categories.includes(c))).slice(0, 2);
-  const { features, changelog, updates } = getOverviewData(project.slug);
+  const related = getRelatedProjects(project, PROJECTS, 2);
+  const { features, changelog, updates } = details ?? { features: [], changelog: [], updates: [] };
 
   const handleLike = () => {
     const next = !liked;
@@ -325,6 +340,7 @@ export default function ProjectDetail() {
         className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
         <OverviewCard
           isDark={isDark}
+          isLoading={isDetailsLoading}
           longDescription={project.longDescription}
           features={features}
           changelog={changelog}

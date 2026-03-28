@@ -58,7 +58,6 @@ export const projectsAr = {
     beFirst: 'كن الأول!',
     description: 'الوصف',
     year: 'السنة',
-    phase: 'المرحلة',
     type: 'النوع',
     frontend: 'الواجهة الأمامية',
     backend: 'الواجهة الخلفية',

@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 22,
@@ -30,8 +29,7 @@ const project = {
   architecture: "Layered" as ArchitectureType,
   niche: "ECommerce" as ProjectNiche,
   subNiche: "Furniture",
-  year: "2026",
-  phase: { en: "Beta", ar: "تجريبي" },
+  year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Vingo-Roll",
   liveUrl: "", // no live URL mentioned
   image: "projects/vingo-roll/main.png",

@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 15,
@@ -30,8 +29,7 @@ const project = {
   architecture: "Mvvm" as ArchitectureType,
   niche: "LandingPage" as ProjectNiche,
   subNiche: "Restaurant",
-  year: "2026",
-  phase: { en: "Production", ar: "إنتاج" },
+  year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Bella",
   liveUrl: "https://bella-73.vercel.app/",
   image: "projects/bella/home.png",

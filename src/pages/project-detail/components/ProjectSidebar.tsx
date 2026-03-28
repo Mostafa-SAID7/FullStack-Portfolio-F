@@ -1,27 +1,9 @@
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/hooks/use-translation';
-import type { LocalizedString } from '@/data';
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, Project,
 } from '@/types/project';
-
-interface Project {
-  status: ProjectStatus;
-  year: string;
-  phase: LocalizedString;
-  workType: ProjectWorkType;
-  architecture: ArchitectureType;
-  context: ProjectContext;
-  categories: ProjectCategory[];
-  niche: ProjectNiche;
-  subNiche: string;
-  githubUrl: string;
-  liveUrl: string;
-  views: number;
-  likes: number;
-  techStack: TechStack;
-}
 
 const STATUS_COLOR: Record<string, string> = {
   Completed:  'text-blue-400',

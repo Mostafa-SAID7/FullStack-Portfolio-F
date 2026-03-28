@@ -1,8 +1,7 @@
 import type {
   ArchitectureType, ProjectStatus, ProjectWorkType,
-  ProjectContext, ProjectCategory, ProjectNiche, TechStack,
+  ProjectContext, ProjectCategory, ProjectNiche, TechStack, LocalizedString
 } from '@/types/project';
-import type { LocalizedString } from '@/data/projects';
 
 const project = {
   id: 27,
@@ -30,9 +29,8 @@ const project = {
   architecture: "Layered" as ArchitectureType,
   niche: "HealthCare" as ProjectNiche,
   subNiche: "Pharmacy",
-  year: "2026",
-  phase: { en: "Production", ar: "إنتاج" },
-  githubUrl: "https://github.com/Mostafa-SAID7/pharmaca-connect",
+  year: "2024",
+  githubUrl: "https://github.com/Mostafa-SAID7/Pharmaca-Connect",
   liveUrl: "https://pharmaca-connect.lovable.app", // Inferring from screenshot URLs
   image: "projects/pharmaca-connect/main.png",
   gallery: [

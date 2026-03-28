@@ -109,14 +109,6 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
                     {t('home.projects.latest')} <ArrowUpRight className="w-3 h-3" />
                   </motion.span>
                 )}
-                <motion.span
-                  initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 + 0.4, type: 'spring' }}
-                  className="text-[10px] font-bold px-2.5 py-1 rounded-lg uppercase tracking-wider"
-                  style={{ backgroundColor: isDark ? 'hsl(0 0% 14%)' : 'hsl(0 0% 78%)', color: isDark ? '#aaa' : '#555' }}
-                >
-                  {getLocalized(project.phase)}
-                </motion.span>
               </div>
 
               <img

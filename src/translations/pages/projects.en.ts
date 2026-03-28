@@ -58,7 +58,6 @@ export const projectsEn = {
     beFirst: 'Be the first!',
     description: 'Description',
     year: 'Year',
-    phase: 'Phase',
     type: 'Type',
     frontend: 'Frontend',
     backend: 'Backend',
