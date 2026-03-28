@@ -18,6 +18,10 @@ import fernDashboardHub, { features as f25, changelog as cl25, updates as u25, w
 import pharmacaConnect, { features as f27, changelog as cl27, updates as u27, wireframe as w27 } from './projects/27-pharmaca-connect';
 import erpCompany, { features as f28, changelog as cl28, updates as u28, wireframe as w28 } from './projects/28-erp-company';
 import voxtics, { features as f29, changelog as cl29, updates as u29, wireframe as w29 } from './projects/29-voxtics';
+import bunzo, { features as f30, changelog as cl30, updates as u30, wireframe as w30 } from './projects/30-bunzo';
+import tuximo, { features as f31, changelog as cl31, updates as u31, wireframe as w31 } from './projects/31-tuximo';
+import finovia, { features as f32, changelog as cl32, updates as u32, wireframe as w32 } from './projects/32-finovia';
+import naarNoor, { features as f33, changelog as cl33, updates as u33, wireframe as w33 } from './projects/33-naar-noor';
 
 // ─── Shared types ─────────────────────────────────────────────────────────────
 export type LocalizedString = { en: string; ar: string };
@@ -40,6 +44,10 @@ export const PROJECTS = [
   pharmacaConnect,
   erpCompany,
   voxtics,
+  bunzo,
+  tuximo,
+  finovia,
+  naarNoor,
 ];
 
 export const ALL_TECH_TAGS = Array.from(
@@ -64,6 +72,10 @@ export const KEY_FEATURES: Record<string, LocalizedString[]> = {
   'pharmaca-connect': f27,
   'erp-company': f28,
   'voxtics': f29,
+  'bunzo': f30,
+  'tuximo': f31,
+  'finovia': f32,
+  'naar-noor': f33,
 };
 
 export const CHANGELOG: Record<string, { version: string; date: string; changes: LocalizedString[] }[]> = {
@@ -83,6 +95,10 @@ export const CHANGELOG: Record<string, { version: string; date: string; changes:
   'pharmaca-connect': cl27,
   'erp-company': cl28,
   'voxtics': cl29,
+  'bunzo': cl30,
+  'tuximo': cl31,
+  'finovia': cl32,
+  'naar-noor': cl33,
 };
 
 export const UPDATES: Record<string, { date: string; title: LocalizedString; body: LocalizedString }[]> = {
@@ -102,6 +118,10 @@ export const UPDATES: Record<string, { date: string; title: LocalizedString; bod
   'pharmaca-connect': u27,
   'erp-company': u28,
   'voxtics': u29,
+  'bunzo': u30,
+  'tuximo': u31,
+  'finovia': u32,
+  'naar-noor': u33,
 };
 
 export const WIREFRAME_DATA: Record<string, { tools: string[]; pages: string[] }> = {
@@ -121,6 +141,10 @@ export const WIREFRAME_DATA: Record<string, { tools: string[]; pages: string[] }
   'pharmaca-connect': w27,
   'erp-company': w28,
   'voxtics': w29,
+  'bunzo': w30,
+  'tuximo': w31,
+  'finovia': w32,
+  'naar-noor': w33,
 };
 
 // ─── Lookup helper ────────────────────────────────────────────────────────────
