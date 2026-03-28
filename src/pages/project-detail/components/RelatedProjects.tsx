@@ -33,22 +33,11 @@ export function RelatedProjects({ related, isDark }: { related: RelatedProject[]
             transition={{ delay: i * 0.12, type: 'spring', stiffness: 110, damping: 16 }}
             whileHover={{ y: -4, transition: { type: 'spring', stiffness: 280, damping: 18 } }}
             onClick={() => navigate(`/projects/${rel.slug}`)}
-            className="group relative rounded-2xl border border-border overflow-hidden flex flex-col cursor-pointer"
-            style={{
-              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
-              backgroundSize: '16px 16px',
-            }}>
-            <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10"
-              style={{ boxShadow: 'inset 0 0 0 1px hsl(0 84% 47% / 0.5)' }} />
+            className="group relative rounded-2xl border border-subtle overflow-hidden flex flex-col cursor-pointer bg-dot-card">
+            <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10 ring-1 ring-inset ring-primary/50" />
 
             {/* Image */}
-            <div className="relative aspect-video overflow-hidden"
-              style={{
-                backgroundColor: isDark ? 'hsl(0 0% 10%)' : 'hsl(0 0% 88%)',
-                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
-                backgroundSize: '16px 16px',
-              }}>
+            <div className="relative aspect-video overflow-hidden bg-dot-skeleton bg-secondary/20">
               {rel.image ? (
                 <img
                   src={`/${rel.image}`}
@@ -62,8 +51,7 @@ export function RelatedProjects({ related, isDark }: { related: RelatedProject[]
               <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent pointer-events-none z-[1]" />
               {/* Year badge */}
               <div className="absolute bottom-2 left-3 z-[2]">
-                <span className="text-[10px] font-black px-2 py-0.5 rounded-lg uppercase tracking-wider"
-                  style={{ backgroundColor: isDark ? 'hsl(0 0% 18% / 0.9)' : 'hsl(0 0% 75% / 0.9)', color: isDark ? '#ccc' : '#444' }}>
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-lg uppercase tracking-wider bg-secondary/90 text-foreground/80 border border-border/50 backdrop-blur-sm">
                   {rel.year}
                 </span>
               </div>

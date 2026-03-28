@@ -29,13 +29,9 @@ export const ExperienceSection = memo(function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.12, type: 'spring', stiffness: 110, damping: 16 }}
-            className="relative px-5 py-4 rounded-2xl border border-border overflow-hidden"
-            style={{
-              backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-              backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
-              backgroundSize: '16px 16px',
-            }}
+            className="group relative px-5 py-4 rounded-2xl border border-subtle overflow-hidden bg-dot-card transition-all duration-300 hover:border-primary/40"
           >
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none ring-1 ring-inset ring-primary/30" />
             {/* Header: Title, Company, Period */}
             <div className="flex items-start justify-between gap-4 mb-3">
               <div className="flex items-center gap-3 flex-1 min-w-0">

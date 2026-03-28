@@ -10,6 +10,7 @@ import { useSEO } from "@/hooks/use-seo";
 import SignatureSection from "@/components/layout/SignatureSection";
 import PageHeader from "@/components/layout/PageHeader";
 import { TestimonialsWall } from "./components/TestimonialsWall";
+import { ProjectGridCard } from "../projects-all/components/ProjectCard";
 
 const BADGE_CONFIG: Record<string, { key: string; icon: React.ReactNode; cls: string }> = {
   Trending: { key: "projects.badges.trending", icon: <Flame className="w-3 h-3" />, cls: "bg-orange-500/20 text-orange-400 border-orange-500/40" },
@@ -160,93 +161,15 @@ export default function Projects() {
 
         {/* Cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-16">
-          {featured.map((project, i) => {
-            const badge     = project.badge ? BADGE_CONFIG[project.badge] : null;
-            const statusCls = STATUS_CONFIG[project.status] ?? STATUS_CONFIG.Planning;
-            return (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.12 + i * 0.08 }}
-                className="group glass-panel overflow-hidden text-left card-hover cursor-pointer"
-                style={{
-                  backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
-                  backgroundSize: '16px 16px',
-                }}
-                onClick={() => navigate(`/projects/${project.slug}`)}
-              >
-                <div className="flex items-center justify-between px-4 pt-4 pb-2">
-                  <span className="text-xs font-black text-muted-foreground tracking-widest">{project.year}</span>
-                  <div className="flex items-center gap-1.5">
-                    {badge && (
-                      <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-xs font-black tracking-wider", badge.cls)}>
-                        {badge.icon} {t(badge.key).toUpperCase()}
-                      </span>
-                    )}
-                    <span className={cn("px-2.5 py-1 text-[10px] font-black rounded-xl border tracking-widest uppercase", statusCls)}>
-                      {project.status}
-                    </span>
-                  </div>
-                </div>
-                <div className="relative mx-4 rounded-xl overflow-hidden aspect-video bg-gradient-to-br from-primary/20 to-primary/5 group/img">
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent z-10" />
-                  <img
-                    src={`/${project.image}`}
-                    alt={getLocalized(project.title)}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover/img:scale-105"
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-                  />
-                  
-                  {/* Hover overlay with icons */}
-                  <div className="absolute inset-0 bg-background/90 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 z-20 flex items-center justify-center gap-4">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="w-12 h-12 rounded-xl bg-foreground/10 border border-border hover:border-primary/50 hover:bg-primary/10 flex items-center justify-center text-foreground hover:text-primary transition-all"
-                      >
-                        <Github className="w-5 h-5" />
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/30 hover:bg-primary/20 flex items-center justify-center text-primary transition-all"
-                      >
-                        <ExternalLink className="w-5 h-5" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-                <div className="px-4 pt-4 pb-5 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base font-black text-foreground group-hover:text-primary transition-colors leading-tight">{getLocalized(project.title)}</h3>
-                    <span className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
-                      <Eye className="w-3.5 h-3.5" /> {project.views}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.categories.slice(0, 2).map(cat => (
-                      <span key={cat} className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">{cat}</span>
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">{getLocalized(project.description)}</p>
-                  <div className="pt-1">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-black text-primary uppercase tracking-widest group-hover:gap-2.5 transition-all">
-                      {t('projects.details.projectInsights')} <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
+          {featured.map((project, i) => (
+            <ProjectGridCard
+              key={project.id}
+              project={project as any}
+              index={i}
+              isDark={isDark}
+              onClick={() => navigate(`/projects/${project.slug}`)}
+            />
+          ))}
         </div>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="flex justify-center">
@@ -334,7 +257,7 @@ export default function Projects() {
               ))}
               
               {/* Available - styled as btn-primary */}
-              <div className="flex flex-col items-center justify-center gap-1 bg-primary text-primary-foreground font-bold rounded-xl px-6 py-3 shadow-lg" style={{ boxShadow: '0 4px 20px hsl(var(--primary) / 0.2)' }}>
+              <div className="flex flex-col items-center justify-center gap-1 bg-primary text-primary-foreground font-bold rounded-xl px-6 py-3 shadow-lg shadow-primary/20">
                 <p className="text-sm font-black tracking-tight">Available</p>
                 <p className="text-xs opacity-90">Open to offers</p>
               </div>
@@ -350,19 +273,18 @@ export default function Projects() {
       <div className="overflow-hidden py-6 mb-16 relative">
         <div className="absolute start-0 top-0 bottom-0 w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute end-0 top-0 bottom-0 w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-        <div className="ticker-row-1 flex mb-4 items-center" style={{ animation: 'ticker-fwd 10s linear infinite', animationDelay: '-5s' }}>
+        <div className="flex mb-4 items-center animate-ticker-fwd pause-hover" style={{ animationDuration: '10s' }}>
           {[0, 1].map(set => (
             <div key={set} className="flex items-center gap-4 shrink-0 pe-4">
               {PROJECTS.map((p, i) => (
-                <span key={i} className="shrink-0 bg-primary text-primary-foreground font-bold rounded-xl px-5 py-2 text-xs uppercase tracking-widest whitespace-nowrap"
-                  style={{ boxShadow: '0 4px 20px hsl(var(--primary) / 0.25)' }}>
+                <span key={i} className="shrink-0 bg-primary text-primary-foreground font-bold rounded-xl px-5 py-2 text-xs uppercase tracking-widest whitespace-nowrap shadow-lg shadow-primary/25">
                   {p.title.en}
                 </span>
               ))}
             </div>
           ))}
         </div>
-        <div className="ticker-row-2 flex mb-4" style={{ animation: 'ticker-rev 30s linear infinite', animationDelay: '-8s' }}>
+        <div className="flex mb-4 animate-ticker-rev pause-hover">
           {[0, 1].map(set => (
             <div key={set} className="flex items-center gap-10 shrink-0 pe-10">
               {PROJECTS.map((p, i) => (
@@ -376,7 +298,7 @@ export default function Projects() {
         {(() => {
           const ALL_CONTEXTS: string[] = ['Personal', 'Freelance', 'Remote', 'We3ds', 'OpenSource', 'Contract', 'Agency'];
           return (
-            <div className="ticker-row-3 flex" style={{ animation: 'ticker-fwd 40s linear infinite', animationDelay: '-20s' }}>
+            <div className="flex animate-ticker-fwd pause-hover" style={{ animationDuration: '40s' }}>
               {[0, 1].map(set => (
                 <div key={set} className="flex items-center gap-5 shrink-0 pe-5">
                   {ALL_CONTEXTS.map((ctx, i) => (
@@ -392,11 +314,6 @@ export default function Projects() {
             </div>
           );
         })()}
-        <style>{`
-          @keyframes ticker-fwd { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-          @keyframes ticker-rev { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
-          .ticker-row-1:hover, .ticker-row-2:hover, .ticker-row-3:hover { animation-play-state: paused !important; }
-        `}</style>
       </div>
 
       <TestimonialsWall />

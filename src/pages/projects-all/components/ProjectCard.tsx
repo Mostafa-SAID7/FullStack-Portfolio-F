@@ -45,12 +45,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
       layout key={project.id}
       initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }}
       transition={{ delay: index * 0.04 }}
-      className="group glass-panel overflow-hidden text-left card-hover cursor-pointer"
-      style={{
-        backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-        backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
-        backgroundSize: '16px 16px',
-      }}
+      className="group glass-panel overflow-hidden text-left card-hover cursor-pointer bg-dot-card border-subtle"
       onClick={onClick}
     >
       <div className="flex items-center justify-between px-4 pt-4 pb-2">
@@ -145,12 +140,7 @@ export const ProjectListCard = memo(function ProjectListCard({ project, index, i
       key={project.id}
       initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
       transition={{ delay: index * 0.04 }}
-      className="glass-panel px-5 py-4 flex items-center gap-5 card-hover group cursor-pointer"
-      style={{
-        backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-        backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
-        backgroundSize: '16px 16px',
-      }}
+      className="glass-panel px-5 py-4 flex items-center gap-5 card-hover group cursor-pointer bg-dot-card border-subtle"
       onClick={onClick}
     >
       <div className="hidden sm:block w-16 h-12 shrink-0 rounded-lg overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 relative">

@@ -47,7 +47,7 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
       <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/40 to-transparent" />
 
       {/* Role (top center) */}
-      <div className="absolute top-5 inset-x-0 flex justify-center items-center z-10 px-4">
+      <div className="absolute top-5 inset-x-0 flex justify-center items-center gap-2 z-10 px-4">
         <div className="bg-background/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-border/50 text-[10px] uppercase tracking-[0.2em] text-foreground font-semibold shadow-sm truncate">
           {getLocalized(refItem.title)}
         </div>
@@ -105,9 +105,9 @@ const Column = memo(function Column({ indices, direction, heights }: {
   const cards = [...indices, ...indices]; // duplicate for seamless loop
 
   return (
-    <div className="testimonial-wall-column relative h-full overflow-hidden">
+    <div className="relative h-full overflow-hidden group/wall">
       <div
-        className={`testimonial-wall-track flex flex-col gap-5 ${direction === 'up' ? 'wall-up' : 'wall-down'}`}
+        className={`flex flex-col gap-5 pause-hover w-full ${direction === 'up' ? 'animate-wall-up' : 'animate-wall-down'}`}
       >
         {cards.map((idx, i) => (
           <Card key={i} refItem={REFERENCES[idx % REFERENCES.length]} height={heights[i % heights.length]} />
@@ -167,24 +167,6 @@ export function TestimonialsWall() {
         </div>
       </div>
 
-      {/* CSS animations */}
-      <style>{`
-        @keyframes wallScrollUp {
-          0%   { transform: translateY(0); }
-          100% { transform: translateY(-50%); }
-        }
-        @keyframes wallScrollDown {
-          0%   { transform: translateY(-50%); }
-          100% { transform: translateY(0); }
-        }
-        .testimonial-wall-track { will-change: transform; }
-        .wall-up   { animation: wallScrollUp   28s linear infinite; }
-        .wall-down { animation: wallScrollDown 28s linear infinite; }
-        .testimonial-wall-column:hover .testimonial-wall-track { animation-play-state: paused; }
-        @media (max-width: 1023px) {
-          .wall-up, .wall-down { animation-duration: 36s; }
-        }
-      `}</style>
     </section>
   );
 }

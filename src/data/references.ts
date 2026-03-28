@@ -10,7 +10,6 @@ export type Reference = {
   name: { en: string; ar: string };
   title: { en: string; ar: string };
   text: { en: string; ar: string };
-  avatar: string;
   image?: string;
   links?: ReferenceLink[];
 };
@@ -24,7 +23,6 @@ export const REFERENCES: Reference[] = [
       en: `${NAME} is one of the most dedicated developers I've had the pleasure of working with. His ability to architect scalable solutions while maintaining clean, readable code is exceptional.`,
       ar: `${NAME} هو واحد من أكثر المطورين تفانياً الذين سعدت بالعمل معهم. قدرته على تصميم حلول قابلة للتوسع مع الحفاظ على كود نظيف وقابل للقراءة استثنائية.`
     },
-    avatar: "MM",
     image: "/clients/MohamedMonged.jpg",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201555210800' },
@@ -40,7 +38,6 @@ export const REFERENCES: Reference[] = [
       en: "Working with Mostafa was a fantastic experience. He delivered every milestone on time and consistently brought creative solutions to challenging problems.",
       ar: "العمل مع مصطفى كان تجربة رائعة. لقد سلم كل معلم في الوقت المحدد وجلب باستمرار حلولاً إبداعية للمشاكل الصعبة."
     },
-    avatar: "MS",
     image: "/clients/MohamedSoliman.jpg",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201004503896' },
@@ -56,7 +53,6 @@ export const REFERENCES: Reference[] = [
       en: "Mostafa has a rare talent for bridging the gap between design and engineering. He translated requirements to perfect, robust components with zero back-and-forth.",
       ar: "مصطفى لديه موهبة نادرة في سد الفجوة بين التصميم والهندسة. لقد ترجم المتطلبات إلى مكونات مثالية وقوية دون أي تردد."
     },
-    avatar: "MN",
     image: "/clients/MohammedNabih.png",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201027324348' },
@@ -72,7 +68,6 @@ export const REFERENCES: Reference[] = [
       en: "Mostafa's code reviews are thorough and constructive. He pushed the whole team to write better, more maintainable code and always led by example.",
       ar: "مراجعات الكود الخاصة بمصطفى شاملة وبناءة. لقد دفع الفريق بأكمله لكتابة كود أفضل وأكثر قابلية للصيانة وقاد دائماً بالمثال."
     },
-    avatar: "AE",
     image: "/clients/AhmedElbelkasy.jpg",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201032649322' },
@@ -88,7 +83,6 @@ export const REFERENCES: Reference[] = [
       en: "A highly professional and dedicated developer. Delivered the required features beautifully and efficiently, always communicating clearly throughout the process.",
       ar: "مطور محترف ومخلص للغاية. قدم الميزات المطلوبة بشكل جميل وفعال، ويتواصل بوضوح دائماً طوال العملية."
     },
-    avatar: "AS",
     image: "/clients/AshraqatSalim.jpg",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/966556264621' },
@@ -102,7 +96,6 @@ export const REFERENCES: Reference[] = [
       en: "Collaborating with Mostafa on integrating mobile APIs was a breeze. He understands complex data structures and architectures wonderfully.",
       ar: "التعاون مع مصطفى في دمج واجهات تطبيقات الهاتف المحمول كان سهلاً للغاية. هو يفهم هياكل البيانات المعقدة والبنيات بشكل رائع."
     },
-    avatar: "MW",
     image: "/clients/MohamedWageeh.png",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201092834292' },
@@ -117,7 +110,6 @@ export const REFERENCES: Reference[] = [
       en: "The quality of code delivered by Mostafa is top-notch. It rarely has bugs and passes all strict QA scenarios with flying colors.",
       ar: "جودة الكود الذي يقدمه مصطفى من الدرجة الأولى. نادراً ما يحتوي على أخطاء ويمر بجميع سيناريوهات ضمان الجودة الصارمة بامتياز."
     },
-    avatar: "MI",
     image: "/clients/MahmoudImran.jpg",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/20105479859' },

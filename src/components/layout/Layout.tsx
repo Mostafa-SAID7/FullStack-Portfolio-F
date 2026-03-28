@@ -12,13 +12,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex flex-col bg-background text-foreground relative overflow-x-hidden transition-colors duration-300">
       <MatrixBackground isDark={isDark} />
 
-      <div className="fixed inset-0 pointer-events-none z-[1]"
-        style={{
-          background: isDark
-            ? 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(220,38,38,0.07) 0%, transparent 70%)'
-            : 'radial-gradient(ellipse 80% 60% at 50% 0%, rgba(220,38,38,0.05) 0%, transparent 70%)',
-        }}
-      />
+      <div className="fixed inset-0 pointer-events-none z-[1] bg-page-gradient" />
 
       <Navbar />
 

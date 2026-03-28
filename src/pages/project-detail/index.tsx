@@ -190,9 +190,8 @@ export default function ProjectDetail() {
 
         <div className="flex flex-col sm:flex-row gap-3 h-[320px] sm:h-[480px]">
           {/* Main image */}
-          <div className={cn("relative sm:flex-[2] rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 w-full h-full",
+          <div className={cn("relative sm:flex-[2] rounded-2xl overflow-hidden glass-panel bg-gradient-to-br from-primary/20 to-primary/5 w-full h-full bg-dot-pattern",
               activeImageTab === 0 && "cursor-pointer")}
-            style={{ backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`, backgroundSize: '20px 20px' }}
             onClick={() => { if (activeImageTab === 0) { setLightboxIdx(activeGalleryIdx); setLightboxOpen(true); } }}>
             <AnimatePresence mode="wait">
               <motion.div key={`${activeImageTab}-${activeGalleryIdx}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
@@ -263,13 +262,8 @@ export default function ProjectDetail() {
                     onClick={() => { setActiveGalleryIdx(galleryIdx); setActiveImageTab(0); }}
                     className={cn(
                       "shrink-0 sm:flex-1 rounded-xl overflow-hidden border-2 transition-all duration-200 relative cursor-pointer",
-                      "border-border opacity-60 hover:opacity-100 hover:border-primary/40"
-                    )}
-                    style={{
-                      backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
-                      backgroundSize: '10px 10px',
-                      backgroundColor: isDark ? 'hsl(0 0% 8%)' : 'hsl(0 0% 90%)',
-                    }}>
+                      "border-border opacity-60 hover:opacity-100 hover:border-primary/40 bg-dot-skeleton bg-secondary/30"
+                    )}>
                     {project.gallery[galleryIdx] ? (
                       <img
                         src={`/${project.gallery[galleryIdx]}`}

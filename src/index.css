@@ -58,6 +58,13 @@
   --input: 0 12% 88%;
   --ring: 0 84% 47%;
   --radius: 0.75rem;
+
+  /* Decorative Dots Tokens */
+  --dot-color: hsl(0 84% 47% / 0.10);
+  --dot-color-card: hsl(0 84% 47% / 0.30);
+  --dot-color-skeleton: hsl(0 84% 47% / 0.12);
+  --glass-opacity: 0.8;
+  --page-gradient: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(220,38,38,0.05) 0%, transparent 70%);
 }
 
 /* ── DARK MODE ───────────────────────────────────── */
@@ -81,6 +88,13 @@
   --border: 0 8% 18%;
   --input: 0 8% 18%;
   --ring: 0 84% 50%;
+
+  /* Decorative Dots Tokens */
+  --dot-color: hsl(0 84% 47% / 0.18);
+  --dot-color-card: hsl(0 84% 47% / 0.45);
+  --dot-color-skeleton: hsl(0 84% 47% / 0.20);
+  --glass-opacity: 0.4;
+  --page-gradient: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(220,38,38,0.07) 0%, transparent 70%);
 }
 
 /* ── RTL SUPPORT ─────────────────────────────────── */
@@ -275,9 +289,157 @@
     transform: rotate(180deg);
   }
   
-  .rtl\:scale-x-flip {
-    transform: scaleX(-1);
+  /* ── CUSTOM UTILITIES ─────────────────────────── */
+  .bg-dot-pattern {
+    background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+    background-size: 20px 20px;
   }
+  .bg-dot-card {
+    background-image: radial-gradient(circle, var(--dot-color-card) 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+  }
+  .bg-dot-skeleton {
+    background-image: radial-gradient(circle, var(--dot-color-skeleton) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .border-subtle {
+    @apply border-border/40 dark:border-white/10;
+  }
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 shadow-xl;
+  }
+  .bg-page-gradient {
+    background: var(--page-gradient);
+  }
+
+  /* ── SHARED ANIMATIONS ────────────────────────── */
+  
+  /* Tickers & Walls */
+  @keyframes ticker-fwd { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes ticker-rev { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+  @keyframes wall-up   { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+  @keyframes wall-down { 0% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
+
+  .animate-ticker-fwd  { animation: ticker-fwd 30s linear infinite; }
+  .animate-ticker-rev  { animation: ticker-rev 30s linear infinite; }
+  .animate-wall-up     { animation: wall-up 28s linear infinite; }
+  .animate-wall-down   { animation: wall-down 28s linear infinite; }
+  .pause-hover:hover   { animation-play-state: paused !important; }
+
+  /* Lottie-like Smooth Effects */
+  @keyframes lottie-pop    { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  @keyframes lottie-float  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes lottie-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+  @keyframes lottie-rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes lottie-slide  { 0%, 100% { transform: translateX(0); opacity: 1; } 50% { transform: translateX(4px); opacity: 0.8; } }
+  @keyframes lottie-switch { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+
+  .animate-lottie-pop           { animation: lottie-pop 2.5s ease-in-out infinite; }
+  .animate-lottie-pop-reverse   { animation: lottie-pop 3s ease-in-out infinite reverse; }
+  .animate-lottie-float         { animation: lottie-float 3.5s ease-in-out infinite; }
+  .animate-lottie-wiggle        { animation: lottie-wiggle 3s ease-in-out infinite; }
+  .animate-lottie-rotate        { animation: lottie-rotate 8s linear infinite; }
+  .animate-lottie-rotate-reverse { animation: lottie-rotate 12s linear infinite reverse; }
+  .animate-lottie-slide         { animation: lottie-slide 2s ease-in-out infinite; }
+  .animate-lottie-switch        { animation: lottie-switch 2s ease-in-out infinite; }
+
+  /* Technical/Data Visualization */
+  @keyframes flow-data { 0% { stroke-dashoffset: 120; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes scanner-y { 0%, 100% { transform: translateY(-100%); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(100%); opacity: 0; } }
+  @keyframes pulse-soft { 0%, 100% { opacity: 0.15; transform: translate(-50%, -50%) scale(0.9); } 50% { opacity: 0.25; transform: translate(-50%, -50%) scale(1.1); } }
+  @keyframes ripple-out { 0% { transform: scale(0.8); opacity: 0.6; border-width: 1px; } 100% { transform: scale(2.5); opacity: 0; border-width: 0px; } }
+
+  .animate-flow-data   { animation: flow-data 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+  .animate-scanner-y   { animation: scanner-y 3s ease-in-out infinite; }
+  .animate-pulse-soft  { animation: pulse-soft 4s ease-in-out infinite; }
+  .animate-ripple-out  { animation: ripple-out 4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+  @keyframes flow-custom {
+    0% { stroke-dashoffset: 420; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+  .animate-flow-custom {
+    animation: flow-custom 4s linear infinite;
+  }
+
+  /* ── OLD SKILLS ANIMATIONS ────────────────────── */
+  @keyframes breathe-glow {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px hsl(var(--primary)/0.1); }
+    50% { transform: scale(1.05); box-shadow: 0 0 35px hsl(var(--primary)/0.3); }
+  }
+  @keyframes dot-handoff {
+    0%, 100% { opacity: 0.3; r: 2px; }
+    50% { opacity: 1; r: 3.5px; }
+  }
+  @keyframes shimmer-lock {
+    0%, 100% { opacity: 0.4; border-color: hsl(var(--border)/0.5); transform: scale(1); }
+    50% { opacity: 0.8; border-color: hsl(var(--border)); transform: scale(1.05); }
+  }
+
+  /* Features Grid Specialized */
+  @keyframes breathe-diamond {
+    0%, 100% { transform: rotate(45deg) scale(1); box-shadow: 0 0 30px hsl(var(--primary)/0.3); border-color: hsl(var(--primary)/0.3); }
+    50% { transform: rotate(45deg) scale(1.05); box-shadow: 0 0 50px hsl(var(--primary)/0.5); border-color: hsl(var(--primary)/0.6); }
+  }
+  @keyframes active-pulse {
+    0%, 100% { box-shadow: 0 0 20px hsl(var(--primary)/0.4); transform: scale(1); border-color: hsl(var(--primary)/0.1); }
+    50% { box-shadow: 0 0 35px hsl(var(--primary)/0.6); transform: scale(1.02); border-color: hsl(var(--primary)/0.5); }
+  }
+  @keyframes scan-sweep {
+    0% { transform: translateY(-150%) rotate(15deg); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(250%) rotate(15deg); opacity: 0; }
+  }
+  @keyframes progress-spin { 0% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 25; } }
+  @keyframes drift-v { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+  @keyframes drift-v-rev { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(8px); } }
+  @keyframes signal-flow { 0% { stroke-dashoffset: 20; opacity: 0.3; } 100% { stroke-dashoffset: 0; opacity: 0.6; } }
+  @keyframes signal-pulse {
+    0%, 100% { stroke-width: 1; opacity: 0.2; }
+    50% { stroke-width: 1.5; opacity: 0.8; stroke: hsl(var(--primary)); }
+  }
+  @keyframes node-activate {
+    0%, 90%, 100% { fill: white; r: 3px; filter: none; }
+    92% { fill: hsl(var(--primary)); r: 4.5px; filter: drop-shadow(0 0 8px hsl(var(--primary)/0.8)); }
+    95% { fill: hsl(var(--primary)); r: 4px; }
+  }
+  @keyframes grid-pan { 0% { background-position: 0% 0%; } 100% { background-position: 100px 100px; } }
+
+  .animate-breathe-diamond { animation: breathe-diamond 4s ease-in-out infinite; }
+  .animate-active-pulse    { animation: active-pulse 3s ease-in-out infinite; }
+  .animate-scan-sweep      { animation: scan-sweep 3s ease-in-out infinite; }
+  .animate-progress-spin   { animation: progress-spin 1.5s ease-out forwards; }
+  .animate-drift-v         { animation: drift-v 7s ease-in-out infinite; }
+  .animate-drift-v-rev     { animation: drift-v-rev 8s ease-in-out infinite; }
+  .animate-signal-flow     { animation: signal-flow 3s linear infinite; }
+  .animate-signal-pulse    { animation: signal-pulse 5s ease-in-out infinite; }
+  .animate-node-activate   { animation: node-activate 8s ease-in-out infinite; }
+  .animate-grid-pan        { animation: grid-pan 60s linear infinite; }
+
+  /* ── OLD SKILLS ANIMATIONS ────────────────────── */
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes pulse-grow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  @keyframes mild-rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  @keyframes side-to-side { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(8px); } }
+  @keyframes bounce-subtle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes rounded-vertical {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(4px, -8px); }
+    50% { transform: translate(0, -12px); }
+    75% { transform: translate(-4px, -8px); }
+  }
+
+  .anim-slack     { animation: float 3s ease-in-out infinite; }
+  .anim-chevron   { animation: pulse-grow 4s ease-in-out infinite; }
+  .anim-command   { animation: rounded-vertical 4s ease-in-out infinite; }
+  .anim-figma     { animation: side-to-side 5s ease-in-out infinite; }
+  .anim-asterisk  { animation: bounce-subtle 2s ease-in-out infinite; }
+  .anim-link      { animation: float 4s ease-in-out infinite reverse; }
+  .anim-aperture  { animation: pulse-grow 3s ease-in-out infinite reverse; }
+  .anim-toggle    { animation: side-to-side 4s ease-in-out infinite reverse; }
 }
 
 html {
