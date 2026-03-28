@@ -82,22 +82,18 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                   <h1 className="text-3xl font-black text-foreground mb-1">Mostafa Samir</h1>
                   <p className="text-primary font-semibold text-base">Full Stack Developer — (.NET & Angular)</p>
                   <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-3 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1"><Phone className="w-3 h-3" /> +201067358073</span>
-                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> Tanta, Gharbia — Cairo</span>
-                    <span className="flex items-center gap-1"><Mail className="w-3 h-3" /> m.ssaid356@gmail.com</span>
-                    <span className="flex items-center gap-1"><Linkedin className="w-3 h-3" /> LinkedIn</span>
-                    <span className="flex items-center gap-1"><Globe className="w-3 h-3" /> Portfolio</span>
+                    <a href="tel:+201067358073" className="flex items-center gap-1 hover:text-primary transition-colors"><Phone className="w-3 h-3" /> +201067358073</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tanta,+Gharbia,+Egypt" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors"><MapPin className="w-3 h-3" /> Tanta, Gharbia — Cairo</a>
+                    <a href="mailto:m.ssaid356@gmail.com" className="flex items-center gap-1 hover:text-primary transition-colors"><Mail className="w-3 h-3" /> m.ssaid356@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/mostafasamirsaid/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors"><Linkedin className="w-3 h-3" /> LinkedIn</a>
+                    <a href="https://m-said-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors"><Globe className="w-3 h-3" /> Portfolio</a>
                   </div>
                 </div>
 
                 {/* Summary */}
                 <section>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Full Stack Developer with <strong className="text-foreground">4+ years of experience</strong> building
-                    scalable, high-performance web applications. Proficient in Angular, React, Next.js, JavaScript, HTML/CSS,
-                    and ASP.NET Core. Designed robust RESTful APIs and dynamic SPAs using clean architecture and cloud-ready
-                    practices. Improved user workflows by integrating Google Maps route optimization (reducing planning time
-                    by 40%) and delivered features that increased daily active users by 15%.
+                    Results-driven <strong className="text-foreground">Full Stack Developer</strong> with <strong className="text-foreground">4+ years of experience</strong> architecting and developing scalable, high-performance web applications. Expert in modern frontend frameworks (React, Next.js, Angular, TypeScript) and robust backend systems (C#, ASP.NET Core, Node.js). Proven track record of designing RESTful APIs, implementing clean architecture (DDD, Microservices), and deploying cloud-ready solutions. Demonstrated success in optimizing workflows, such as integrating Google Maps route optimization to reduce planning time by 40%, and delivering user-centric features that increased daily active engagement by up to 20%.
                   </p>
                 </section>
 
@@ -111,21 +107,21 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                       location="Egypt, Cairo"
                       period="November 2025 – January 2026"
                       bullets={[
-                        "Full-stack development of a social platform for car enthusiasts with posting, groups, reviews, services, and trip planning featuring route optimization.",
-                        "Developed modular Angular components for posts, discussion threads, groups, and review systems.",
-                        "Built scalable ASP.NET Core APIs to support platform growth and maintain data integrity.",
-                        "Integrated Google Maps API for route optimization, reducing planning time by 40%.",
+                        "Engineered a scalable full-stack social platform for car enthusiasts, integrating posting, groups, reviews, and a service marketplace.",
+                        "Developed modular, high-performance Angular components to create seamless user experiences across discussion threads and review systems.",
+                        "Architected and deployed scalable ASP.NET Core APIs, ensuring data integrity and robust system performance during user growth.",
+                        "Integrated the Google Maps API for dynamic route optimization, successfully reducing trip planning time by 40% for end-users.",
                       ]}
                     />
                     <Job
                       title="Full Stack Developer"
-                      company="Vengo Roll (Curtains E-commerce) | WE3ds Company"
+                      company="Vengo Roll (E-commerce) | WE3ds Company"
                       location="Tanta, Gharbia"
                       period="July 2024 – Present"
                       bullets={[
-                        "Architected vendor and product management features supporting 500+ vendors and 10,000+ products.",
-                        "Optimized backend API endpoints and database queries, improving transaction processing speed by 30%.",
-                        "Built responsive, reusable frontend components driving a 20% increase in active user engagement.",
+                        "Architected comprehensive vendor and product management modules, seamlessly supporting 500+ active vendors and a catalog of 10,000+ products.",
+                        "Optimized backend API endpoints and complex database queries, achieving a 30% improvement in transaction processing speeds.",
+                        "Built responsive, reusable frontend components utilizing modern web standards, directly driving a 20% increase in active user engagement.",
                       ]}
                     />
                   </div>
@@ -135,30 +131,30 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                 <section>
                   <SectionTitle>Education</SectionTitle>
                   <Job
-                    title="Bachelor's Degree — Computer Science"
+                    title="Bachelor of Science in Computer Science"
                     company="Higher Technology Institutes (HTI)"
-                    location="Cairo"
+                    location="Cairo, Egypt"
                     period="May 2021"
                     bullets={[
-                      "Focus on software engineering and web development.",
-                      "Relevant coursework: Software Engineering, Database Systems, Web Development, Algorithms & Data Structures.",
+                      "Graduated with a focus on comprehensive software engineering paradigms and full-stack web development.",
+                      "Relevant coursework: Software Engineering, Database Management Systems, Web Development, Advanced Algorithms & Data Structures.",
                     ]}
                   />
                 </section>
 
-                {/* Skills */}                <section>
-                  <SectionTitle>Key Skills</SectionTitle>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {/* Skills */}
+                <section>
+                  <SectionTitle>Core Competencies & Skills</SectionTitle>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {[
-                      { label: 'Backend', value: 'C#, ASP.NET Core, Laravel, Node.js' },
-                      { label: 'APIs', value: 'RESTful APIs, JWT, OAuth, WebSocket (SignalR/Socket.io)' },
-                      { label: 'Architecture', value: 'MVC, Microservices, Clean Architecture, DDD' },
-                      { label: 'Frontend', value: 'React.js, Angular, HTML5, CSS3, JavaScript (ES6+), Redux' },
-                      { label: 'Databases', value: 'SQL Server, MySQL, MongoDB' },
-                      { label: 'DevOps', value: 'Docker, Azure, AWS, IIS, CI/CD Pipelines' },
-                      { label: 'Tools', value: 'Git, GitHub, Jira, Trello, Postman, xUnit, Jest' },
+                      { label: 'Backend', value: 'C#, ASP.NET Core, Node.js, Express.js, PHP, Laravel' },
+                      { label: 'Frontend', value: 'React.js, Next.js, Angular, TypeScript, JavaScript (ES6+), Tailwind CSS' },
+                      { label: 'Architecture & APIs', value: 'Microservices, DDD, Clean Architecture, RESTful APIs, GraphQL, JWT, SignalR' },
+                      { label: 'Databases', value: 'Microsoft SQL Server, PostgreSQL, MySQL, MongoDB, Redis' },
+                      { label: 'Cloud & DevOps', value: 'Docker, Azure, AWS, CI/CD Pipelines, GitHub Actions, IIS' },
+                      { label: 'Tools & Testing', value: 'Git, GitHub, Jira, Postman, xUnit, Jest, React Testing Library' },
                     ].map(s => (
-                      <div key={s.label} className="bg-secondary/40 rounded-xl px-4 py-2.5 text-xs">
+                      <div key={s.label} className="bg-secondary/40 rounded-xl px-4 py-2.5 text-xs border border-border/50 transition-colors hover:border-border">
                         <span className="font-bold text-primary">{s.label}:&nbsp;</span>
                         <span className="text-muted-foreground">{s.value}</span>
                       </div>
@@ -169,18 +165,28 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                 {/* Certifications */}
                 <section>
                   <SectionTitle>Certifications</SectionTitle>
-                  <ul className="space-y-1.5 text-sm text-muted-foreground list-disc list-inside">
-                    <li><span className="text-foreground font-semibold">Full Stack Developer Certificate</span> — Erra Soft | 2026</li>
-                    <li><span className="text-foreground font-semibold">Angular Developer Certificate</span> — M3aaraf | 2022</li>
-                    <li><span className="text-foreground font-semibold">UI / Frontend Developer Certificate</span> — Senior Steps | 2021</li>
+                  <ul className="space-y-2 text-sm text-muted-foreground list-none pl-0">
+                    <li className="flex items-start gap-2">
+                      <span className="text-primary mt-0.5">✦</span>
+                      <span><span className="text-foreground font-semibold">Full Stack Developer Certification</span> — Erra Soft (2026)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-primary mt-0.5">✦</span>
+                      <span><span className="text-foreground font-semibold">Front-End Web Development with Angular</span> — M3aaraf (2022)</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="text-primary mt-0.5">✦</span>
+                      <span><span className="text-foreground font-semibold">UI & Frontend Development Certificate</span> — Senior Steps (2021)</span>
+                    </li>
                   </ul>
                 </section>
+
                 {/* Languages */}
                 <section>
                   <SectionTitle>Languages</SectionTitle>
-                  <div className="flex gap-4 text-sm">
-                    <span className="bg-primary/10 text-primary font-semibold px-4 py-1.5 rounded-full">Arabic — Native</span>
-                    <span className="bg-secondary text-foreground font-semibold px-4 py-1.5 rounded-full">English — Fluent</span>
+                  <div className="flex gap-4 text-sm mt-3">
+                    <span className="bg-primary/10 text-primary font-semibold px-4 py-1.5 rounded-full border border-primary/20">Arabic (Native)</span>
+                    <span className="bg-secondary text-foreground font-semibold px-4 py-1.5 rounded-full border border-border/50">English (Professional Working Proficiency)</span>
                   </div>
                 </section>
 
