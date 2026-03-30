@@ -116,4 +116,19 @@ export const REFERENCES: Reference[] = [
       { type: 'facebook', url: 'https://www.facebook.com/mahmoud.omran.73744' },
     ]
   },
+  {
+    id: 8,
+    name: { en: "Ahmed Elkholy", ar: "أحمد الخولي" },
+    title: { en: "Full Stack Developer at Dark Pyramid", ar: "مطور متكامل في دارك بيراميد" },
+    text: {
+      en: "Working with Mostafa has been an incredible experience. His expertise in full-stack development and attention to detail is remarkable. He consistently delivers high-quality solutions and is always willing to share knowledge with the team.",
+      ar: "العمل مع مصطفى كان تجربة رائعة. خبرته في التطوير المتكامل واهتمامه بالتفاصيل أمر ملحوظ. يقدم باستمرار حلولاً عالية الجودة ومستعد دائماً لمشاركة المعرفة مع الفريق."
+    },
+    image: "/clients/ahmed.elkholy.jpg",
+    links: [
+      { type: 'whatsapp', url: 'https://wa.me/201095570127' },
+      { type: 'website', url: 'https://darkpyramid.net' },
+      { type: 'facebook', url: 'https://www.facebook.com/kholyofficall' },
+    ]
+  },
 ];

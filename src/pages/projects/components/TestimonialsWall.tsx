@@ -7,8 +7,8 @@ import { Linkedin, Facebook, Globe, Mail, Phone } from 'lucide-react';
 // Each column gets 3 cards (duplicated for infinite scroll)
 const COL1 = [0, 4, 1];
 const COL2 = [2, 5, 6];
-const COL3 = [3, 0, 4];
-const COL4 = [1, 2, 5];
+const COL3 = [3, 7, 4];
+const COL4 = [1, 2, 7];
 
 const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: number }) {
   const { isDark } = useTheme();

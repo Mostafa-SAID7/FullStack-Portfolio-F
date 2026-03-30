@@ -127,7 +127,7 @@ export default function SignatureSection({
           <motion.img
             src={profilePhoto}
             alt={FULL_NAME}
-            className="absolute inset-0 w-full h-full object-cover object-top"
+            className="absolute inset-0 w-full h-full object-cover"
             animate={hovered ? { scale: 1.06 } : { scale: 1 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           />
