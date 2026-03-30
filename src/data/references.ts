@@ -155,4 +155,18 @@ export const REFERENCES: Reference[] = [
       { type: 'facebook', url: 'https://www.facebook.com/groups/90762136225/user/61580057705866' },
     ]
   },
+  {
+    id: 10,
+    name: { en: "Nada Mohamed", ar: "ندى محمد" },
+    title: { en: "HR Specialist", ar: "أخصائية موارد بشرية" },
+    text: {
+      en: "Working with Mostafa has been exceptional. His professionalism, dedication, and ability to deliver high-quality work consistently make him a valuable team member. He communicates effectively and always meets deadlines.",
+      ar: "العمل مع مصطفى كان استثنائياً. احترافيته وتفانيه وقدرته على تقديم عمل عالي الجودة باستمرار يجعله عضو فريق قيم. يتواصل بفعالية ويلتزم دائماً بالمواعيد النهائية."
+    },
+    image: "/clients/NadaMohamed.png",
+    links: [
+      { type: 'whatsapp', url: 'https://wa.me/201067408363' },
+      { type: 'email', url: 'mailto:n.mohamed23596@gmail.com' },
+    ]
+  },
 ];
