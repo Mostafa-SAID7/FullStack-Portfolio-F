@@ -9,6 +9,9 @@ export type Reference = {
   id: number;
   name: { en: string; ar: string };
   title: { en: string; ar: string };
+  company?: { en: string; ar: string };
+  companyUrl?: string;
+  location?: { en: string; ar: string };
   text: { en: string; ar: string };
   image?: string;
   links?: ReferenceLink[];
@@ -18,7 +21,9 @@ export const REFERENCES: Reference[] = [
   {
     id: 1,
     name: { en: "Mohamed Monged", ar: "محمد منجد" },
-    title: { en: "CEO at WE3ds - Tanta", ar: "المدير التنفيذي في WE3ds - طنطا" },
+    title: { en: "CEO", ar: "المدير التنفيذي" },
+    company: { en: "WE3ds", ar: "WE3ds" },
+    companyUrl: "https://we3ds.com",
     text: {
       en: `${NAME} is one of the most dedicated developers I've had the pleasure of working with. His ability to architect scalable solutions while maintaining clean, readable code is exceptional.`,
       ar: `${NAME} هو واحد من أكثر المطورين تفانياً الذين سعدت بالعمل معهم. قدرته على تصميم حلول قابلة للتوسع مع الحفاظ على كود نظيف وقابل للقراءة استثنائية.`
@@ -26,14 +31,15 @@ export const REFERENCES: Reference[] = [
     image: "/clients/MohamedMonged.jpg",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201555210800' },
-      { type: 'website', url: 'https://we3ds.com' },
       { type: 'linkedin', url: 'https://www.linkedin.com/in/mohamed-monged-3624b514a' },
     ]
   },
   {
     id: 2,
     name: { en: "Mohamed Soliman", ar: "محمد سليمان" },
-    title: { en: "Backend Developer at WE3ds - Tanta", ar: "مطور واجهة خلفية في WE3ds - طنطا" },
+    title: { en: "Backend Developer", ar: "مطور واجهة خلفية" },
+    company: { en: "WE3ds", ar: "WE3ds" },
+    companyUrl: "https://we3ds.com",
     text: {
       en: "Working with Mostafa was a fantastic experience. He delivered every milestone on time and consistently brought creative solutions to challenging problems.",
       ar: "العمل مع مصطفى كان تجربة رائعة. لقد سلم كل معلم في الوقت المحدد وجلب باستمرار حلولاً إبداعية للمشاكل الصعبة."
@@ -48,7 +54,9 @@ export const REFERENCES: Reference[] = [
   {
     id: 3,
     name: { en: "Mohammed Nabih", ar: "محمد نبيه" },
-    title: { en: "Mentor Backend at Erra soft - Cairo", ar: "موجه واجهة خلفية في إيرا سوفت - القاهرة" },
+    title: { en: "Mentor Backend", ar: "موجه واجهة خلفية" },
+    company: { en: "Erra soft", ar: "إيرا سوفت" },
+    companyUrl: "https://www.eraasoft.com",
     text: {
       en: "Mostafa has a rare talent for bridging the gap between design and engineering. He translated requirements to perfect, robust components with zero back-and-forth.",
       ar: "مصطفى لديه موهبة نادرة في سد الفجوة بين التصميم والهندسة. لقد ترجم المتطلبات إلى مكونات مثالية وقوية دون أي تردد."
@@ -63,7 +71,9 @@ export const REFERENCES: Reference[] = [
   {
     id: 4,
     name: { en: "Ahmed Elbelkasy", ar: "أحمد البلقاسي" },
-    title: { en: "Mentor Frontend at Erra soft - Cairo", ar: "موجه واجهة أمامية في إيرا سوفت - القاهرة" },
+    title: { en: "Mentor Frontend", ar: "موجه واجهة أمامية" },
+    company: { en: "Erra soft", ar: "إيرا سوفت" },
+    companyUrl: "https://www.eraasoft.com",
     text: {
       en: "Mostafa's code reviews are thorough and constructive. He pushed the whole team to write better, more maintainable code and always led by example.",
       ar: "مراجعات الكود الخاصة بمصطفى شاملة وبناءة. لقد دفع الفريق بأكمله لكتابة كود أفضل وأكثر قابلية للصيانة وقاد دائماً بالمثال."
@@ -119,7 +129,9 @@ export const REFERENCES: Reference[] = [
   {
     id: 8,
     name: { en: "Ahmed Elkholy", ar: "أحمد الخولي" },
-    title: { en: "Full Stack Developer at Dark Pyramid", ar: "مطور متكامل في دارك بيراميد" },
+    title: { en: "Full Stack Developer", ar: "مطور متكامل" },
+    company: { en: "Dark Pyramid", ar: "دارك بيراميد" },
+    companyUrl: "https://darkpyramid.net",
     text: {
       en: "Working with Mostafa has been an incredible experience. His expertise in full-stack development and attention to detail is remarkable. He consistently delivers high-quality solutions and is always willing to share knowledge with the team.",
       ar: "العمل مع مصطفى كان تجربة رائعة. خبرته في التطوير المتكامل واهتمامه بالتفاصيل أمر ملحوظ. يقدم باستمرار حلولاً عالية الجودة ومستعد دائماً لمشاركة المعرفة مع الفريق."
@@ -127,8 +139,20 @@ export const REFERENCES: Reference[] = [
     image: "/clients/ahmed.elkholy.jpg",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201095570127' },
-      { type: 'website', url: 'https://darkpyramid.net' },
       { type: 'facebook', url: 'https://www.facebook.com/kholyofficall' },
+    ]
+  },
+  {
+    id: 9,
+    name: { en: "Ahmed Ashraf", ar: "أحمد أشرف" },
+    title: { en: "UI/UX Developer", ar: "مطور واجهات المستخدم" },
+    text: {
+      en: "Mostafa's ability to transform complex design concepts into seamless user experiences is outstanding. His technical skills combined with design sensibility make him an invaluable collaborator on any project.",
+      ar: "قدرة مصطفى على تحويل مفاهيم التصميم المعقدة إلى تجارب مستخدم سلسة أمر رائع. مهاراته التقنية مع الحس التصميمي تجعله متعاوناً لا يقدر بثمن في أي مشروع."
+    },
+    image: "/clients/Ahmed Ashraf.jpg",
+    links: [
+      { type: 'facebook', url: 'https://www.facebook.com/groups/90762136225/user/61580057705866' },
     ]
   },
 ];

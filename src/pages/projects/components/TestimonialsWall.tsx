@@ -7,8 +7,8 @@ import { Linkedin, Facebook, Globe, Mail, Phone } from 'lucide-react';
 // Each column gets 3 cards (duplicated for infinite scroll)
 const COL1 = [0, 4, 1];
 const COL2 = [2, 5, 6];
-const COL3 = [3, 7, 4];
-const COL4 = [1, 2, 7];
+const COL3 = [3, 7, 8];
+const COL4 = [1, 2, 4];
 
 const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCES[0]; height: number }) {
   const { isDark } = useTheme();
@@ -49,9 +49,45 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
       {/* Role (top center) */}
       <div className="absolute top-5 inset-x-0 flex justify-center items-center gap-2 z-10 px-4">
         <div className="bg-background/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-border/50 text-[10px] uppercase tracking-[0.2em] text-foreground font-semibold shadow-sm truncate">
-          {getLocalized(refItem.title)}
+          {refItem.companyUrl && getLocalized(refItem.title).includes('at ') ? (
+            <span>
+              {getLocalized(refItem.title).split(' at ')[0]} at{' '}
+              <a
+                href={refItem.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:text-primary/80 transition-colors duration-300 underline decoration-primary/50 hover:decoration-primary"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {getLocalized(refItem.title).split(' at ')[1]}
+              </a>
+            </span>
+          ) : (
+            getLocalized(refItem.title)
+          )}
         </div>
       </div>
+
+      {/* Company (below role) */}
+      {refItem.company && (
+        <div className="absolute top-14 inset-x-0 flex justify-center items-center gap-2 z-10 px-4">
+          {refItem.companyUrl ? (
+            <a
+              href={refItem.companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-primary/10 backdrop-blur-md px-2 py-1 rounded-full border border-primary/20 text-[9px] uppercase tracking-[0.15em] text-primary font-medium shadow-sm truncate hover:bg-primary hover:text-primary-foreground transition-all duration-300 no-underline"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {getLocalized(refItem.company)}
+            </a>
+          ) : (
+            <div className="bg-primary/10 backdrop-blur-md px-2 py-1 rounded-full border border-primary/20 text-[9px] uppercase tracking-[0.15em] text-primary font-medium shadow-sm truncate">
+              {getLocalized(refItem.company)}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Content */}
       <div className="absolute inset-x-0 bottom-0 z-10 p-5">
