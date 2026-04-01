@@ -83,7 +83,7 @@ export function Lightbox({ open, onClose }: LightboxProps) {
                   <p className="text-primary font-semibold text-base">Full Stack Developer — (.NET & Angular)</p>
                   <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mt-3 text-xs text-muted-foreground">
                     <a href="tel:+201067358073" className="flex items-center gap-1 hover:text-primary transition-colors"><Phone className="w-3 h-3" /> +201067358073</a>
-                    <a href="https://www.google.com/maps/search/?api=1&query=Tanta,+Gharbia,+Egypt" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors"><MapPin className="w-3 h-3" /> Tanta, Gharbia — Cairo</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Tanta,+Gharbia,+Egypt" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors"><MapPin className="w-3 h-3" /> Tanta, Gharbia — Egypt</a>
                     <a href="mailto:m.ssaid356@gmail.com" className="flex items-center gap-1 hover:text-primary transition-colors"><Mail className="w-3 h-3" /> m.ssaid356@gmail.com</a>
                     <a href="https://www.linkedin.com/in/mostafasamirsaid/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors"><Linkedin className="w-3 h-3" /> LinkedIn</a>
                     <a href="https://m-said-portfolio.netlify.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors"><Globe className="w-3 h-3" /> Portfolio</a>

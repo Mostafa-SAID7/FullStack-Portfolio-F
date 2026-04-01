@@ -22,6 +22,7 @@ import bunzo from './projects/30-bunzo';
 import tuximo from './projects/31-tuximo';
 import finovia from './projects/32-finovia';
 import naarNoor from './projects/33-naar-noor';
+import restaurantApi from './projects/34-restaurant-api';
 
 // ─── Shared types ─────────────────────────────────────────────────────────────
 import type { LocalizedString } from '@/types/project';
@@ -49,6 +50,7 @@ export const PROJECTS = [
   tuximo,
   finovia,
   naarNoor,
+  restaurantApi,
 ];
 
 export const ALL_TECH_TAGS = Array.from(

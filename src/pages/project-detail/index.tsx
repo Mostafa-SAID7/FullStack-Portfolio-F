@@ -162,7 +162,7 @@ export default function ProjectDetail() {
       {/* Image section */}
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="mb-8">
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 mb-3">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col md:flex-row flex-wrap md:items-center gap-2">
             {project.categories.map((cat, i) => (
               <button key={cat} onClick={() => setActiveCategory(i)}
                 className={cn("px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
@@ -171,14 +171,18 @@ export default function ProjectDetail() {
               </button>
             ))}
             <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
-              {project.subNiche}
-            </span>
-            <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
               {project.architecture}
             </span>
-            <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
-              {project.context}
-            </span>
+            {project.context === 'Apptunix' ? (
+              <a href="https://www.apptunix.com" target="_blank" rel="noopener noreferrer"
+                 className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-primary hover:bg-primary/5 border-primary/40 hover:border-primary transition-all duration-200">
+                {project.context}
+              </a>
+            ) : (
+              <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
+                {project.context}
+              </span>
+            )}
           </div>
           <div className="flex items-center gap-2 overflow-x-auto">
             <TabNav tabs={IMAGE_TABS} active={activeImageTab} onChange={setActiveImageTab} />

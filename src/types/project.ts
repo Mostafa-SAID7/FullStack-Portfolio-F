@@ -44,6 +44,7 @@ export type ProjectContext =
   | 'OpenSource'
   | 'Contract'
   | 'Agency'
+  | 'Apptunix'
   | 'ErraSoft';
 
 // ─── Technical discipline ─────────────────────────────────────────────────────
@@ -71,7 +72,7 @@ export type ProjectNiche =
   | 'RealEstate'
   | 'Healthcare'
   | 'Education'
-  | 'FoodAndBeverage'
+  | 'Food'
   | 'Travel'
   | 'Social'
   | 'Gaming'
@@ -92,7 +93,7 @@ export type ProjectSubNiche = {
   RealEstate:     'Listings' | 'Rentals' | 'Commercial' | 'Marketplace';
   Healthcare:     'Telemedicine' | 'Records' | 'Scheduling' | 'Pharmacy';
   Education:      'LMS' | 'Quiz' | 'Tutoring' | 'Courses' | 'Kids';
-  FoodAndBeverage:'Restaurant' | 'Delivery' | 'Recipe' | 'Catering';
+  Food:           'Restaurant' | 'Delivery' | 'Recipe' | 'Catering';
   Travel:         'Booking' | 'Itinerary' | 'Hotels' | 'Flights';
   Social:         'Network' | 'Forum' | 'Messaging' | 'Community';
   Gaming:         'Web' | 'Mobile' | 'Multiplayer' | 'Casual';

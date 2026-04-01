@@ -29,7 +29,7 @@ export function ProjectSidebar({ project, isDark }: { project: Project; isDark: 
     { label: 'Sub-niche',    value: project.subNiche,              cls: 'text-foreground' },
     { label: 'Architecture', value: project.architecture,          cls: 'text-primary' },
     { label: 'Work Type',    value: project.workType,              cls: 'text-primary' },
-    { label: 'Work',         value: project.context,               cls: 'text-muted-foreground' },
+    { label: 'Work',         value: project.context === 'Apptunix' ? 'Task' : project.context, cls: 'text-muted-foreground' },
   ];
 
   return (
@@ -45,7 +45,16 @@ export function ProjectSidebar({ project, isDark }: { project: Project; isDark: 
             <div key={row.label}
               className={cn('flex justify-between items-center py-2', i < rows.length - 1 && 'border-b border-border')}>
               <span className="text-muted-foreground font-semibold text-xs">{row.label}</span>
-              <span className={cn('font-black text-xs text-right max-w-[55%] truncate', row.cls)}>{row.value}</span>
+              {row.value === 'Apptunix' ? (
+                <a href="https://www.apptunix.com" target="_blank" rel="noopener noreferrer"
+                   className={cn('font-black text-xs text-right max-w-[55%] truncate text-primary hover:underline', row.cls)}>
+                  {row.value}
+                </a>
+              ) : row.label === 'Category' ? (
+                <span className={cn('font-black text-xs text-right max-w-[65%] leading-relaxed', row.cls)}>{row.value}</span>
+              ) : (
+                <span className={cn('font-black text-xs text-right max-w-[55%] truncate', row.cls)}>{row.value}</span>
+              )}
             </div>
           ))}
         </div>

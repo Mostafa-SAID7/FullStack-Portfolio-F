@@ -27,7 +27,7 @@ const project = {
   status: "Completed" as ProjectStatus,
   workType: "Initial" as ProjectWorkType,
   architecture: "SinglePage" as ArchitectureType,
-  niche: "FoodAndBeverage" as ProjectNiche,
+  niche: "Food" as ProjectNiche,
   subNiche: "Restaurant",
   year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Naar-Noor",
