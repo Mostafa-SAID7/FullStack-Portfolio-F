@@ -34,7 +34,7 @@ export const EXPERIENCE = [
     tags: ["REMOTE"],
     period: "1/2024",
     isNew: false,
-    bg: "/backgrounds/work-freelance.jpg",
+    bg: "/backgrounds/work-freelance.webp",
   },
   {
     id: 4,
@@ -43,6 +43,6 @@ export const EXPERIENCE = [
     tags: ["CAIRO"],
     period: "6/2023",
     isNew: false,
-    bg: "/backgrounds/work-startup-hub.jpg",
+    bg: "/backgrounds/work-startup-hub.webp",
   },
 ];

@@ -16,6 +16,6 @@ export const UNIVERSITY: EducationEntry[] = [
       ar: ["هندسة البرمجيات", "قواعد البيانات", "تطوير الويب", "الخوارزميات", "هياكل البيانات"]
     },
     icon: "graduation-cap",
-    cvImage: '/education/university/hti-degree.jpg',
+    cvImage: '/education/university/hti-degree.webp',
   },
 ];

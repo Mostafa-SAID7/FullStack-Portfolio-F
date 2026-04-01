@@ -115,29 +115,36 @@ export interface TechStack {
 // ─── Localization ─────────────────────────────────────────────────────────────
 export type LocalizedString = { en: string; ar: string };
 
-// ─── Full Project Definition ──────────────────────────────────────────────────
-export interface Project {
+// ─── Project Summary (Lightweight) ──────────────────────────────────────────
+export interface ProjectSummary {
   id: number;
   slug: string;
   title: LocalizedString;
-  description: LocalizedString;
-  longDescription: LocalizedString;
+  description: LocalizedString; // Short summary
   image: string;
-  gallery: string[];
   techStack: TechStack;
   categories: ProjectCategory[];
   context: ProjectContext;
   status: ProjectStatus;
-  workType: ProjectWorkType;
-  architecture: ArchitectureType;
   niche: ProjectNiche;
   subNiche: string;
   year: string;
-  githubUrl: string;
-  liveUrl: string;
   featured?: boolean;
   badge?: string;
   likes: number;
   views: number;
   comments: number;
+  liveUrl?: string;
+  githubUrl?: string;
+}
+
+// ─── Full Project Definition ──────────────────────────────────────────────────
+export interface Project extends ProjectSummary {
+  longDescription: LocalizedString;
+  gallery: string[];
+  techStack: TechStack;
+  workType: ProjectWorkType;
+  architecture: ArchitectureType;
+  githubUrl: string;
+  liveUrl: string;
 }

@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { useSEO } from '@/hooks/use-seo';
 import SignatureSection from '@/components/layout/SignatureSection';
 import { iconMap, CATEGORY_META } from './index';
-import Pagination from '@/components/ui/pagination';
+import Pagination from '@/components/ui/Pagination';
 
 const PER_PAGE = 6;
 

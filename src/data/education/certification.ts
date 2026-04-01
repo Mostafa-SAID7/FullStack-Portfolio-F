@@ -16,7 +16,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["React", "لوحات التحكم", "مكونات UI", "إدارة الحالة"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-maaref-react.jpg',
+    cvImage: '/education/certification/cert-maaref-react.webp',
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["تصميم UI", "تطوير الواجهة الأمامية", "HTML5", "CSS3", "JavaScript"]
     },
     icon: "code",
-    cvImage: '/education/certification/cert-senior-steps-ui.jpg',
+    cvImage: '/education/certification/cert-senior-steps-ui.webp',
   },
   {
     id: 5,
@@ -50,7 +50,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["React", "Hooks", "Context API", "الأداء", "TypeScript"]
     },
     icon: "code",
-    cvImage: '/education/certification/cert-it-sharks-react.png',
+    cvImage: '/education/certification/cert-it-sharks-react.webp',
   },
   {
     id: 6,
@@ -67,7 +67,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["React", "Redux", "Vite", "الاختبار", "TypeScript"]
     },
     icon: "code",
-    cvImage: '/education/certification/cert-teracourses-react.png',
+    cvImage: '/education/certification/cert-teracourses-react.webp',
   },
   {
     id: 7,
@@ -84,7 +84,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["Java", "البرمجة كائنية التوجه", "مبادئ البرمجة", "البناء اللغوي"]
     },
     icon: "code",
-    cvImage: '/education/certification/cert-codecademy-java.png',
+    cvImage: '/education/certification/cert-codecademy-java.webp',
   },
   {
     id: 8,
@@ -101,7 +101,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["AngularJS", "تطوير الواجهة الأمامية", "تطوير الويب"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-teracourses-angularjs.png',
+    cvImage: '/education/certification/cert-teracourses-angularjs.webp',
   },
   {
     id: 9,
@@ -118,7 +118,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["ووردبريس", "الإدارة", "نظام إدارة المحتوى"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-itsharks-wordpress-admin.png',
+    cvImage: '/education/certification/cert-itsharks-wordpress-admin.webp',
   },
   {
     id: 10,
@@ -135,7 +135,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["ووردبريس", "PHP", "نظام إدارة المحتوى"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-teracourses-wordpress-dev.png',
+    cvImage: '/education/certification/cert-teracourses-wordpress-dev.webp',
   },
   {
     id: 31,
@@ -152,7 +152,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["AWS", "الحوسبة السحابية", "الأساسيات"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-manara-aws.png',
+    cvImage: '/education/certification/cert-manara-aws.webp',
   },
   {
     id: 28,
@@ -169,7 +169,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["MongoDB", "NoSQL", "قواعد البيانات"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-maharatech-mongodb.jpg',
+    cvImage: '/education/certification/cert-maharatech-mongodb.webp',
   },
   {
     id: 29,
@@ -186,7 +186,7 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["PHP", "MYSQL", "تطوير الويب"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-maharatech-php-mysql.jpg',
+    cvImage: '/education/certification/cert-maharatech-php-mysql.webp',
   },
   {
     id: 30,
@@ -203,6 +203,6 @@ export const CERTIFICATIONS: EducationEntry[] = [
       ar: ["C#", ".NET", "البرمجة"]
     },
     icon: "award",
-    cvImage: '/education/certification/cert-edraak-csharp.jpg',
+    cvImage: '/education/certification/cert-edraak-csharp.webp',
   },
 ];

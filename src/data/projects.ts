@@ -25,11 +25,11 @@ import naarNoor from './projects/33-naar-noor';
 import restaurantApi from './projects/34-restaurant-api';
 
 // ─── Shared types ─────────────────────────────────────────────────────────────
-import type { LocalizedString } from '@/types/project';
+import type { LocalizedString, ProjectSummary, Project, TechStack } from '@/types/project';
 export type { LocalizedString };
 
-// ─── Aggregated arrays ────────────────────────────────────────────────────────
-export const PROJECTS = [
+// ─── Aggregated arrays (Summaries only for performance) ────────────────────────
+export const PROJECTS: ProjectSummary[] = [
   eInventory,
   clothingShop,
   bella,
@@ -54,31 +54,70 @@ export const PROJECTS = [
 ];
 
 export const ALL_TECH_TAGS = Array.from(
-  new Set(PROJECTS.flatMap(p => [...p.techStack.frontend, ...p.techStack.backend, ...p.techStack.devops]))
+  new Set(PROJECTS.flatMap(p => [
+    ...(p.techStack?.frontend || []), 
+    ...(p.techStack?.backend || []), 
+    ...(p.techStack?.devops || [])
+  ]))
 ).sort();
 
 // ─── Async Detail Loading ─────────────────────────────────────────────────────
 
 /**
  * Dynamic import map for all project detail files.
- * This allows us to lazy-load heavy data like features/changelogs only when needed.
  */
 const projectModuleLoaders = import.meta.glob('./projects/*.ts');
 
 export interface ProjectDetails {
+  longDescription: LocalizedString;
+  gallery: string[];
+  techStack: TechStack;
+  urls: { github: string; live: string };
+  architecture: string;
+  workType: string;
   features: LocalizedString[];
-  changelog: { version: string; date: string; changes: LocalizedString[] }[];
-  updates: { date: string; title: LocalizedString; body: LocalizedString }[];
-  wireframe: { tools: string[]; pages: string[] };
+  changelog: any[];
+  updates: any[];
+  wireframe: any;
 }
 
 /**
- * Loads project-specific detailed data asynchronously.
+ * Loads and reconstructs a full Project object for detail pages.
  */
-export async function getProjectDetails(slug: string): Promise<ProjectDetails | null> {
-  // Find the module path that matches the slug (projects have files like {id}-{slug}.ts)
+export async function getProject(slug: string): Promise<Project | null> {
+  const summary = PROJECTS.find(p => p.slug === slug);
+  if (!summary) return null;
+
   const path = Object.keys(projectModuleLoaders).find(p => p.includes(`-${slug}.ts`));
-  
+  if (!path) return null;
+
+  try {
+    const module = await projectModuleLoaders[path]() as any;
+    
+    const data = module.default || module;
+    
+    // Merge summary with detailed side exports
+    return {
+      ...summary,
+      longDescription: data.longDescription,
+      gallery: data.gallery,
+      techStack: data.techStack,
+      githubUrl: data.githubUrl || data.urls?.github || "",
+      liveUrl: data.liveUrl || data.urls?.live || "",
+      architecture: data.architecture,
+      workType: data.workType,
+    } as Project;
+  } catch (err) {
+    console.error(`Failed to load full project for ${slug}:`, err);
+    return null;
+  }
+}
+
+/**
+ * Legacy compatibility or partial detail loading.
+ */
+export async function getProjectDetails(slug: string): Promise<any | null> {
+  const path = Object.keys(projectModuleLoaders).find(p => p.includes(`-${slug}.ts`));
   if (!path) return null;
 
   try {
@@ -90,22 +129,6 @@ export async function getProjectDetails(slug: string): Promise<ProjectDetails | 
       wireframe: module.wireframe ?? { tools: [], pages: [] }
     };
   } catch (err) {
-    console.error(`Failed to load project details for ${slug}:`, err);
     return null;
   }
-}
-
-// ─── Legacy Compatibility ─────────────────────────────────────────────────────
-// Keeping these as empty defaults to prevent immediate crashes, but they should be phased out
-export const KEY_FEATURES: Record<string, LocalizedString[]> = {};
-export const CHANGELOG: Record<string, any> = {};
-export const UPDATES: Record<string, any> = {};
-export const WIREFRAME_DATA: Record<string, any> = {};
-
-export function getOverviewData(slug: string) {
-  return { 
-    features: [], 
-    changelog: [{ version: 'v1.0.0', date: '---', changes: [{ en: 'Loading...', ar: 'جاري التحميل...' }] }], 
-    updates: [] 
-  };
 }

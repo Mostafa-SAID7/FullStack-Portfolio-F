@@ -16,7 +16,7 @@ export const TRAINING: EducationEntry[] = [
       ar: ["Angular", "ASP.NET Core", "SQL Server", "البنية الأساسية", "واجهات RESTful"]
     },
     icon: "book",
-    cvImage: '/education/training/erra-soft-training.jpg',
+    cvImage: '/education/training/erra-soft-training.webp',
   },
   {
     id: 12,
@@ -33,7 +33,7 @@ export const TRAINING: EducationEntry[] = [
       ar: ["Angular", "ASP.NET Core", "SQL Server", "REST APIs", "التجارة الإلكترونية"]
     },
     icon: "book",
-    cvImage: '/education/training/korsat-code-training.jpg',
+    cvImage: '/education/training/korsat-code-training.webp',
   },
   {
     id: 13,
@@ -50,7 +50,7 @@ export const TRAINING: EducationEntry[] = [
       ar: ["HTML5", "CSS3", "JavaScript", "React", "UI/UX"]
     },
     icon: "book",
-    cvImage: '/education/certification/cert-senior-steps-ui.jpg',
+    cvImage: '/education/certification/cert-senior-steps-ui.webp',
   },
   {
     id: 14,
@@ -67,7 +67,7 @@ export const TRAINING: EducationEntry[] = [
       ar: ["HTML5", "CSS3", "JavaScript", "التصميم المتجاوب", "Bootstrap"]
     },
     icon: "book",
-    cvImage: '/education/training/great-learning-fd.png',
+    cvImage: '/education/training/great-learning-fd.webp',
   },
   {
     id: 15,
@@ -84,6 +84,6 @@ export const TRAINING: EducationEntry[] = [
       ar: ["MongoDB", "Express.js", "Angular", "Node.js", "REST APIs"]
     },
     icon: "book",
-    cvImage: '/education/certification/cert-teracourses-mean-stack.png',
+    cvImage: '/education/certification/cert-teracourses-mean-stack.webp',
   },
 ];

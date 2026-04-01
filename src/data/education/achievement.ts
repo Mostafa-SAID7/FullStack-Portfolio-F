@@ -16,7 +16,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["الذكاء الاصطناعي للتعليم", "الإنتاجية", "أدوات الذكاء الاصطناعي من جوجل", "محو الأمية بالذكاء الاصطناعي"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-google-ai.jpg',
+    cvImage: '/education/achievement/achievement-google-ai.webp',
   },
   {
     id: 17,
@@ -33,7 +33,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["أساسيات SEO", "Google My Business", "التسويق الرقمي"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-edraak-seo.jpg',
+    cvImage: '/education/achievement/achievement-edraak-seo.webp',
   },
   {
     id: 18,
@@ -50,7 +50,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["حل المشكلات", "الخوارزميات", "هياكل البيانات", "Python", "JavaScript"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-problem-solving.jpg',
+    cvImage: '/education/achievement/achievement-problem-solving.webp',
   },
   {
     id: 19,
@@ -67,7 +67,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["أمن الويب", "أهم 10 مخاطر OWASP", "الأمن السيبراني"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-maharatech-owasp.jpg',
+    cvImage: '/education/achievement/achievement-maharatech-owasp.webp',
   },
   {
     id: 20,
@@ -84,7 +84,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["Azure", "تطوير سحابي", "تطبيقات الويب"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-microsoft-azure.jpg',
+    cvImage: '/education/achievement/achievement-microsoft-azure.webp',
   },
   {
     id: 21,
@@ -101,7 +101,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["Git", "التحكم في الإصدارات", "التعاون"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-teracourses-git.png',
+    cvImage: '/education/achievement/achievement-teracourses-git.webp',
   },
   {
     id: 22,
@@ -118,7 +118,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["Docker", "الحاويات", "DevOps"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-itsharks-docker.png',
+    cvImage: '/education/achievement/achievement-itsharks-docker.webp',
   },
   {
     id: 23,
@@ -135,7 +135,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["Kubernetes", "تنسيق الحاويات", "DevOps"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-itsharks-kubernetes.png',
+    cvImage: '/education/achievement/achievement-itsharks-kubernetes.webp',
   },
   {
     id: 24,
@@ -152,7 +152,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["Terraform", "IaC", "DevOps"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-itsharks-terraform.png',
+    cvImage: '/education/achievement/achievement-itsharks-terraform.webp',
   },
   {
     id: 25,
@@ -169,7 +169,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["هندسة النظم", "تصميم الأنظمة", "حل المشكلات"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-leetcode-architecture.png',
+    cvImage: '/education/achievement/achievement-leetcode-architecture.webp',
   },
   {
     id: 26,
@@ -186,7 +186,7 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["استعلام البيانات", "قواعد البيانات", "حل المشكلات"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-leetcode-data.png',
+    cvImage: '/education/achievement/achievement-leetcode-data.webp',
   },
   {
     id: 27,
@@ -203,6 +203,6 @@ export const ACHIEVEMENTS: EducationEntry[] = [
       ar: ["الكود النظيف", "أفضل الممارسات", "جودة البرمجيات"]
     },
     icon: "trophy",
-    cvImage: '/education/achievement/achievement-maharatech-clean-code.jpg',
+    cvImage: '/education/achievement/achievement-maharatech-clean-code.webp',
   },
 ];

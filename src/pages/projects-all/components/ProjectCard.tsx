@@ -26,9 +26,9 @@ interface Project {
   categories: ProjectCategory[];
   status: ProjectStatus;
   niche: ProjectNiche;
-  githubUrl: string;
-  liveUrl: string;
-  techStack: { frontend: string[]; backend: string[]; devops: string[]; database?: string[]; testing?: string[]; mobile?: string[] };
+  githubUrl?: string;
+  liveUrl?: string;
+  techStack?: { frontend: string[]; backend: string[]; devops: string[]; database?: string[]; testing?: string[]; mobile?: string[] };
   views: number; likes: number;
 }
 
@@ -38,7 +38,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
   const { t, getLocalized } = useTranslation();
   const badge = project.badge ? BADGE_CONFIG[project.badge] : null;
   const statusCls = STATUS_CONFIG[project.status] ?? STATUS_CONFIG.Planning;
-  const allTech = [...project.techStack.frontend, ...project.techStack.backend].slice(0, 2);
+  const allTech = [...(project.techStack?.frontend || []), ...(project.techStack?.backend || [])].slice(0, 2);
 
   return (
     <motion.div
@@ -110,7 +110,7 @@ export const ProjectGridCard = memo(function ProjectGridCard({ project, index, i
           {getLocalized(project.title)}
         </h3>
         <div className="flex items-center gap-2 flex-wrap">
-          {project.categories.slice(0, 2).map(cat => (
+          {(project.categories || []).slice(0, 2).map(cat => (
             <span key={cat} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-xl border border-primary/20">{cat}</span>
           ))}
         </div>
@@ -164,7 +164,7 @@ export const ProjectListCard = memo(function ProjectListCard({ project, index, i
       </div>
 
       <div className="hidden md:flex flex-wrap gap-1 shrink-0">
-        {project.categories.slice(0, 2).map(cat => (
+        {(project.categories || []).slice(0, 2).map(cat => (
           <span key={cat} className="px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-primary bg-primary/10 rounded-lg border border-primary/20">{cat}</span>
         ))}
       </div>

@@ -28,7 +28,7 @@ export const REFERENCES: Reference[] = [
       en: `${NAME} is one of the most dedicated developers I've had the pleasure of working with. His ability to architect scalable solutions while maintaining clean, readable code is exceptional.`,
       ar: `${NAME} هو واحد من أكثر المطورين تفانياً الذين سعدت بالعمل معهم. قدرته على تصميم حلول قابلة للتوسع مع الحفاظ على كود نظيف وقابل للقراءة استثنائية.`
     },
-    image: "/clients/MohamedMonged.jpg",
+    image: "/clients/MohamedMonged.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201555210800' },
       { type: 'linkedin', url: 'https://www.linkedin.com/in/mohamed-monged-3624b514a' },
@@ -44,7 +44,7 @@ export const REFERENCES: Reference[] = [
       en: "Working with Mostafa was a fantastic experience. He delivered every milestone on time and consistently brought creative solutions to challenging problems.",
       ar: "العمل مع مصطفى كان تجربة رائعة. لقد سلم كل معلم في الوقت المحدد وجلب باستمرار حلولاً إبداعية للمشاكل الصعبة."
     },
-    image: "/clients/MohamedSoliman.jpg",
+    image: "/clients/MohamedSoliman.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201004503896' },
       { type: 'email', url: 'mailto:mohamedsoliman@gmail.com' },
@@ -61,7 +61,7 @@ export const REFERENCES: Reference[] = [
       en: "Mostafa has a rare talent for bridging the gap between design and engineering. He translated requirements to perfect, robust components with zero back-and-forth.",
       ar: "مصطفى لديه موهبة نادرة في سد الفجوة بين التصميم والهندسة. لقد ترجم المتطلبات إلى مكونات مثالية وقوية دون أي تردد."
     },
-    image: "/clients/MohammedNabih.png",
+    image: "/clients/MohammedNabih.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201027324348' },
       { type: 'email', url: 'mailto:eng.mohamedibrahimnabih@gmail.com' },
@@ -78,7 +78,7 @@ export const REFERENCES: Reference[] = [
       en: "Mostafa's code reviews are thorough and constructive. He pushed the whole team to write better, more maintainable code and always led by example.",
       ar: "مراجعات الكود الخاصة بمصطفى شاملة وبناءة. لقد دفع الفريق بأكمله لكتابة كود أفضل وأكثر قابلية للصيانة وقاد دائماً بالمثال."
     },
-    image: "/clients/AhmedElbelkasy.jpg",
+    image: "/clients/AhmedElbelkasy.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201032649322' },
       { type: 'email', url: 'mailto:nanom4356@gmail.com' },
@@ -93,7 +93,7 @@ export const REFERENCES: Reference[] = [
       en: "A highly professional and dedicated developer. Delivered the required features beautifully and efficiently, always communicating clearly throughout the process.",
       ar: "مطور محترف ومخلص للغاية. قدم الميزات المطلوبة بشكل جميل وفعال، ويتواصل بوضوح دائماً طوال العملية."
     },
-    image: "/clients/AshraqatSalim.jpg",
+    image: "/clients/AshraqatSalim.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/966556264621' },
     ]
@@ -106,7 +106,7 @@ export const REFERENCES: Reference[] = [
       en: "Collaborating with Mostafa on integrating mobile APIs was a breeze. He understands complex data structures and architectures wonderfully.",
       ar: "التعاون مع مصطفى في دمج واجهات تطبيقات الهاتف المحمول كان سهلاً للغاية. هو يفهم هياكل البيانات المعقدة والبنيات بشكل رائع."
     },
-    image: "/clients/MohamedWageeh.png",
+    image: "/clients/MohamedWageeh.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201092834292' },
       { type: 'facebook', url: 'https://www.facebook.com/mohamed.wageeh.98' },
@@ -120,7 +120,7 @@ export const REFERENCES: Reference[] = [
       en: "The quality of code delivered by Mostafa is top-notch. It rarely has bugs and passes all strict QA scenarios with flying colors.",
       ar: "جودة الكود الذي يقدمه مصطفى من الدرجة الأولى. نادراً ما يحتوي على أخطاء ويمر بجميع سيناريوهات ضمان الجودة الصارمة بامتياز."
     },
-    image: "/clients/MahmoudImran.jpg",
+    image: "/clients/MahmoudImran.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/20105479859' },
       { type: 'facebook', url: 'https://www.facebook.com/mahmoud.omran.73744' },
@@ -136,7 +136,7 @@ export const REFERENCES: Reference[] = [
       en: "Working with Mostafa has been an incredible experience. His expertise in full-stack development and attention to detail is remarkable. He consistently delivers high-quality solutions and is always willing to share knowledge with the team.",
       ar: "العمل مع مصطفى كان تجربة رائعة. خبرته في التطوير المتكامل واهتمامه بالتفاصيل أمر ملحوظ. يقدم باستمرار حلولاً عالية الجودة ومستعد دائماً لمشاركة المعرفة مع الفريق."
     },
-    image: "/clients/ahmed.elkholy.jpg",
+    image: "/clients/ahmed.elkholy.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201095570127' },
       { type: 'facebook', url: 'https://www.facebook.com/kholyofficall' },
@@ -150,7 +150,7 @@ export const REFERENCES: Reference[] = [
       en: "Mostafa's ability to transform complex design concepts into seamless user experiences is outstanding. His technical skills combined with design sensibility make him an invaluable collaborator on any project.",
       ar: "قدرة مصطفى على تحويل مفاهيم التصميم المعقدة إلى تجارب مستخدم سلسة أمر رائع. مهاراته التقنية مع الحس التصميمي تجعله متعاوناً لا يقدر بثمن في أي مشروع."
     },
-    image: "/clients/Ahmed Ashraf.jpg",
+    image: "/clients/Ahmed Ashraf.webp",
     links: [
       { type: 'facebook', url: 'https://www.facebook.com/groups/90762136225/user/61580057705866' },
     ]
@@ -163,7 +163,7 @@ export const REFERENCES: Reference[] = [
       en: "Working with Mostafa has been exceptional. His professionalism, dedication, and ability to deliver high-quality work consistently make him a valuable team member. He communicates effectively and always meets deadlines.",
       ar: "العمل مع مصطفى كان استثنائياً. احترافيته وتفانيه وقدرته على تقديم عمل عالي الجودة باستمرار يجعله عضو فريق قيم. يتواصل بفعالية ويلتزم دائماً بالمواعيد النهائية."
     },
-    image: "/clients/NadaMohamed.png",
+    image: "/clients/NadaMohamed.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/201067408363' },
       { type: 'email', url: 'mailto:n.mohamed23596@gmail.com' },
@@ -179,7 +179,7 @@ export const REFERENCES: Reference[] = [
       en: "Working with Apptunix has been a highly productive experience. Their technical expertise and professional approach to software development make them an ideal partner for high-scale digital solutions.",
       ar: "كان العمل مع Apptunix تجربة مثمرة للغاية. خبرتهم التقنية ونهجهم المهني في تطوير البرمجيات يجعلهم شريكاً مثالياً للحلول الرقمية واسعة النطاق."
     },
-    image: "/clients/Apptunix.png",
+    image: "/clients/Apptunix.webp",
     links: [
       { type: 'whatsapp', url: 'https://wa.me/919056111653' },
       { type: 'website', url: 'https://www.apptunix.com' },

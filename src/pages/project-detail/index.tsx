@@ -6,7 +6,8 @@ import {
   Heart, Share2, Eye, MessageCircle, ExternalLink,
   Github, ChevronRight, ArrowLeft, ChevronDown,
 } from 'lucide-react';
-import { PROJECTS, getProjectDetails, type ProjectDetails } from '@/data/projects';
+import { PROJECTS, getProject, getProjectDetails, type ProjectDetails } from '@/data/projects';
+import type { Project } from '@/types/project';
 import { PROJECT_COMMENTS } from '@/data/comments';
 import { getRelatedProjects } from '@/lib/project-utils';
 import { cn } from '@/lib/utils';
@@ -29,10 +30,14 @@ export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const { isDark } = useTheme();
   const { t, getLocalized } = useTranslation();
-  const project = PROJECTS.find(p => p.slug === slug);
+  
+  // Start with summary if available, then load full project
+  const summary = PROJECTS.find(p => p.slug === slug);
+  const [project, setProject] = useState<Project | null>(null);
+  const [isProjectLoading, setIsProjectLoading] = useState(true);
 
   const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(project?.likes ?? 0);
+  const [likeCount, setLikeCount] = useState(0);
   const [activeCategory, setActiveCategory] = useState(0);
   const [activeImageTab, setActiveImageTab] = useState(0);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
@@ -55,7 +60,17 @@ export default function ProjectDetail() {
 
   useEffect(() => {
     if (!slug) return;
+    setIsProjectLoading(true);
     setIsDetailsLoading(true);
+    
+    // Load full project (summary + basic details)
+    getProject(slug).then(data => {
+      setProject(data);
+      if (data) setLikeCount(data.likes);
+      setIsProjectLoading(false);
+    });
+
+    // Load deep details (features, changelog, etc.)
     getProjectDetails(slug).then(data => {
       setDetails(data);
       setIsDetailsLoading(false);
@@ -89,15 +104,26 @@ export default function ProjectDetail() {
   const wireframe = details?.wireframe ?? { tools: ['Figma'], pages: ['Home', 'Settings'] };
 
   useSEO({
-    title: project ? getLocalized(project.title) : 'Project',
-    description: project ? getLocalized(project.description) : undefined,
-    canonical: project ? `/projects/${project.slug}` : undefined,
-    ogImage: project?.image ? `/${project.image}` : undefined,
+    title: project ? getLocalized(project.title) : summary ? getLocalized(summary.title) : 'Project',
+    description: project ? getLocalized(project.description) : summary ? getLocalized(summary.description) : undefined,
+    canonical: slug ? `/projects/${slug}` : undefined,
+    ogImage: project?.image ? `/${project.image}` : summary?.image ? `/${summary.image}` : undefined,
   });
   const [activeSketchSection, setActiveSketchSection] = useState(0);
   const sketchSections = getSections(wireframe.pages[0] ?? 'Dashboard');
 
-  if (!project) {
+  if (isProjectLoading && !summary) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
+        <div className="animate-spin w-12 h-12 border-4 border-primary border-t-transparent rounded-full mb-4" />
+        <h2 className="text-xl font-bold opacity-50">{t('common.loading')}</h2>
+      </div>
+    );
+  }
+
+  const effectiveProject = project || summary;
+
+  if (!effectiveProject) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4">
         <h1 className="text-6xl font-black text-primary mb-4">404</h1>
@@ -109,19 +135,19 @@ export default function ProjectDetail() {
     );
   }
 
-  const comments = PROJECT_COMMENTS[project.id] ?? [];
-  const related = getRelatedProjects(project, PROJECTS, 2);
+  const comments = PROJECT_COMMENTS[effectiveProject.id] ?? [];
+  const related = getRelatedProjects(effectiveProject, PROJECTS, 2);
   const { features, changelog, updates } = details ?? { features: [], changelog: [], updates: [] };
 
   const handleLike = () => {
     const next = !liked;
     setLiked(next);
     setLikeCount(prev => next ? prev + 1 : prev - 1);
-    if (next) toast.success(`Liked "${getLocalized(project.title)}"`, { description: t('projects.details.likedProject') });
+    if (next) toast.success(`Liked "${getLocalized(effectiveProject.title)}"`, { description: t('projects.details.likedProject') });
   };
 
   const shareUrl   = typeof window !== 'undefined' ? window.location.href : '';
-  const shareTitle = getLocalized(project.title);
+  const shareTitle = getLocalized(effectiveProject.title);
 
   const shareOptions = [
     { label: 'X / Twitter', id: 'twitter', icon: '𝕏',  action: () => window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareTitle)}&url=${encodeURIComponent(shareUrl)}`, '_blank') },
@@ -139,7 +165,7 @@ export default function ProjectDetail() {
         <nav className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-muted-foreground min-w-0">
           <Link href="/projects" className="hover:text-primary transition-colors shrink-0">{t('projects.title')}</Link>
           <ChevronRight className="w-3 h-3 shrink-0" />
-          <span className="text-foreground truncate">{getLocalized(project.title)}</span>
+          <span className="text-foreground truncate">{getLocalized(effectiveProject.title)}</span>
         </nav>
         <Link href="/projects" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors font-bold text-xs uppercase tracking-widest shrink-0">
           <ArrowLeft className="w-4 h-4" /> {t('common.back')} {t('projects.allProjects')}
@@ -149,13 +175,13 @@ export default function ProjectDetail() {
       {/* Title + Status */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
         className="flex flex-wrap items-center justify-between gap-3 mb-3">
-        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight">{getLocalized(project.title)}</h1>
+        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight">{getLocalized(effectiveProject.title)}</h1>
         <span className={cn(
           "flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold tracking-wider rounded-xl border shrink-0",
-          project.status === "Completed" ? "border-blue-500/40 text-blue-400 bg-blue-500/10" : "border-yellow-500/40 text-yellow-400 bg-yellow-500/10"
+           effectiveProject.status === "Completed" ? "border-blue-500/40 text-blue-400 bg-blue-500/10" : "border-yellow-500/40 text-yellow-400 bg-yellow-500/10"
         )}>
-          <span className={cn("w-1.5 h-1.5 rounded-full", project.status === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
-          {project.status === 'Completed' ? t('projects.details.statusCompleted') : t('projects.details.statusInProgress')}
+          <span className={cn("w-1.5 h-1.5 rounded-full", effectiveProject.status === "Completed" ? "bg-blue-400" : "bg-yellow-400")} />
+          {effectiveProject.status === 'Completed' ? t('projects.details.statusCompleted') : t('projects.details.statusInProgress')}
         </span>
       </motion.div>
 
@@ -163,7 +189,7 @@ export default function ProjectDetail() {
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="mb-8">
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2 mb-3">
           <div className="flex flex-col md:flex-row flex-wrap md:items-center gap-2">
-            {project.categories.map((cat, i) => (
+            {effectiveProject.categories?.map((cat, i) => (
               <button key={cat} onClick={() => setActiveCategory(i)}
                 className={cn("px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border transition-all duration-200",
                   i === activeCategory ? "bg-primary text-primary-foreground border-primary" : "bg-transparent text-muted-foreground border-border hover:border-primary/50 hover:text-foreground")}>
@@ -171,23 +197,23 @@ export default function ProjectDetail() {
               </button>
             ))}
             <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
-              {project.architecture}
+              {(project?.architecture) || "---"}
             </span>
-            {project.context === 'Apptunix' ? (
+            {effectiveProject.context === 'Apptunix' ? (
               <a href="https://www.apptunix.com" target="_blank" rel="noopener noreferrer"
                  className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-primary hover:bg-primary/5 border-primary/40 hover:border-primary transition-all duration-200">
-                {project.context}
+                {effectiveProject.context}
               </a>
             ) : (
               <span className="px-4 py-1.5 text-xs font-black tracking-widest uppercase rounded-xl border bg-transparent text-muted-foreground border-border">
-                {project.context}
+                {effectiveProject.context}
               </span>
             )}
           </div>
           <div className="flex items-center gap-2 overflow-x-auto">
             <TabNav tabs={IMAGE_TABS} active={activeImageTab} onChange={setActiveImageTab} />
             <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase opacity-50 shrink-0">
-              {activeGalleryIdx + 1} / {project.gallery.length}
+              {activeGalleryIdx + 1} / {project?.gallery.length || summary?.image ? 1 : 0}
             </span>
           </div>
         </div>
@@ -203,15 +229,20 @@ export default function ProjectDetail() {
                 {activeImageTab === 1 ? (
                   <WireframePanel tools={wireframe.tools} activeWireframePage={activeWireframePage} />
                 ) : activeImageTab === 2 ? (
-                  <BasePanel activeBaseTab={activeBaseTab} projectTitle={getLocalized(project.title)} />
+                  <BasePanel activeBaseTab={activeBaseTab} projectTitle={getLocalized(effectiveProject.title)} />
                 ) : activeImageTab === 3 ? (
                   <SketchPanel sections={sketchSections} activeSection={activeSketchSection} />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
-                    {project.gallery[activeGalleryIdx] ? (
+                    {project ? (
                       <img src={`/${project.gallery[activeGalleryIdx]}`}
                         alt={`${getLocalized(project.title)} screenshot ${activeGalleryIdx + 1}`}
                         className="w-full h-full object-cover"
+                        loading="lazy" />
+                    ) : summary ? (
+                      <img src={`/${summary.image}`}
+                        alt={getLocalized(summary.title)}
+                        className="w-full h-full object-cover animate-pulse"
                         loading="lazy" />
                     ) : null}
                   </div>
@@ -257,7 +288,7 @@ export default function ProjectDetail() {
           )}
           {activeImageTab === 0 && (
             <div className="flex sm:flex-col flex-row gap-2 sm:flex-[1] h-full min-w-0 overflow-x-auto sm:overflow-x-visible">
-              {project.gallery
+              {(project?.gallery || [])
                 .map((_, idx) => idx)
                 .filter(idx => idx !== activeGalleryIdx)
                 .slice(0, 3)
@@ -268,7 +299,7 @@ export default function ProjectDetail() {
                       "shrink-0 sm:flex-1 rounded-xl overflow-hidden border-2 transition-all duration-200 relative cursor-pointer",
                       "border-border opacity-60 hover:opacity-100 hover:border-primary/40 bg-dot-skeleton bg-secondary/30"
                     )}>
-                    {project.gallery[galleryIdx] ? (
+                    {project?.gallery?.[galleryIdx] ? (
                       <img
                         src={`/${project.gallery[galleryIdx]}`}
                         alt={`${getLocalized(project.title)} ${galleryIdx + 1}`}
@@ -316,18 +347,20 @@ export default function ProjectDetail() {
           </AnimatePresence>
         </div>
         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Eye className="w-4 h-4" /> {project.views} {t('projects.details.views')}
+          <Eye className="w-4 h-4" /> {effectiveProject.views} {t('projects.details.views')}
         </span>
         <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <MessageCircle className="w-4 h-4" /> {comments.length} {t('projects.details.comments')}
         </span>
         <div className="flex items-center gap-2 sm:ml-auto w-full sm:w-auto">
-          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs font-black text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-xl border border-border hover:border-foreground/30">
+          <a href={project?.githubUrl || "#"} target="_blank" rel="noopener noreferrer"
+            className={cn("flex items-center gap-1.5 text-xs font-black transition-colors px-3 py-1.5 rounded-xl border border-border",
+              !project ? "opacity-30 cursor-not-allowed" : "text-muted-foreground hover:text-foreground hover:border-foreground/30")}>
             <Github className="w-4 h-4" /> {t('projects.details.source')}
           </a>
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs font-black text-primary hover:text-primary/80 transition-colors px-3 py-1.5 rounded-xl border border-primary/40 hover:border-primary bg-primary/5">
+          <a href={project?.liveUrl || "#"} target="_blank" rel="noopener noreferrer"
+            className={cn("flex items-center gap-1.5 text-xs font-black transition-colors px-3 py-1.5 rounded-xl border",
+              !project ? "opacity-30 cursor-not-allowed border-muted-foreground/30" : "text-primary hover:text-primary/80 border-primary/40 hover:border-primary bg-primary/5")}>
             <ExternalLink className="w-4 h-4" /> {t('projects.details.liveDemo')}
           </a>
         </div>
@@ -338,8 +371,8 @@ export default function ProjectDetail() {
         className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
         <OverviewCard
           isDark={isDark}
-          isLoading={isDetailsLoading}
-          longDescription={project.longDescription}
+          isLoading={isDetailsLoading || isProjectLoading}
+          longDescription={project?.longDescription || effectiveProject.description}
           features={features}
           changelog={changelog}
           updates={updates}
@@ -347,7 +380,7 @@ export default function ProjectDetail() {
           onShowChangelog={() => setChangelogModalOpen(true)}
           onShowUpdates={() => setUpdatesModalOpen(true)}
         />
-        <ProjectSidebar project={project} isDark={isDark} />
+        <ProjectSidebar project={effectiveProject as any} isDark={isDark} />
       </motion.div>
 
       <RelatedProjects related={related} isDark={isDark} />
@@ -357,12 +390,12 @@ export default function ProjectDetail() {
       <ProjectLightbox
         open={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
-        gallery={project.gallery}
+        gallery={project?.gallery || [effectiveProject.image]}
         activeIdx={lightboxIdx}
-        onPrev={() => setLightboxIdx(p => (p - 1 + project.gallery.length) % project.gallery.length)}
-        onNext={() => setLightboxIdx(p => (p + 1) % project.gallery.length)}
+        onPrev={() => setLightboxIdx(p => (p - 1 + (project?.gallery.length || 1)) % (project?.gallery.length || 1))}
+        onNext={() => setLightboxIdx(p => (p + 1) % (project?.gallery.length || 1))}
         onDotClick={setLightboxIdx}
-        projectTitle={getLocalized(project.title)}
+        projectTitle={getLocalized(effectiveProject.title)}
       />
 
       {/* Modals */}

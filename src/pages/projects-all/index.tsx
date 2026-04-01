@@ -6,13 +6,13 @@ import { PROJECTS } from '@/data';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import FilterToolbar, { FilterOption } from '@/components/ui/FilterToolbar';
-import Pagination from '@/components/ui/pagination';
+import Pagination from '@/components/ui/Pagination';
 import PageHeader from '@/components/layout/PageHeader';
 import { ProjectGridCard, ProjectListCard } from './components/ProjectCard';
 import { EmptyState } from './components/EmptyState';
 
 const PER_PAGE = 9;
-const ALL_CATEGORIES = ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.categories))).sort()];
+const ALL_CATEGORIES = ['All', ...Array.from(new Set(PROJECTS.flatMap(p => p.categories || []))).sort()];
 const FILTER_OPTIONS: FilterOption[] = ALL_CATEGORIES.map(c => ({ value: c, label: c }));
 
 export default function ProjectsAll() {
@@ -43,11 +43,11 @@ export default function ProjectsAll() {
         p.title.en.toLowerCase().includes(q) ||
         p.title.ar.toLowerCase().includes(q) ||
         p.description.en.toLowerCase().includes(q) ||
-        [...p.techStack.frontend, ...p.techStack.backend, ...p.techStack.devops].some(tech => tech.toLowerCase().includes(q))
+        [...(p.techStack?.frontend || []), ...(p.techStack?.backend || []), ...(p.techStack?.devops || [])].some(tech => tech.toLowerCase().includes(q))
       );
     }
     if (activeFilter !== 'All') {
-      list = list.filter(p => p.categories.includes(activeFilter as any));
+      list = list.filter(p => (p.categories || []).includes(activeFilter as any));
     }
     switch (sort) {
       case 'oldest': list.sort((a, b) => a.year.localeCompare(b.year)); break;

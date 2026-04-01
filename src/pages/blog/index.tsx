@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, Search, ExternalLink } from 'lucide-react';
 import FilterToolbar from '@/components/ui/FilterToolbar';
-import Pagination from '@/components/ui/pagination';
+import Pagination from '@/components/ui/Pagination';
 import { BLOG_POSTS } from '@/data';
 import { cn } from '@/lib/utils';
 import { useTheme } from '@/App';

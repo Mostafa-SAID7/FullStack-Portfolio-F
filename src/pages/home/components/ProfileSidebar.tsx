@@ -6,7 +6,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { useTheme } from '@/App';
 import { cn } from '@/lib/utils';
 
-const imgProfile = '/attachments/profile.jpg';
+const imgProfile = '/attachments/profile.webp';
 
 const SOCIAL_ICONS = [
   {

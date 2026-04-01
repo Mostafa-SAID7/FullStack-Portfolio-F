@@ -10,7 +10,7 @@ export { EDUCATION } from './education';
 export { EXPERIENCE } from './experience';
 
 // Projects
-export { PROJECTS, ALL_TECH_TAGS, KEY_FEATURES, CHANGELOG, UPDATES, WIREFRAME_DATA, getOverviewData } from './projects';
+export { PROJECTS, ALL_TECH_TAGS } from './projects';
 export type { LocalizedString } from './projects';
 
 // References and Brands

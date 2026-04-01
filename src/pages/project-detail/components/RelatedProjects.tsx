@@ -6,8 +6,8 @@ import { useTranslation } from '@/hooks/use-translation';
 interface RelatedProject {
   id: number; slug: string; year: string;
   image: string;
-  githubUrl: string;
-  liveUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
   title: { en: string; ar: string };
   description: { en: string; ar: string };
   categories: string[];
@@ -57,36 +57,40 @@ export function RelatedProjects({ related, isDark }: { related: RelatedProject[]
               </div>
               {/* GitHub + Live links */}
               <div className="absolute top-2 right-2 z-[2] flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                <a
-                  href={rel.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={e => e.stopPropagation()}
-                  className="w-8 h-8 rounded-xl flex items-center justify-center bg-background/80 backdrop-blur border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all"
-                  title="GitHub"
-                >
-                  <Github className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={rel.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={e => e.stopPropagation()}
-                  className="w-8 h-8 rounded-xl flex items-center justify-center bg-primary/90 backdrop-blur border border-primary text-white hover:bg-primary transition-all"
-                  title="Live Demo"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                {rel.githubUrl && (
+                  <a
+                    href={rel.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={e => e.stopPropagation()}
+                    className="w-8 h-8 rounded-xl flex items-center justify-center bg-background/80 backdrop-blur border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-all"
+                    title="GitHub"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                {rel.liveUrl && (
+                  <a
+                    href={rel.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={e => e.stopPropagation()}
+                    className="w-8 h-8 rounded-xl flex items-center justify-center bg-primary/90 backdrop-blur border border-primary text-white hover:bg-primary transition-all"
+                    title="Live Demo"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </div>
 
             {/* Content */}
             <div className="flex-1 p-4 flex flex-col gap-2 min-w-0">
-              <span className="text-[10px] font-black tracking-widest uppercase text-primary">{rel.categories[0]}</span>
+              <span className="text-[10px] font-black tracking-widest uppercase text-primary">{rel.categories?.[0]}</span>
               <h3 className="font-black text-base group-hover:text-primary transition-colors duration-200 leading-tight">{getLocalized(rel.title)}</h3>
               <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 flex-1">{getLocalized(rel.description)}</p>
               <div className="flex flex-wrap gap-1.5">
-                {[...rel.techStack.frontend, ...rel.techStack.backend].slice(0, 3).map(tech => (
+                {[...(rel.techStack?.frontend || []), ...(rel.techStack?.backend || [])].slice(0, 3).map(tech => (
                   <span key={tech} className="px-2 py-0.5 text-[10px] font-bold bg-primary/10 text-primary rounded-lg border border-primary/20">{tech}</span>
                 ))}
               </div>
@@ -96,14 +100,18 @@ export function RelatedProjects({ related, isDark }: { related: RelatedProject[]
                   {t('projects.details.viewProject')} <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <div className="flex items-center gap-1.5">
-                  <a href={rel.githubUrl} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-[10px] font-black text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-lg border border-border hover:border-foreground/30">
-                    <Github className="w-3 h-3" /> Code
-                  </a>
-                  <a href={rel.liveUrl} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-[10px] font-black text-primary hover:text-primary/80 transition-colors px-2 py-1 rounded-lg border border-primary/40 hover:border-primary bg-primary/5">
-                    <ExternalLink className="w-3 h-3" /> Live
-                  </a>
+                  {rel.githubUrl && (
+                    <a href={rel.githubUrl} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-[10px] font-black text-muted-foreground hover:text-foreground transition-colors px-2 py-1 rounded-lg border border-border hover:border-foreground/30">
+                      <Github className="w-3 h-3" /> Code
+                    </a>
+                  )}
+                  {rel.liveUrl && (
+                    <a href={rel.liveUrl} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-1 text-[10px] font-black text-primary hover:text-primary/80 transition-colors px-2 py-1 rounded-lg border border-primary/40 hover:border-primary bg-primary/5">
+                      <ExternalLink className="w-3 h-3" /> Live
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

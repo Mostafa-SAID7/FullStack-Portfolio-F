@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, X } from 'lucide-react';
-const profilePhoto = '/attachments/signature.png';
+const profilePhoto = '/attachments/signature.webp';
 import { NAME, FULL_NAME } from '@/data';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';

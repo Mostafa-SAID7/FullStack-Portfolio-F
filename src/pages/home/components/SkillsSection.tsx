@@ -7,14 +7,14 @@ import { Atom, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const SKILL_ICONS: Record<string, string> = {
-  'asp': '/icons/asp.png',
-  'angular': '/icons/angular.png',
-  'sql': '/icons/sql.png',
-  'js': '/icons/js.png',
-  'html': '/icons/html.png',
-  'css': '/icons/css.png',
-  'aws': '/icons/aws.png',
-  'docker': '/icons/docker.png',
+  'asp': '/icons/asp.webp',
+  'angular': '/icons/angular.webp',
+  'sql': '/icons/sql.webp',
+  'js': '/icons/js.webp',
+  'html': '/icons/html.webp',
+  'css': '/icons/css.webp',
+  'aws': '/icons/aws.webp',
+  'docker': '/icons/docker.webp',
 };
 
 const ANIM_CLASSES = [
