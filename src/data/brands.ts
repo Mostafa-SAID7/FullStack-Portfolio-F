@@ -7,4 +7,5 @@ export const BRANDS = [
   { name: "Microsoft", abbr: "MS" },
   { name: "ASP.NET", abbr: "AN" },
   { name: "SQL Server", abbr: "SQ" },
+  { name: "Apptunix", abbr: "AX" },
 ];

@@ -169,4 +169,20 @@ export const REFERENCES: Reference[] = [
       { type: 'email', url: 'mailto:n.mohamed23596@gmail.com' },
     ]
   },
+  {
+    id: 11,
+    name: { en: "Apptunix", ar: "Apptunix" },
+    title: { en: "Development Agency", ar: "وكالة تطوير" },
+    company: { en: "Apptunix", ar: "Apptunix" },
+    companyUrl: "https://www.apptunix.com",
+    text: {
+      en: "Working with Apptunix has been a highly productive experience. Their technical expertise and professional approach to software development make them an ideal partner for high-scale digital solutions.",
+      ar: "كان العمل مع Apptunix تجربة مثمرة للغاية. خبرتهم التقنية ونهجهم المهني في تطوير البرمجيات يجعلهم شريكاً مثالياً للحلول الرقمية واسعة النطاق."
+    },
+    image: "/clients/Apptunix.png",
+    links: [
+      { type: 'whatsapp', url: 'https://wa.me/919056111653' },
+      { type: 'website', url: 'https://www.apptunix.com' },
+    ]
+  },
 ];

@@ -296,7 +296,7 @@ export default function Projects() {
           ))}
         </div>
         {(() => {
-          const ALL_CONTEXTS: string[] = ['Personal', 'Freelance', 'Remote', 'We3ds', 'OpenSource', 'Contract', 'Agency'];
+          const ALL_CONTEXTS: string[] = ['Personal', 'Freelance', 'Remote', 'We3ds', 'OpenSource', 'Contract', 'Agency', 'Apptunix'];
           return (
             <div className="flex animate-ticker-fwd pause-hover" style={{ animationDuration: '40s' }}>
               {[0, 1].map(set => (
