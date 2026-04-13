@@ -38,7 +38,7 @@ export function OverviewCard({ isDark, isLoading, longDescription, features, cha
   return (
     <div className="md:col-span-2 glass-panel overflow-hidden" style={{
       backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-      backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+      backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
       backgroundSize: '16px 16px',
     }}>
       <div className="flex items-center justify-center px-6 md:px-8 pt-6 pb-4 border-b border-border">

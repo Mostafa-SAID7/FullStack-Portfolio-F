@@ -32,11 +32,11 @@ const project = {
   year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Bunzo",
   liveUrl: "https://bunzo-vert.vercel.app", 
-  image: "projects/bunzo/home.png",
+  image: "projects/bunzo/home.webp",
   gallery: [
-    "projects/bunzo/burgers.png",
-    "projects/bunzo/blog.png",
-    "projects/bunzo/contact.png"
+    "projects/bunzo/burgers.webp",
+    "projects/bunzo/blog.webp",
+    "projects/bunzo/contact.webp"
   ],
   featured: true,
   badge: "Latest",

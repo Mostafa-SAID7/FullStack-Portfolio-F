@@ -36,7 +36,7 @@ export default function EducationCategory() {
 
   const panelStyle = {
     backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+    backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
     backgroundSize: '16px 16px',
   };
 
@@ -95,8 +95,8 @@ export default function EducationCategory() {
                   isDark ? "bg-[hsl(0_0%_9%)]" : "bg-[hsl(0_0%_90%)]"
                 )}
                 style={{
-                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.12)' : 'hsl(0 84% 47% / 0.08)'} 1px, transparent 1px)`,
-                  backgroundSize: '14px 14px',
+                  backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
+                  backgroundSize: '16px 16px',
                 }}
                 onClick={() => item.cvImage && setLightboxImg(item.cvImage)}
               >

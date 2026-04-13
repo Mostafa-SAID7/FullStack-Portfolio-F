@@ -6,7 +6,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { useTheme } from '@/App';
 import { cn } from '@/lib/utils';
 
-const imgProfile = '/attachments/profile.webp';
+const imgProfile = '/attachments/profile.jpg';
 
 const SOCIAL_ICONS = [
   {
@@ -189,7 +189,7 @@ export const ProfileSidebar = memo(function ProfileSidebar({ onContactClick, onC
           className="w-full rounded-2xl p-3 border border-border font-mono text-sm text-primary shadow-xl glass-panel"
           style={{
             backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
             backgroundSize: '16px 16px',
           }}
         >

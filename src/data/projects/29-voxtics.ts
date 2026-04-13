@@ -32,7 +32,7 @@ const project = {
   year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Voxtics",
   liveUrl: "", 
-  image: "projects/voxtics/main.png",
+  image: "projects/voxtics/main.webp",
   gallery: [],
   featured: true,
   badge: "Latest",

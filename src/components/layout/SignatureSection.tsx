@@ -138,8 +138,8 @@ export default function SignatureSection({
           className="flex-1 rounded-2xl border border-primary/20 shadow-xl shadow-primary/5 flex flex-col justify-center gap-3 px-6 py-6"
           style={{
             backgroundColor: isDark ? 'hsl(0 0% 4%)' : 'hsl(0 0% 96%)',
-            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.12)' : 'hsl(0 84% 47% / 0.08)'} 1.5px, transparent 1.5px)`,
-            backgroundSize: '20px 20px',
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
+            backgroundSize: '16px 16px',
           }}
         >
           <p className={cn("text-[10px] font-black tracking-[0.3em] text-primary/50 uppercase leading-none", isRTL && "text-right")}>

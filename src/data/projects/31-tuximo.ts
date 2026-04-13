@@ -32,10 +32,10 @@ const project = {
   year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/TUXIMO",
   liveUrl: "https://tuximo73.vercel.app", 
-  image: "projects/tuximo/home.png",
+  image: "projects/tuximo/home.webp",
   gallery: [
-    "projects/tuximo/home.png",
-    "projects/tuximo/search.png"
+    "projects/tuximo/home.webp",
+    "projects/tuximo/search.webp"
   ],
   featured: true,
   badge: "Latest",

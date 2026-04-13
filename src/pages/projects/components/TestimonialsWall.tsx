@@ -2,11 +2,11 @@ import { memo } from 'react';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import { REFERENCES } from '@/data';
-import { Linkedin, Facebook, Globe, Mail, Phone } from 'lucide-react';
+import { Linkedin, Facebook, Globe, Mail, Phone, Twitter } from 'lucide-react';
 
-// Each column gets 3 cards (duplicated for infinite scroll)
-const COL1 = [0, 4, 1];
-const COL2 = [2, 5, 6];
+// Each column gets 3-4 cards (duplicated for infinite scroll)
+const COL1 = [0, 4, 11];
+const COL2 = [2, 5, 6, 12];
 const COL3 = [3, 7, 8];
 const COL4 = [1, 9, 10];
 
@@ -37,8 +37,8 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
         <div className="absolute inset-0"
           style={{
             background: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 94%)',
-            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1.5px, transparent 1.5px)`,
-            backgroundSize: '20px 20px',
+            backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
+            backgroundSize: '16px 16px',
           }}
         />
       )}
@@ -106,6 +106,7 @@ const Card = memo(function Card({ refItem, height }: { refItem: typeof REFERENCE
                 switch (link.type) {
                   case 'linkedin': Icon = Linkedin; break;
                   case 'facebook': Icon = Facebook; break;
+                  case 'twitter': Icon = Twitter; break;
                   case 'whatsapp': Icon = Phone; break;
                   case 'website': Icon = Globe; break;
                   case 'email': Icon = Mail; break;

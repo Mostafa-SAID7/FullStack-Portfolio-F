@@ -29,7 +29,7 @@ export function CommentsSection({ comments, isDark }: { comments: Comment[]; isD
       <div className="flex gap-3 mb-8 p-5 rounded-2xl border border-border"
         style={{
           backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-          backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+          backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
           backgroundSize: '16px 16px',
         }}>
         <AvatarBubble initials="MS" />

@@ -57,8 +57,8 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
             <div className="relative h-44 overflow-hidden"
               style={{
                 backgroundColor: isDark ? 'hsl(0 0% 12%)' : 'hsl(0 0% 88%)',
-                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.18)' : 'hsl(0 84% 47% / 0.10)'} 1px, transparent 1px)`,
-                backgroundSize: '20px 20px',
+                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
+                backgroundSize: '16px 16px',
               }}
             >
               <motion.div
@@ -134,7 +134,7 @@ export const FeaturedProjects = memo(function FeaturedProjects() {
               className="p-5 flex flex-col flex-1"
               style={{
                 backgroundColor: isDark ? 'hsl(0 0% 6%)' : 'hsl(0 0% 96%)',
-                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.45)' : 'hsl(0 84% 47% / 0.30)'} 1.5px, transparent 1.5px)`,
+                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
                 backgroundSize: '16px 16px',
               }}
             >

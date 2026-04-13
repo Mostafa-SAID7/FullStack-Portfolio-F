@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Minimize2 } from 'lucide-react';
 import { PERSONAL_INFO } from '@/data';
-const imgProfile = '/attachments/profile.webp';
+const imgProfile = '/attachments/profile.jpg';
 
 interface Message {
   id: number;

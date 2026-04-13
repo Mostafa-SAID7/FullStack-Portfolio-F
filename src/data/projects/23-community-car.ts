@@ -32,7 +32,7 @@ const project = {
   year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Community-Car",
   liveUrl: "", // No live URL mentioned for this
-  image: "projects/community-car/main.png",
+  image: "projects/community-car/main.webp",
   gallery: [],
   featured: false,
   badge: "In Progress",

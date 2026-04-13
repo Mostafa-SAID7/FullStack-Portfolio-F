@@ -32,13 +32,13 @@ const project = {
   year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Finovia",
   liveUrl: "https://finovia73.vercel.app", 
-  image: "projects/finovia/finovia.png",
+  image: "projects/finovia/finovia.webp",
   gallery: [
-    "projects/finovia/home.png",
-    "projects/finovia/accounts.png",
-    "projects/finovia/business.png",
-    "projects/finovia/about.png",
-    "projects/finovia/contact.png"
+    "projects/finovia/home.webp",
+    "projects/finovia/accounts.webp",
+    "projects/finovia/business.webp",
+    "projects/finovia/about.webp",
+    "projects/finovia/contact.webp"
   ],
   featured: true,
   badge: "Latest",

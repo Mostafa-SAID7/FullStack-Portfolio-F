@@ -32,12 +32,12 @@ const project = {
   year: "2024",
   githubUrl: "https://github.com/Mostafa-SAID7/Naar-Noor",
   liveUrl: "https://naar-noor.vercel.app", 
-  image: "projects/naar-noor/screenshot-01.png",
+  image: "projects/naar-noor/screenshot-01.webp",
   gallery: [
-    "projects/naar-noor/screenshot-02.png",
-    "projects/naar-noor/screenshot-03.png",
-    "projects/naar-noor/screenshot-04.png",
-    "projects/naar-noor/screenshot-05.png"
+    "projects/naar-noor/screenshot-02.webp",
+    "projects/naar-noor/screenshot-03.webp",
+    "projects/naar-noor/screenshot-04.webp",
+    "projects/naar-noor/screenshot-05.webp"
   ],
   featured: true,
   badge: "Featured",

@@ -1,7 +1,7 @@
 import { NAME } from './personal';
 
 export type ReferenceLink = {
-  type: 'linkedin' | 'website' | 'email' | 'whatsapp' | 'facebook';
+  type: 'linkedin' | 'website' | 'email' | 'whatsapp' | 'facebook' | 'twitter';
   url: string;
 };
 
@@ -183,6 +183,35 @@ export const REFERENCES: Reference[] = [
     links: [
       { type: 'whatsapp', url: 'https://wa.me/919056111653' },
       { type: 'website', url: 'https://www.apptunix.com' },
+    ]
+  },
+  {
+    id: 12,
+    name: { en: "Ahmed Elfakharany", ar: "أحمد الفخراني" },
+    title: { en: "DevOps Engineer", ar: "مهندس عمليات تطوير (DevOps)" },
+    text: {
+      en: "Mostafa is highly dedicated and possesses a deep understanding of software architecture. His ability to deliver clean and scalable solutions makes him an invaluable asset to any team.",
+      ar: "مصطفى يتمتع بتفانٍ كبير وفهم عميق لهندسة البرمجيات. قدرته على تقديم حلول نظيفة وقابلة للتوسع تجعله إضافة لا تقدر بثمن لأي فريق."
+    },
+    image: "/clients/AhmedElfakharany.jpg",
+    links: [
+      { type: 'linkedin', url: 'https://www.linkedin.com/in/aelfakharany/' },
+      { type: 'website', url: 'https://ahmedelfakharany.com/' },
+      { type: 'facebook', url: 'https://www.facebook.com/amsselfakharany' },
+      { type: 'twitter', url: 'https://x.com/elfakharany14' },
+    ]
+  },
+  {
+    id: 13,
+    name: { en: "Jawad Zahwe", ar: "جواد زهوة" },
+    title: { en: "Full Stack Developer", ar: "مطور متكامل" },
+    text: {
+      en: "Working alongside Mostafa was a great experience. He is a talented developer who consistently brings innovative ideas and robust implementations to the table.",
+      ar: "العمل مع مصطفى كان تجربة رائعة. إنه مطور موهوب يقدم دائماً أفكاراً مبتكرة وتطبيقات قوية."
+    },
+    image: "/clients/JawadZahwe.jpg",
+    links: [
+      { type: 'facebook', url: 'https://www.facebook.com/jawad.zah.9' },
     ]
   },
 ];

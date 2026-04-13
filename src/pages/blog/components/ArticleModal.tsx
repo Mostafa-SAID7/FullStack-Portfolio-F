@@ -56,8 +56,8 @@ export function ArticleModal({ post, onClose, isDark }: { post: Post; onClose: (
             <div className="relative hidden md:flex flex-col items-center justify-center border-r border-border overflow-hidden"
               style={{
                 backgroundColor: isDark ? 'hsl(0 0% 3%)' : 'hsl(0 0% 94%)',
-                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.22)' : 'hsl(0 84% 47% / 0.12)'} 1.5px, transparent 1.5px)`,
-                backgroundSize: '20px 20px',
+                backgroundImage: `radial-gradient(circle, ${isDark ? 'hsl(0 84% 47% / 0.20)' : 'hsl(0 84% 47% / 0.12)'} 1px, transparent 1px)`,
+                backgroundSize: '16px 16px',
               }}
             >
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
