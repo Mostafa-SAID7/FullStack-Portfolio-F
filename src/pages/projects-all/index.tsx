@@ -6,7 +6,7 @@ import { PROJECTS } from '@/data';
 import { useTheme } from '@/App';
 import { useTranslation } from '@/hooks/use-translation';
 import FilterToolbar, { FilterOption } from '@/components/ui/FilterToolbar';
-import Pagination from '@/components/ui/Pagination';
+import Pagination from '@/components/ui/pagination';
 import PageHeader from '@/components/layout/PageHeader';
 import { ProjectGridCard, ProjectListCard } from './components/ProjectCard';
 import { EmptyState } from './components/EmptyState';
