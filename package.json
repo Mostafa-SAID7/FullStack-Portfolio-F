@@ -72,7 +72,7 @@
     "vite": "^7.3.0",
     "vite-plugin-image-optimizer": "^2.0.3",
     "vite-plugin-pwa": "^1.2.0",
-    "workbox-window": "^7.4.0",
+    "workbox-window": "^7.4.1",
     "wouter": "^3.9.0",
     "zod": "3.25.76"
   }
