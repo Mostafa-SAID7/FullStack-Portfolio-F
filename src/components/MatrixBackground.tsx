@@ -30,43 +30,69 @@ export function MatrixBackground({ isDark }: MatrixBackgroundProps) {
     resize();
     window.addEventListener('resize', resize);
 
-    let animId: number;
+    let animId = 0;
+    let lastFrameTime = 0;
+    let isRunning = false;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const draw = () => {
-      ctx.fillStyle = isDark
-        ? 'rgba(10, 10, 10, 0.06)'
-        : 'rgba(255, 255, 255, 0.07)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const draw = (time: number) => {
+      if (time - lastFrameTime >= 1000 / 30) {
+        lastFrameTime = time;
+        ctx.fillStyle = isDark
+          ? 'rgba(10, 10, 10, 0.06)'
+          : 'rgba(255, 255, 255, 0.07)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      for (let i = 0; i < drops.length; i++) {
-        const char = CHARS[Math.floor(Math.random() * CHARS.length)];
-        const y = drops[i] * fontSize;
+        for (let i = 0; i < drops.length; i++) {
+          const char = CHARS[Math.floor(Math.random() * CHARS.length)];
+          const y = drops[i] * fontSize;
 
-        if (Math.random() > 0.95) {
-          ctx.fillStyle = isDark ? 'rgba(255,255,255,0.9)' : 'rgba(30,30,30,0.85)';
-        } else {
-          const opacity = Math.random() * 0.4 + 0.15;
-          ctx.fillStyle = isDark
-            ? `rgba(220, 38, 38, ${opacity})`
-            : `rgba(185, 28, 28, ${opacity})`;
+          if (Math.random() > 0.95) {
+            ctx.fillStyle = isDark ? 'rgba(255,255,255,0.9)' : 'rgba(30,30,30,0.85)';
+          } else {
+            const opacity = Math.random() * 0.4 + 0.15;
+            ctx.fillStyle = isDark
+              ? `rgba(220, 38, 38, ${opacity})`
+              : `rgba(185, 28, 28, ${opacity})`;
+          }
+
+          ctx.font = `${fontSize}px monospace`;
+          ctx.fillText(char, i * fontSize, y);
+
+          if (y > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i] += 0.4;
         }
-
-        ctx.font = `${fontSize}px 'DM Mono', monospace`;
-        ctx.fillText(char, i * fontSize, y);
-
-        if (y > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
-        drops[i] += 0.4;
       }
 
-      animId = requestAnimationFrame(draw);
+      if (isRunning) animId = requestAnimationFrame(draw);
     };
 
-    animId = requestAnimationFrame(draw);
+    const start = () => {
+      if (!isRunning && !document.hidden && !prefersReducedMotion) {
+        isRunning = true;
+        animId = requestAnimationFrame(draw);
+      }
+    };
+    const stop = () => {
+      isRunning = false;
+      cancelAnimationFrame(animId);
+    };
+    const handleVisibilityChange = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+
+    if (prefersReducedMotion) draw(1000 / 30);
+    else {
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+      start();
+    }
 
     return () => {
-      cancelAnimationFrame(animId);
+      stop();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('resize', resize);
     };
   }, [isDark]);

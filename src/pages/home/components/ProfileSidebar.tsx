@@ -144,7 +144,9 @@ export const ProfileSidebar = memo(function ProfileSidebar({ onContactClick, onC
               src={imgProfile}
               alt={PERSONAL_INFO.name}
               className="w-full h-full object-cover object-center"
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               width={384}
               height={216}
             />

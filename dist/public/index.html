@@ -51,16 +51,33 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..900&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
 
-    <!-- Smartlook Analytics -->
-    <script type="text/javascript">
-      window.smartlook||(function(d) {
-        var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];
-        var c=d.createElement('script');o.api=new Array();c.async=true;c.type='text/javascript';
-        c.charset='utf-8';c.src='https://web-sdk.smartlook.com/recorder.js';h.appendChild(c);
-      })(document);
-      smartlook('init', '535f42e9c20dc9581801a6f797cab350223c3a6d', { region: 'eu' });
+    <script>
+      window.addEventListener('load', function () {
+        var initializeSmartlook = function () {
+          window.smartlook || (function (d) {
+            var o = window.smartlook = function () { o.api.push(arguments); };
+            var h = d.getElementsByTagName('head')[0];
+            var c = d.createElement('script');
+            o.api = [];
+            c.async = true;
+            c.type = 'text/javascript';
+            c.charset = 'utf-8';
+            c.src = 'https://web-sdk.smartlook.com/recorder.js';
+            h.appendChild(c);
+          })(document);
+          window.smartlook('init', '535f42e9c20dc9581801a6f797cab350223c3a6d', { region: 'eu' });
+        };
+
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(initializeSmartlook, { timeout: 4000 });
+        } else {
+          window.setTimeout(initializeSmartlook, 1500);
+        }
+      }, { once: true });
     </script>
 
     <!-- Structured Data: Person -->
@@ -80,14 +97,14 @@
       "knowsAbout": ["React", "Next.js", "Angular", "TypeScript", ".NET", "Node.js", "Tailwind CSS"]
     }
     </script>
-    <script type="module" crossorigin src="/assets/index-ByAV2t1u.js"></script>
+    <script type="module" crossorigin src="/assets/index-zMecBq-s.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/vendor-router-BoGy5QWT.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-motion-5f-rvrHp.js">
     <link rel="modulepreload" crossorigin href="/assets/vendor-ui-Dirf2Dgb.js">
     <link rel="modulepreload" crossorigin href="/assets/data-projects-CNUTfIQF.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Turh8-Nb.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-BuMijNnD.css">
   <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
