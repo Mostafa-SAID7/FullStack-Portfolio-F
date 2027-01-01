@@ -67,10 +67,8 @@ npm run build
 Generates the production-ready optimized build output to `dist/public/`
 
 ### Hosting Guidelines
-**Netlify / Vercel**
-This project requires SPA routing rules to prevent 404s on refresh:
-- **Netlify**: Ensure `dist/public/_redirects` has `/* /index.html 200`
-- **Vercel**: Select "Vite" as the preset and leave route matching default
+**Vercel**
+Vercel builds this Vite app with `npm run build`, serves the output from `dist/public`, and applies the SPA fallback defined in `vercel.json` so direct links and page refreshes resolve to the app.
 
 **Docker (Nginx)**
 ```dockerfile
