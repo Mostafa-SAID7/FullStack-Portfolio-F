@@ -2,56 +2,14 @@
 // Each project lives in its own file under src/data/projects/{id}-{slug}.ts
 // Add new projects there and import them here.
 
-import eInventory    from './projects/14-e-inventory';
-import clothingShop  from './projects/13-clothing-shop';
-import bella         from './projects/15-bella';
-import underArmour   from './projects/16-under-armour';
-import shofTv        from './projects/17-shof-tv';
-import drMedicare    from './projects/18-dr-medicare';
-import littleBoys    from './projects/19-little-boys';
-import wayfera       from './projects/20-wayfera';
-import velocity      from './projects/21-velocity';
-import vingoRoll     from './projects/22-vingo-roll';
-import communityCar  from './projects/23-community-car';
-import naseemSchoolHub from './projects/24-naseem-school-hub';
-import fernDashboardHub from './projects/25-fern-dashboard-hub';
-import pharmacaConnect from './projects/27-pharmaca-connect';
-import erpCompany from './projects/28-erp-company';
-import voxtics from './projects/29-voxtics';
-import bunzo from './projects/30-bunzo';
-import tuximo from './projects/31-tuximo';
-import finovia from './projects/32-finovia';
-import naarNoor from './projects/33-naar-noor';
-import restaurantApi from './projects/34-restaurant-api';
+import { PROJECTS } from './project-summaries';
 
 // ─── Shared types ─────────────────────────────────────────────────────────────
-import type { LocalizedString, ProjectSummary, Project, TechStack } from '@/types/project';
+import type { LocalizedString, Project, TechStack } from '@/types/project';
 export type { LocalizedString };
 
-// ─── Aggregated arrays (Summaries only for performance) ────────────────────────
-export const PROJECTS: ProjectSummary[] = [
-  eInventory,
-  clothingShop,
-  bella,
-  underArmour,
-  shofTv,
-  drMedicare,
-  littleBoys,
-  wayfera,
-  velocity,
-  vingoRoll,
-  communityCar,
-  naseemSchoolHub,
-  fernDashboardHub,
-  pharmacaConnect,
-  erpCompany,
-  voxtics,
-  bunzo,
-  tuximo,
-  finovia,
-  naarNoor,
-  restaurantApi,
-];
+// ─── Lightweight summaries are kept separate from on-demand project details ──
+export { PROJECTS };
 
 export const ALL_TECH_TAGS = Array.from(
   new Set(PROJECTS.flatMap(p => [

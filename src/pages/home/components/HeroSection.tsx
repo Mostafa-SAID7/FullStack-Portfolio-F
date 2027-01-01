@@ -66,21 +66,21 @@ export const HeroSection = memo(function HeroSection({ onContactClick, onCvClick
         </motion.p>
 
         {/* Mobile only buttons */}
-        <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-3 lg:hidden">
-          <button onClick={onContactClick} className="btn-primary flex items-center gap-2 text-sm px-6 py-3">
-            <MessageCircle className="w-4 h-4" /> {t('home.hero.cta.contactMe')}
+        <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2 lg:hidden">
+          <button onClick={onContactClick} className="btn-primary flex items-center gap-2 text-sm px-4 py-2.5">
+            <MessageCircle className="w-4 h-4 shrink-0" /> {t('home.hero.cta.contactMe')}
           </button>
-          <button onClick={onCvClick} className="btn-outline flex items-center gap-2 text-sm px-4 py-3">
-            <Eye className="w-4 h-4" /> {t('home.hero.cta.downloadCV')}
+          <button onClick={onCvClick} className="btn-outline flex items-center gap-2 text-sm px-3 py-2.5">
+            <Eye className="w-4 h-4 shrink-0" /> {t('home.hero.cta.downloadCV')}
           </button>
         </motion.div>
 
         {/* Mobile only socials */}
-        <motion.div variants={itemVariants} className="flex items-center gap-3 lg:hidden">
-          <span className="text-xs font-semibold text-muted-foreground uppercase tracking-widest me-1">{t('contact.social.followMe')}</span>
+        <motion.div variants={itemVariants} className="flex flex-nowrap items-center gap-1.5 sm:gap-2 lg:hidden">
+          <span className="hidden sm:inline text-xs font-semibold text-muted-foreground uppercase tracking-widest me-1">{t('contact.social.followMe')}</span>
           {SOCIAL_ICONS.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-              className="w-10 h-10 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
+              className="size-9 shrink-0 rounded-xl border border-border bg-secondary/50 flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 hover:bg-primary/10 transition-all duration-200">
               {s.icon}
             </a>
           ))}
